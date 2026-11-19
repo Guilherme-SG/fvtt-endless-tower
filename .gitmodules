@@ -1,0 +1,3 @@
+[submodule "vendor/canon"]
+	path = vendor/canon
+	url = https://github.com/Guilherme-SG/endless-tower-canon.git
