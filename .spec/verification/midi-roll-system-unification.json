@@ -1,0 +1,67 @@
+{
+  "feature": "midi-roll-system-unification",
+  "timestamp": "2026-12-03T17:56:49.761Z",
+  "gitRev": "2066ce0",
+  "command": "npx vitest run --reporter=json --outputFile=.spec/verification/raw.json",
+  "reporter": "vitest-json",
+  "exitCode": 0,
+  "testsParsed": 74,
+  "results": {
+    "AC-031": {
+      "status": "pass",
+      "testName": "RollDispatcher — Unified Midi-QoL Roll Routing AC-031: Resolves roll engine from Midi-QoL playerRollSaves and module availability @spec:AC-031 AC-031: Resolves roll engine from Midi-QoL playerRollSaves and module availability @spec:AC-031",
+      "method": "vitest-json"
+    },
+    "AC-032": {
+      "status": "pass",
+      "testName": "RollDispatcher — Unified Midi-QoL Roll Routing AC-032: Builds Monk's Token Bar contested payload, maps visibility modes, and extracts totals @spec:AC-032 AC-032: Builds Monk's Token Bar contested payload, maps visibility modes, and extracts totals @spec:AC-032",
+      "method": "vitest-json"
+    },
+    "AC-033": {
+      "status": "pass",
+      "testName": "RollDispatcher — Unified Midi-QoL Roll Routing AC-033: Dispatches contested roll via Monk's Token Bar directly as GM and via socket relay as Player @spec:AC-033 AC-033: Dispatches contested roll via Monk's Token Bar directly as GM and via socket relay as Player @spec:AC-033",
+      "method": "vitest-json"
+    },
+    "AC-034": {
+      "status": "pass",
+      "testName": "RollDispatcher — Unified Midi-QoL Roll Routing AC-034: Executes via Epic Rolls 5e when Midi-QoL is set to 'rer', handling cancel and fallback @spec:AC-034 AC-034: Executes via Epic Rolls 5e when Midi-QoL is set to 'rer', handling cancel and fallback @spec:AC-034",
+      "method": "vitest-json"
+    },
+    "AC-035": {
+      "status": "pass",
+      "testName": "RollDispatcher — Unified Midi-QoL Roll Routing AC-035: Executes native D&D 5e actor.rollSkill supporting Roll or Roll[] return and defender-wins-tie @spec:AC-035 AC-035: Executes native D&D 5e actor.rollSkill supporting Roll or Roll[] return and defender-wins-tie @spec:AC-035",
+      "method": "vitest-json"
+    },
+    "AC-036": {
+      "status": "pass",
+      "testName": "RollDispatcher — Unified Midi-QoL Roll Routing AC-036: Delegates combat-maneuvers contested rolls exclusively to roll-dispatcher @spec:AC-036 AC-036: Delegates combat-maneuvers contested rolls exclusively to roll-dispatcher @spec:AC-036",
+      "method": "vitest-json"
+    }
+  },
+  "principles": {
+    "P-003": {
+      "status": "pass",
+      "testName": "Endless Tower Constitution Principles @principle:P-003 enforces Vertical Slices and pure decoupled rules across all features @principle:P-003 enforces Vertical Slices and pure decoupled rules across all features"
+    },
+    "P-004": {
+      "status": "pass",
+      "testName": "Endless Tower Constitution Principles @principle:P-004 visual particle controller provides stop and cleanup listeners @principle:P-004 visual particle controller provides stop and cleanup listeners"
+    },
+    "P-005": {
+      "status": "pass",
+      "testName": "Endless Tower Constitution Principles @principle:P-005 cinematic announcements use edge-to-edge ribbon layout @principle:P-005 cinematic announcements use edge-to-edge ribbon layout"
+    },
+    "P-006": {
+      "status": "pass",
+      "testName": "Endless Tower Constitution Principles @principle:P-006 critical tables follow standardized Design System HTML format and balanced DCs @principle:P-006 critical tables follow standardized Design System HTML format and balanced DCs"
+    },
+    "P-011": {
+      "status": "pass",
+      "testName": "Endless Tower Constitution Principles @principle:P-011 Agentic Design System enforces DTCG sync, WCAG 2.1 contrast, 60-30-10 rule, and anti-nesting contracts @principle:P-011 Agentic Design System enforces DTCG sync, WCAG 2.1 contrast, 60-30-10 rule, and anti-nesting contracts"
+    },
+    "P-013": {
+      "status": "pass",
+      "testName": "Endless Tower Constitution Principles @principle:P-013 restricts direct EpicRolls5e and MonksTokenBar calls to src/features/roll-dispatcher @principle:P-013 restricts direct EpicRolls5e and MonksTokenBar calls to src/features/roll-dispatcher"
+    }
+  }
+}

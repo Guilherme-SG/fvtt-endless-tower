@@ -13,8 +13,11 @@ Automação ágil e estrita às regras de D&D 5e (PHB p. 195 e DMG p. 271) para 
 3. **Visibilidade Ágil e Escolha Dinâmica do Defensor**:
    - O atacante confirma a visibilidade da disputa em um diálogo rápido pré-configurado com o `rollMode` ativo do chat (`publicroll`, `gmroll`, `blindroll`, `selfroll`).
    - O proprietário do alvo recebe um prompt via socket na sua tela para escolher entre **Atletismo (Força)** ou **Acrobacia (Destreza)** com seus bônus calculados e temporizador de 30s (fallback automático para o maior bônus).
-4. **Disputa Visual via Epic Rolls 5e**:
-   - Integra-se com `ui.EpicRolls5e.requestRoll` para exibir a disputa em tela cheia para a mesa (com fallback transparente para rolagens nativas de D&D 5e caso o módulo não esteja ativo).
+4. **Disputa Unificada pelo Sistema Configurado no Midi-QoL (`roll-dispatcher`)**:
+   - Delega o teste contestado para `src/features/roll-dispatcher/`, que resolve automaticamente o sistema configurado em `midi-qol.ConfigSettings.playerRollSaves`:
+     - **Monk's Token Bar (`mtb`)**: Envia card contestado pronto no chat (`silent: true`, com relay automático para o GM ativo caso seja iniciado por um jogador).
+     - **Ripper's Epic Rolls 5e (`rer`)**: Executa a disputa cinemática em tela cheia via `ui.EpicRolls5e.requestRoll`.
+     - **Fallback Nativo D&D 5e (`native`)**: Caso nenhum motor externo esteja ativo/disponível ou ocorra erro, executa via `actor.rollSkill`.
    - Empates favorecem o defensor (manutenção do status quo conforme D&D 5e).
 5. **Automação de Efeitos no Sucesso**:
    - **Agarrar**: Aplica a condição `Grappled` via *DFreds Convenient Effects* (ou status nativo do Foundry) e anuncia no chat.
@@ -23,7 +26,8 @@ Automação ágil e estrita às regras de D&D 5e (PHB p. 195 e DMG p. 271) para 
 
 ## Configurações e Módulos Recomendados
 
-- **Epic Rolls 5e** (Recomendado): Fornece a interface cinemática de disputa oposta.
+- **Midi-QoL** (Recomendado): Controla qual sistema de rolagem (`mtb` ou `rer`) está ativo via *ConfigSettings* ou pelos botões de alternância do Endless Tower (`toggleRollSystem()`).
+- **Monk's Token Bar / Epic Rolls 5e** (Opcionais): Motores interativos selecionados dinamicamente pelo despachante unificado.
 - **DFreds Convenient Effects** (Recomendado): Aplica as condições `Grappled` e `Prone` com ícones e automações completas.
 - **Sequencer** (Opcional): Executa efeitos visuais e sonoros leves ao concluir manobras com sucesso.
 
@@ -34,10 +38,12 @@ Automação ágil e estrita às regras de D&D 5e (PHB p. 195 e DMG p. 271) para 
   - `toggleManeuverEffects()`: Alterna os efeitos audiovisuais em tempo de execução.
   - `syncManeuvers()`: Força a sincronização dos 3 itens de manobra em todos os atores do mundo e cena ativa.
   - `ensureManeuvers(actor)`: Garante os 3 itens de manobra em um ator específico.
+  - `getActiveRollEngine()`: Inspeciona qual motor de rolagem está ativo pelo Midi-QoL (`mtb`, `rer` ou `native`).
+  - `requestContestedSkillRoll(req, actors)`: Despacha uma disputa contestada pelo sistema configurado no Midi-QoL.
 
 ## Arquivos Principais
 
-- `src/rules/maneuvers.ts` — Motor de regras puras (alcance, tamanhos, desempate, modificadores de desarmar e cálculo vetorial de empurrão).
-- `src/features/combat-maneuvers.ts` — Adaptador Foundry VTT (itens, hooks de uso, sockets, diálogos, integração Epic Rolls 5e, condições e Sequencer).
-- `src/main.ts` — Registro da feature e exposição na API pública.
-- `tests/maneuvers.test.ts` & `test/combat-maneuvers.spec.test.js` — Suíte de testes unitários e provas de critérios de aceite (`AC-001` a `AC-010`).
+- `src/features/combat-maneuvers/` (`config.ts`, `rules.ts`, `adapter.ts`, `index.ts`) — Regras puras, sincronização de itens, diálogos e automação das manobras.
+- `src/features/roll-dispatcher/` (`config.ts`, `rules.ts`, `adapter.ts`, `index.ts`) — Despachante unificado que lê a configuração do Midi-QoL e coordena Monk's Token Bar, Epic Rolls 5e e fallback nativo (`P-013`).
+- `src/main.ts` — Registro das features e exposição na API pública.
+- `tests/maneuvers.test.ts`, `test/combat-maneuvers.spec.test.js` & `tests/roll-dispatcher.test.ts` — Suíte de testes unitários e provas de critérios de aceite (`AC-021`..`AC-036`).

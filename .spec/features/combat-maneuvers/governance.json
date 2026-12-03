@@ -5,12 +5,25 @@
   "domains": [],
   "clientRequest": "Lets implement a generic feature to do disarm/shove/grapple automation. The 3 actions are manovers that all creatures can do and are based on Athletics vs Athletics or Acrobatics. The workflow must be: - Attacker select a target - Attacker uses the feature - Owner of attacker and attacked get prompt to roll check (The attacked chooses what they'll roll, Allows all kind of visibility, Can use other modules already provided)",
   "review": {
-    "summary": "Revisão semântica após mega revisão do Agentic Design System (P-011) e migração Vertical Slices (P-003/P-012): dialogs e chat cards de combat-maneuvers, temporal-synchrony, critical-encounter, jump e prepare-spells-reminder migrados para classes canônicas (.et-dialog, .et-maneuver-card, .et-temporal-chat-card) sem inline style e sem cores hexadecimais hardcoded; nenhum conflito de domínio entre combat-maneuvers e endless-tower-design-system.",
-    "reviewer": "antigravity",
-    "conflicts": [],
-    "fingerprint": "b757e8a7191eab649544a79c9f348e48b5b9d51ce9909520d29e126e6b11c071",
-    "ownFingerprint": "dab89f88e6de5874421bf8a9682185b1bffbc9d0d53721c08106e1983f36b203",
-    "reviewedAt": "2026-11-18T19:52:41.881Z",
+    "summary": "Sincronizacao semantica apos introducao de midi-roll-system-unification (ADR-002) e P-013. Documentos historicos de combat-maneuvers permanecem preservados (preservacao.md); a substituicao do acoplamento exclusivo ao Epic Rolls 5e por despacho dinamico via Midi-QoL esta formalizada em .spec/features/midi-roll-system-unification/adr.md e aprovada pelo cliente.",
+    "reviewer": "antigravity-execution-session-4009c53a",
+    "conflicts": [
+      {
+        "id": "impacto:midi-roll-system-unification",
+        "automatic": true,
+        "feature": "midi-roll-system-unification",
+        "summary": "A mudança interfere no domínio da feature midi-roll-system-unification.",
+        "files": [
+          "src/features/combat-maneuvers/adapter.ts",
+          "src/main.ts"
+        ],
+        "domains": [],
+        "rule": ".spec/features/midi-roll-system-unification/prd.md"
+      }
+    ],
+    "fingerprint": "0346e16db0a45b5536807587443fb0209ae6067fea1b027125a5b5730a5d1531",
+    "ownFingerprint": "b2d2ddca7271596f4b59ed6c4b9c54d3a98458e2a5a1a24c56b44d21ff384969",
+    "reviewedAt": "2026-12-03T17:56:07.503Z",
     "documents": [
       ".spec/features/combat-maneuvers/prd.md",
       ".spec/features/combat-maneuvers/adr.md",
@@ -24,9 +37,26 @@
       ".spec/features/endless-tower-design-system/spec.md",
       ".spec/features/endless-tower-design-system/tasks.md",
       ".spec/features/endless-tower-design-system/research.md",
+      ".spec/features/midi-roll-system-unification/prd.md",
+      ".spec/features/midi-roll-system-unification/adr.md",
+      ".spec/features/midi-roll-system-unification/design.md",
+      ".spec/features/midi-roll-system-unification/spec.md",
+      ".spec/features/midi-roll-system-unification/tasks.md",
+      ".spec/features/midi-roll-system-unification/research.md",
       ".spec/constituicao.md",
       "onpspec.config.json"
     ]
   },
-  "decisions": []
+  "decisions": [
+    {
+      "conflictId": "impacto:midi-roll-system-unification",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Preservar docs antigos, criar nova spec (--grande) + Princípio P-013 na Constituição; (Recommended) Manter diálogo de escolha do defensor (Atletismo vs Acrobacia) e enviar card contestado pronto no chat (silent: true)",
+      "source": "ask_question Q1 & Q2 em 2026-12-03",
+      "fingerprint": "0346e16db0a45b5536807587443fb0209ae6067fea1b027125a5b5730a5d1531",
+      "ownFingerprint": "b2d2ddca7271596f4b59ed6c4b9c54d3a98458e2a5a1a24c56b44d21ff384969",
+      "conflictFingerprint": "b005e3db9836c3554d027dec51f615e99320a8dc779d1d0fa54472442e88ccfb",
+      "answeredAt": "2026-12-03T17:56:31.459Z"
+    }
+  ]
 }

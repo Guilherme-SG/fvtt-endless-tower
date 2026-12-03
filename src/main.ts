@@ -54,11 +54,17 @@ import {
   toggleManeuverEffects,
   executeManeuverWorkflow,
 } from "./features/combat-maneuvers";
+import {
+  registerRollDispatcher,
+  getActiveRollEngine,
+  requestContestedSkillRoll,
+} from "./features/roll-dispatcher";
 
 Hooks.once("init", () => {
   console.log(`${MODULE_TITLE} | Initializing TypeScript module`);
 
   // Register features and hooks during 'init' so they are active before sheets open
+  registerRollDispatcher();
   registerJumpFeature();
   registerAbracadoPeloDestino();
   registerBlessRemember();
@@ -94,6 +100,8 @@ Hooks.once("ready", () => {
       setRollSystem: (mode: MidiRollSystem, notify = true) =>
         CriticalEncounterManager.getInstance().setRollSystem(mode, notify),
       toggleRollSystem: () => CriticalEncounterManager.getInstance().toggleRollSystem(),
+      getActiveRollEngine,
+      requestContestedSkillRoll,
       abracadoDestino: AbracadoDestinoManager.getInstance(),
       checkSolitude,
       ensureIsolationEffect,

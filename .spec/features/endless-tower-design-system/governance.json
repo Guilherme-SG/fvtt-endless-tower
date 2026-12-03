@@ -11,12 +11,12 @@
   ],
   "clientRequest": "Let make the design system for this project. The foundry vtt world Endless Tower will have a unified UX/UI under the same system. With this system, all other chats and features will have visual coherence. The desired look is the one we created and called it as celestial chronical. The UI: menu, chat, card, popup, banner, forms, button, fonts, free text, visual/sound effect, everything.",
   "review": {
-    "summary": "Revisão semântica após mega revisão do Agentic Design System (P-011) e migração Vertical Slices (P-003/P-012): dialogs e chat cards de combat-maneuvers, temporal-synchrony, critical-encounter, jump e prepare-spells-reminder migrados para classes canônicas (.et-dialog, .et-maneuver-card, .et-temporal-chat-card) sem inline style e sem cores hexadecimais hardcoded; nenhum conflito de domínio entre combat-maneuvers e endless-tower-design-system.",
-    "reviewer": "antigravity",
+    "summary": "Sincronizacao semantica apos adicao de midi-roll-system-unification e P-013. O alternador de rolagens mtb/rer em critical-encounter (AC-007) permanece intacto e passa a governar tambem as disputas contestadas atraves do roll-dispatcher.",
+    "reviewer": "antigravity-execution-session-4009c53a",
     "conflicts": [],
-    "fingerprint": "4e012591cea710ddd8f884a96769957ad16688b8c1fb8511dfacdf0cccc802d9",
-    "ownFingerprint": "ddc46ced0c70556a3d08511e3963e3f616ce6c88bfaa852c87a36f0ae5d822df",
-    "reviewedAt": "2026-11-18T19:52:42.130Z",
+    "fingerprint": "cebcc8d5abf33e0272cc04d87c14c5584d5c026318bd6e6044d17ee1200a74b4",
+    "ownFingerprint": "ae9b72fce5ed25d87e3fcba9cbeb017bce34d0211cf9c8825a35139e185b34b5",
+    "reviewedAt": "2026-12-03T17:56:07.800Z",
     "documents": [
       ".spec/features/combat-maneuvers/prd.md",
       ".spec/features/combat-maneuvers/adr.md",
@@ -30,6 +30,12 @@
       ".spec/features/endless-tower-design-system/spec.md",
       ".spec/features/endless-tower-design-system/tasks.md",
       ".spec/features/endless-tower-design-system/research.md",
+      ".spec/features/midi-roll-system-unification/prd.md",
+      ".spec/features/midi-roll-system-unification/adr.md",
+      ".spec/features/midi-roll-system-unification/design.md",
+      ".spec/features/midi-roll-system-unification/spec.md",
+      ".spec/features/midi-roll-system-unification/tasks.md",
+      ".spec/features/midi-roll-system-unification/research.md",
       ".spec/constituicao.md",
       "onpspec.config.json"
     ]

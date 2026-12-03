@@ -13,6 +13,7 @@
     "src/features/design-system/**",
     "src/features/celestial-chronicle/**",
     "src/features/combat-maneuvers/**",
+    "src/features/roll-dispatcher/**",
     "src/main.ts"
   ]
 }

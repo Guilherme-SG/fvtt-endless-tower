@@ -1,4 +1,4 @@
-# Constituição — Endless Tower v1.1.0
+# Constituição — Endless Tower v1.2.0
 
 <!--
   Princípios inegociáveis do projeto Endless Tower (FoundryVTT v13).
@@ -96,3 +96,11 @@ Todo token visual e componente do Celestial Chronicle Design System DEVE ser gov
 Nomes de arquivos, pastas, identificadores, tipos, comentários de código e logs DEVEM ser escritos estritamente em **Inglês**. Textos voltados ao jogador (UI, chat, banners, notificações e tooltips) DEVEM ser escritos estritamente em **Português do Brasil (PT-BR)** e agrupados em um objeto `UI_TEXT` (`as const`) dentro do `config.ts` de cada feature.
 
 - verificação(gate): intrínseca ao audit
+
+## P-013 [DEVE] Despacho unificado de rolagens interativas via sistema configurado no Midi-QoL
+
+Toda feature que execute testes d20 interativos (perícias, atributos, testes de resistência ou disputas contestadas) DEVE despachar suas rolagens através do adaptador central `src/features/roll-dispatcher/`, que resolve dinamicamente o motor de rolagem configurado no Midi-QoL (`ConfigSettings.playerRollSaves`: Monk's Token Bar `mtb`, Ripper's Epic Rolls 5e `rer`, ou fallback nativo do D&D 5e).
+
+Invocações diretas a APIs externas de rolagem de UI (`EpicRolls5e`, `MonksTokenBar`) fora de `src/features/roll-dispatcher/` são terminantemente proibidas em `src/features/`, salvo exceções documentadas explicitamente para rolagens utilitárias não-d20 (`1dc` em `abracado-pelo-destino`, `1d4 - 1` em `sensorial-deturpation` e `RollTable.draw()` em `critical-encounter`).
+
+- verificação(teste): @principle:P-013

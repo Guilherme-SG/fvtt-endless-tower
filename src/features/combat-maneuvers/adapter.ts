@@ -1,4 +1,5 @@
 import { MODULE_ID, MODULE_TITLE } from "../../constants";
+import { requestContestedSkillRoll } from "../roll-dispatcher";
 import { measureMinDistanceChebyshev, type TokenBounds } from "../solitude/rules";
 import {
   DEFAULT_FEET_PER_GRID,
@@ -665,64 +666,27 @@ export async function executeManeuverWorkflow(item: any, actor: any): Promise<bo
 
   console.log(`${MODULE_TITLE} | [Maneuvers] Defender selected skill: ${chosenSkill}`);
 
-  const isBlind = selectedRollMode === "blindroll" || selectedRollMode === "gmroll";
-  const epicRollsApi = (globalThis as any).ui?.EpicRolls5e;
+  const contestOutcome = await requestContestedSkillRoll(
+    {
+      attackerActorUuid: actor.uuid,
+      attackerTokenId: attackerToken.id,
+      attackerSkill: "ath",
+      defenderActorUuid: targetActor.uuid,
+      defenderTokenId: targetToken.id,
+      defenderSkill: chosenSkill,
+      rollMode: selectedRollMode,
+      flavor: `${maneuverDef.name}: ${actor.name} vs ${targetToken.name}`,
+    },
+    { attacker: actor, defender: targetActor }
+  );
 
-  let attackerTotal = 0;
-  let defenderTotal = 0;
-
-  if (epicRollsApi?.requestRoll) {
-    try {
-      const epicResult = await epicRollsApi.requestRoll({
-        actors: [actor.uuid],
-        contestants: [targetActor.uuid],
-        type: "skill.ath",
-        contest: `skill.${chosenSkill}`,
-        options: {
-          formula: "",
-          DC: 0,
-          showDC: false,
-          blindRoll: isBlind,
-          autoColor: true,
-          showRollResults: true,
-          noMessage: false,
-        },
-      });
-
-      const attRes = epicResult.results?.find((r: any) => r.actor?.uuid === actor.uuid);
-      const defRes = epicResult.results?.find((r: any) => r.actor?.uuid === targetActor.uuid);
-
-      attackerTotal = Number(attRes?.value ?? attRes?.roll?.total ?? 0);
-      defenderTotal = Number(defRes?.value ?? defRes?.roll?.total ?? 0);
-    } catch (epicErr) {
-      console.warn(`${MODULE_TITLE} | Epic Rolls failed, falling back to native dnd5e rolls:`, epicErr);
-      const attRoll = await actor.rollSkill(
-        { skill: "ath" },
-        { configure: false },
-        { rollMode: selectedRollMode }
-      );
-      const defRoll = await targetActor.rollSkill(
-        { skill: chosenSkill },
-        { configure: false },
-        { rollMode: selectedRollMode }
-      );
-      attackerTotal = attRoll.total;
-      defenderTotal = defRoll.total;
-    }
-  } else {
-    const attRoll = await actor.rollSkill(
-      { skill: "ath" },
-      { configure: false },
-      { rollMode: selectedRollMode }
-    );
-    const defRoll = await targetActor.rollSkill(
-      { skill: chosenSkill },
-      { configure: false },
-      { rollMode: selectedRollMode }
-    );
-    attackerTotal = attRoll.total;
-    defenderTotal = defRoll.total;
+  if (contestOutcome.cancelled) {
+    console.log(`${MODULE_TITLE} | [Maneuvers] Contested roll was cancelled.`);
+    return false;
   }
+
+  const attackerTotal = contestOutcome.attackerTotal;
+  const defenderTotal = contestOutcome.defenderTotal;
 
   const winner = determineContestWinner(attackerTotal, defenderTotal);
   console.log(

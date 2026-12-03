@@ -1,11 +1,11 @@
 {
   "feature": "combat-maneuvers",
-  "timestamp": "2026-11-18T23:45:12.577Z",
-  "gitRev": "2bc1bec",
+  "timestamp": "2026-12-03T17:55:16.422Z",
+  "gitRev": "2066ce0",
   "command": "npx vitest run --reporter=json --outputFile=.spec/verification/raw.json",
   "reporter": "vitest-json",
   "exitCode": 0,
-  "testsParsed": 66,
+  "testsParsed": 74,
   "results": {
     "AC-021": {
       "status": "pass",
@@ -73,11 +73,15 @@
     },
     "P-006": {
       "status": "pass",
-      "testName": "Endless Tower Constitution Principles @principle:P-006 critical tables follow standardized HTML format and balanced DCs @principle:P-006 critical tables follow standardized HTML format and balanced DCs"
+      "testName": "Endless Tower Constitution Principles @principle:P-006 critical tables follow standardized Design System HTML format and balanced DCs @principle:P-006 critical tables follow standardized Design System HTML format and balanced DCs"
     },
     "P-011": {
       "status": "pass",
       "testName": "Endless Tower Constitution Principles @principle:P-011 Agentic Design System enforces DTCG sync, WCAG 2.1 contrast, 60-30-10 rule, and anti-nesting contracts @principle:P-011 Agentic Design System enforces DTCG sync, WCAG 2.1 contrast, 60-30-10 rule, and anti-nesting contracts"
+    },
+    "P-013": {
+      "status": "pass",
+      "testName": "Endless Tower Constitution Principles @principle:P-013 restricts direct EpicRolls5e and MonksTokenBar calls to src/features/roll-dispatcher @principle:P-013 restricts direct EpicRolls5e and MonksTokenBar calls to src/features/roll-dispatcher"
     }
   }
 }

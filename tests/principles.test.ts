@@ -216,4 +216,38 @@ describe("Endless Tower Constitution Principles", () => {
       );
     }
   });
+
+  /**
+   * @principle:P-013
+   * Unified interactive d20 roll dispatching through Midi-QoL's active roll system.
+   */
+  it("@principle:P-013 restricts direct EpicRolls5e and MonksTokenBar calls to src/features/roll-dispatcher", () => {
+    const rootDir = path.resolve(__dirname, "..");
+    const featureTsFiles = collectFilesRecursive(path.join(rootDir, "src/features"), ".ts");
+
+    for (const tsFile of featureTsFiles) {
+      const relPath = path.relative(rootDir, tsFile).replace(/\\/g, "/");
+      if (relPath.startsWith("src/features/roll-dispatcher/")) continue;
+
+      const content = fs.readFileSync(tsFile, "utf-8");
+      expect(
+        content,
+        `Direct roll UI module reference found outside roll-dispatcher in ${relPath}`
+      ).not.toMatch(/\b(EpicRolls5e|MonksTokenBar)\b/);
+    }
+
+    const dispatcherAdapter = fs.readFileSync(
+      path.join(rootDir, "src/features/roll-dispatcher/adapter.ts"),
+      "utf-8"
+    );
+    expect(dispatcherAdapter).toContain("resolveConfiguredRollEngine");
+    expect(dispatcherAdapter).toContain("MIDI_QOL_MODULE_ID");
+    expect(dispatcherAdapter).toContain("MIDI_QOL_CONFIG_SETTING");
+
+    const maneuversAdapter = fs.readFileSync(
+      path.join(rootDir, "src/features/combat-maneuvers/adapter.ts"),
+      "utf-8"
+    );
+    expect(maneuversAdapter).toContain("requestContestedSkillRoll");
+  });
 });

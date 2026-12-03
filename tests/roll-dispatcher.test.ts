@@ -1,0 +1,324 @@
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import * as fs from "node:fs";
+import * as path from "node:path";
+import {
+  resolveConfiguredRollEngine,
+  mapFoundryRollModeToMonks,
+  buildMonksContestedPayload,
+  buildEpicRollsContestedPayload,
+  extractMonksContestedTotals,
+  extractEpicRollsContestedTotals,
+  extractSkillRollTotal,
+  requestContestedSkillRoll,
+  attachRollDispatcherSocketListener,
+  resetRollDispatcherState,
+  SOCKET_ACTION_MTB_CONTESTED_REQUEST,
+  SOCKET_ACTION_MTB_CONTESTED_RESULT,
+  type ContestedSkillRequest,
+} from "../src/features/roll-dispatcher";
+import { determineContestWinner } from "../src/features/combat-maneuvers";
+import { MODULE_ID } from "../src/constants";
+
+function makeBaseRequest(overrides: Partial<ContestedSkillRequest> = {}): ContestedSkillRequest {
+  return {
+    attackerActorUuid: "Actor.att001",
+    attackerTokenId: "TokenAtt01",
+    attackerSkill: "ath",
+    defenderActorUuid: "Actor.def001",
+    defenderTokenId: "TokenDef01",
+    defenderSkill: "acr",
+    rollMode: "publicroll",
+    flavor: "Manobra: Agarrar: Guerreiro vs Ladino",
+    ...overrides,
+  };
+}
+
+describe("RollDispatcher — Unified Midi-QoL Roll Routing", () => {
+  const originalGame = (globalThis as any).game;
+  const originalUi = (globalThis as any).ui;
+  const originalFoundry = (globalThis as any).foundry;
+
+  beforeEach(() => {
+    resetRollDispatcherState();
+  });
+
+  afterEach(() => {
+    (globalThis as any).game = originalGame;
+    (globalThis as any).ui = originalUi;
+    (globalThis as any).foundry = originalFoundry;
+    vi.restoreAllMocks();
+  });
+
+  it("AC-031: Resolves roll engine from Midi-QoL playerRollSaves and module availability @spec:AC-031", () => {
+    expect(
+      resolveConfiguredRollEngine(
+        { playerRollSaves: "mtb" },
+        { midiActive: true, mtbAvailable: true, rerAvailable: true }
+      )
+    ).toEqual({ configured: "mtb", active: "mtb", fallbackUsed: false });
+
+    expect(
+      resolveConfiguredRollEngine(
+        { playerRollSaves: "rer" },
+        { midiActive: true, mtbAvailable: true, rerAvailable: true }
+      )
+    ).toEqual({ configured: "rer", active: "rer", fallbackUsed: false });
+
+    // Missing MTB falls back to native while preserving configured metadata
+    expect(
+      resolveConfiguredRollEngine(
+        { playerRollSaves: "mtb" },
+        { midiActive: true, mtbAvailable: false, rerAvailable: true }
+      )
+    ).toEqual({ configured: "mtb", active: "native", fallbackUsed: true });
+
+    // Missing Epic Rolls falls back to native
+    expect(
+      resolveConfiguredRollEngine(
+        { playerRollSaves: "rer" },
+        { midiActive: true, mtbAvailable: true, rerAvailable: false }
+      )
+    ).toEqual({ configured: "rer", active: "native", fallbackUsed: true });
+
+    // Chat / none / inactive Midi-QoL uses native without flagging an unexpected fallback
+    expect(
+      resolveConfiguredRollEngine(
+        { playerRollSaves: "chat" },
+        { midiActive: true, mtbAvailable: true, rerAvailable: true }
+      )
+    ).toEqual({ configured: "native", active: "native", fallbackUsed: false });
+
+    expect(
+      resolveConfiguredRollEngine(
+        { playerRollSaves: "mtb" },
+        { midiActive: false, mtbAvailable: true, rerAvailable: true }
+      )
+    ).toEqual({ configured: "native", active: "native", fallbackUsed: false });
+  });
+
+  it("AC-032: Builds Monk's Token Bar contested payload, maps visibility modes, and extracts totals @spec:AC-032", () => {
+    expect(mapFoundryRollModeToMonks("publicroll")).toBe("roll");
+    expect(mapFoundryRollModeToMonks("gmroll")).toBe("gmroll");
+    expect(mapFoundryRollModeToMonks("blindroll")).toBe("blindroll");
+    expect(mapFoundryRollModeToMonks("selfroll")).toBe("selfroll");
+    expect(mapFoundryRollModeToMonks(undefined)).toBe("roll");
+
+    const req = makeBaseRequest({
+      attackerAdvantage: true,
+      defenderDisadvantage: true,
+      rollMode: "blindroll",
+    });
+
+    const payload = buildMonksContestedPayload(req);
+    expect(payload.request0).toEqual({
+      token: "TokenAtt01",
+      request: "skill:ath",
+      advantage: true,
+      disadvantage: false,
+    });
+    expect(payload.request1).toEqual({
+      token: "TokenDef01",
+      request: "skill:acr",
+      advantage: false,
+      disadvantage: true,
+    });
+    expect(payload.options).toEqual({
+      silent: true,
+      fastForward: false,
+      rollMode: "blindroll",
+      flavor: req.flavor,
+    });
+
+    // Extracts by matching token ID or UUID suffix, including tie preservation
+    const totals = extractMonksContestedTotals(
+      [
+        { id: "TokenDef01", uuid: "Scene.1.Token.TokenDef01", roll: { total: 16 } },
+        { id: "other", uuid: "Scene.1.Token.TokenAtt01", roll: { total: 16 } },
+      ],
+      "TokenAtt01",
+      "TokenDef01"
+    );
+    expect(totals).toEqual({ attackerTotal: 16, defenderTotal: 16 });
+    expect(determineContestWinner(totals!.attackerTotal, totals!.defenderTotal)).toBe("defender");
+  });
+
+  it("AC-033: Dispatches contested roll via Monk's Token Bar directly as GM and via socket relay as Player @spec:AC-033", async () => {
+    const requestContestedRollMock = vi.fn((_r0, _r1, opts) => {
+      opts.callback({
+        tokenresults: [
+          { id: "TokenAtt01", roll: { total: 19 } },
+          { id: "TokenDef01", roll: { total: 14 } },
+        ],
+      });
+      return Promise.resolve({ id: "ChatMsg1" });
+    });
+
+    (globalThis as any).game = {
+      user: { id: "gm-1", isGM: true },
+      users: { activeGM: { id: "gm-1", isGM: true, active: true } },
+      modules: { get: (id: string) => (id === "midi-qol" ? { active: true } : null) },
+      settings: { get: () => ({ playerRollSaves: "mtb" }) },
+      MonksTokenBar: { requestContestedRoll: requestContestedRollMock },
+    };
+    (globalThis as any).ui = { notifications: { warn: vi.fn() } };
+
+    const req = makeBaseRequest();
+    const attacker = { rollSkill: vi.fn() };
+    const defender = { rollSkill: vi.fn() };
+
+    // 1. Direct GM path
+    const gmOutcome = await requestContestedSkillRoll(req, { attacker, defender });
+    expect(gmOutcome).toEqual({ attackerTotal: 19, defenderTotal: 14, engine: "mtb" });
+    expect(requestContestedRollMock).toHaveBeenCalledTimes(1);
+    expect(requestContestedRollMock.mock.calls[0][2]).toMatchObject({
+      silent: true,
+      fastForward: false,
+      rollMode: "roll",
+    });
+    expect(attacker.rollSkill).not.toHaveBeenCalled();
+
+    // 2. Non-GM Player socket relay path -> active GM handles MTB -> socket returns result
+    const listeners: Array<(data: any) => Promise<void>> = [];
+    const gmUser = { id: "gm-1", isGM: true, active: true };
+    const playerUser = { id: "player-1", isGM: false, active: true };
+
+    const mockSocket = {
+      on: (_channel: string, cb: (data: any) => Promise<void>) => {
+        listeners.push(cb);
+      },
+      emit: vi.fn((_channel: string, payload: any) => {
+        if (payload.action === SOCKET_ACTION_MTB_CONTESTED_REQUEST) {
+          // Simulate GM client receiving request and emitting response
+          (globalThis as any).game.user = gmUser;
+          Promise.all(listeners.map((fn) => fn(payload))).then(() => {
+            (globalThis as any).game.user = playerUser;
+          });
+        } else if (payload.action === SOCKET_ACTION_MTB_CONTESTED_RESULT) {
+          (globalThis as any).game.user = playerUser;
+          for (const fn of listeners) {
+            void fn(payload);
+          }
+        }
+      }),
+    };
+
+    (globalThis as any).foundry = { utils: { randomID: () => "req-socket-123" } };
+    (globalThis as any).game = {
+      user: playerUser,
+      users: { activeGM: gmUser },
+      modules: { get: (id: string) => (id === "midi-qol" ? { active: true } : null) },
+      settings: { get: () => ({ playerRollSaves: "mtb" }) },
+      MonksTokenBar: { requestContestedRoll: requestContestedRollMock },
+      socket: mockSocket,
+    };
+
+    attachRollDispatcherSocketListener(true);
+    const playerOutcome = await requestContestedSkillRoll(req, { attacker, defender });
+
+    expect(mockSocket.emit).toHaveBeenCalledWith(
+      `module.${MODULE_ID}`,
+      expect.objectContaining({
+        action: SOCKET_ACTION_MTB_CONTESTED_REQUEST,
+        requestId: "req-socket-123",
+      })
+    );
+    expect(playerOutcome).toEqual({ attackerTotal: 19, defenderTotal: 14, engine: "mtb" });
+
+    // 3. Fallback to native when player starts MTB roll without any active GM
+    (globalThis as any).game.users = { activeGM: null, find: () => null };
+    const nativeAttacker = { rollSkill: vi.fn().mockResolvedValue({ total: 15 }) };
+    const nativeDefender = { rollSkill: vi.fn().mockResolvedValue({ total: 12 }) };
+    const fallbackOutcome = await requestContestedSkillRoll(req, {
+      attacker: nativeAttacker,
+      defender: nativeDefender,
+    });
+    expect(fallbackOutcome).toEqual({ attackerTotal: 15, defenderTotal: 12, engine: "native" });
+    expect((globalThis as any).ui.notifications.warn).toHaveBeenCalled();
+  });
+
+  it("AC-034: Executes via Epic Rolls 5e when Midi-QoL is set to 'rer', handling cancel and fallback @spec:AC-034", async () => {
+    const req = makeBaseRequest({ rollMode: "gmroll" });
+    const epicPayload = buildEpicRollsContestedPayload(req);
+    expect(epicPayload.options.blindRoll).toBe(true);
+    expect(epicPayload.type).toBe("skill.ath");
+    expect(epicPayload.contest).toBe("skill.acr");
+
+    const epicRequestRoll = vi.fn().mockResolvedValue({
+      cancelled: false,
+      results: [
+        { actor: { uuid: "Actor.att001" }, value: 18 },
+        { actor: { uuid: "Actor.def001" }, roll: { total: 11 } },
+      ],
+    });
+
+    (globalThis as any).game = {
+      user: { id: "gm-1", isGM: true },
+      modules: { get: (id: string) => (id === "midi-qol" ? { active: true } : null) },
+      settings: { get: () => ({ playerRollSaves: "rer" }) },
+    };
+    (globalThis as any).ui = {
+      notifications: { warn: vi.fn() },
+      EpicRolls5e: { requestRoll: epicRequestRoll },
+    };
+
+    const attacker = { rollSkill: vi.fn().mockResolvedValue({ total: 14 }) };
+    const defender = { rollSkill: vi.fn().mockResolvedValue({ total: 10 }) };
+
+    const successOutcome = await requestContestedSkillRoll(req, { attacker, defender });
+    expect(successOutcome).toEqual({ attackerTotal: 18, defenderTotal: 11, engine: "rer" });
+    expect(extractEpicRollsContestedTotals(epicRequestRoll.mock.results[0].value, "a", "b")).toBeNull();
+
+    // Cancelled path returns cancelled: true cleanly
+    epicRequestRoll.mockResolvedValueOnce({ cancelled: true, results: [] });
+    const cancelledOutcome = await requestContestedSkillRoll(req, { attacker, defender });
+    expect(cancelledOutcome.cancelled).toBe(true);
+    expect(cancelledOutcome.engine).toBe("rer");
+
+    // Error path falls back to native rollSkill
+    epicRequestRoll.mockRejectedValueOnce(new Error("Epic Rolls UI crashed"));
+    const errorFallback = await requestContestedSkillRoll(req, { attacker, defender });
+    expect(errorFallback).toEqual({ attackerTotal: 14, defenderTotal: 10, engine: "native" });
+    expect((globalThis as any).ui.notifications.warn).toHaveBeenCalled();
+  });
+
+  it("AC-035: Executes native D&D 5e actor.rollSkill supporting Roll or Roll[] return and defender-wins-tie @spec:AC-035", async () => {
+    expect(extractSkillRollTotal([{ total: 17 }])).toBe(17);
+    expect(extractSkillRollTotal({ total: 12 })).toBe(12);
+
+    (globalThis as any).game = {
+      user: { id: "gm-1", isGM: true },
+      modules: { get: () => ({ active: false }) },
+      settings: { get: () => ({ playerRollSaves: "chat" }) },
+    };
+    (globalThis as any).ui = { notifications: { warn: vi.fn() } };
+
+    const attacker = { rollSkill: vi.fn().mockResolvedValue([{ total: 13 }]) };
+    const defender = { rollSkill: vi.fn().mockResolvedValue({ total: 13 }) };
+
+    const outcome = await requestContestedSkillRoll(makeBaseRequest({ rollMode: "blindroll" }), {
+      attacker,
+      defender,
+    });
+
+    expect(outcome).toEqual({ attackerTotal: 13, defenderTotal: 13, engine: "native" });
+    expect(attacker.rollSkill).toHaveBeenCalledWith(
+      expect.objectContaining({ skill: "ath" }),
+      { configure: false },
+      { rollMode: "blindroll" }
+    );
+    expect(defender.rollSkill).toHaveBeenCalledWith(
+      expect.objectContaining({ skill: "acr" }),
+      { configure: false },
+      { rollMode: "blindroll" }
+    );
+    expect(determineContestWinner(outcome.attackerTotal, outcome.defenderTotal)).toBe("defender");
+  });
+
+  it("AC-036: Delegates combat-maneuvers contested rolls exclusively to roll-dispatcher @spec:AC-036", () => {
+    const adapterPath = path.resolve(__dirname, "../src/features/combat-maneuvers/adapter.ts");
+    const content = fs.readFileSync(adapterPath, "utf-8");
+
+    expect(content).toContain("requestContestedSkillRoll");
+    expect(content).not.toMatch(/\b(EpicRolls5e|MonksTokenBar)\b/);
+  });
+});
