@@ -1,12 +1,22 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import {
   getSizeRank,
   validateManeuverPrerequisites,
   determineContestWinner,
   getDisarmModifiers,
   calculatePushVector,
+  isDefensePromptRecipient,
+  resolveDefensePromptRecipientIds,
   type CreatureInfo,
 } from '../src/features/combat-maneuvers/rules';
+import {
+  requestDefenseSkill,
+  attachManeuverSocketListener,
+  resetManeuverSocketState,
+  registerCombatManeuvers,
+  SOCKET_ACTION_DEFENSE_PROMPT,
+  SOCKET_ACTION_DEFENSE_RESPONSE,
+} from '../src/features/combat-maneuvers';
 
 // ---------------------------------------------------------------------------
 // Proof for P-003: rules.ts must not reference Foundry globals
@@ -228,5 +238,230 @@ describe('calculatePushVector', () => {
     const result = calculatePushVector({ x: 0, y: 200 }, { x: 0, y: 100 });
     expect(result.x).toBe(50);
     expect(result.y).toBe(50);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// US-035 / AC-037 — Defense prompt broadcast to ALL active OWNERS and GMs
+// ---------------------------------------------------------------------------
+describe('US-035 — Defense prompt multi-recipient broadcast', () => {
+  const originalGame = (globalThis as any).game;
+  const originalCanvas = (globalThis as any).canvas;
+  const originalHooks = (globalThis as any).Hooks;
+  const originalDialog = (globalThis as any).Dialog;
+  const originalFromUuid = (globalThis as any).fromUuid;
+
+  afterEach(() => {
+    resetManeuverSocketState();
+    (globalThis as any).game = originalGame;
+    (globalThis as any).canvas = originalCanvas;
+    (globalThis as any).Hooks = originalHooks;
+    (globalThis as any).Dialog = originalDialog;
+    (globalThis as any).fromUuid = originalFromUuid;
+    vi.restoreAllMocks();
+  });
+
+  it('AC-037: Broadcasts defense prompt simultaneously to all active OWNER players and GMs @spec:AC-037', async () => {
+    // 0. Manifest must enable Foundry module socket channel
+    const fs = await import('node:fs/promises');
+    const manifestJson = JSON.parse(
+      await fs.readFile(new URL('../module.json', import.meta.url), 'utf-8')
+    );
+    expect(manifestJson.socket).toBe(true);
+
+    // 1. Pure permission resolution checks
+    const users = [
+      { id: 'gm-1', active: true, isGM: true },
+      { id: 'gm-2', active: true, isGM: true },
+      { id: 'player-owner', active: true, isGM: false },
+      { id: 'player-observer', active: true, isGM: false },
+      { id: 'player-inactive', active: false, isGM: false },
+    ];
+    const ownership = {
+      'player-owner': 3,
+      'player-observer': 2,
+      'player-inactive': 3,
+      default: 0,
+    };
+
+    expect(resolveDefensePromptRecipientIds(users, ownership)).toEqual([
+      'gm-1',
+      'gm-2',
+      'player-owner',
+    ]);
+    expect(isDefensePromptRecipient({ id: 'anyone', active: true, isGM: false }, { default: 3 })).toBe(true);
+    expect(isDefensePromptRecipient({ id: 'anyone', active: true, isGM: false }, { default: 1 })).toBe(false);
+
+    // 2. GM attacks Player Owner's actor -> both GM and Player Owner open dialog;
+    //    GM dismissing with 'X' leaves waiting open until Player clicks Acrobatics.
+    const openedDialogs: Array<{ clientId: string; config: any; closeSpy: ReturnType<typeof vi.fn> }> = [];
+    let currentClientId = 'gm-1';
+
+    class MockDialog {
+      config: any;
+      closeSpy = vi.fn();
+      constructor(config: any) {
+        this.config = config;
+      }
+      render() {
+        openedDialogs.push({ clientId: currentClientId, config: this.config, closeSpy: this.closeSpy });
+      }
+      close() {
+        this.closeSpy();
+      }
+    }
+    (globalThis as any).Dialog = MockDialog;
+
+    const targetActor = {
+      uuid: 'Actor.pc01',
+      isOwner: true, // Always true on GM client in Foundry
+      ownership,
+      system: { skills: { ath: { total: 4 }, acr: { total: 2 } } },
+    };
+    const targetToken = { id: 'TokPc01', name: 'Heroi', actor: targetActor };
+
+    const clientListeners: Array<{ user: any; handler: (payload: any) => Promise<void> }> = [];
+    const gmUser = { id: 'gm-1', active: true, isGM: true };
+    const playerOwnerUser = { id: 'player-owner', active: true, isGM: false };
+    const activeUsersList = [gmUser, playerOwnerUser, { id: 'player-observer', active: true, isGM: false }];
+
+    let dispatchChain = Promise.resolve();
+    const flushSocket = async () => {
+      await dispatchChain;
+      await Promise.resolve();
+    };
+    const mockSocket = {
+      on: (_ch: string, fn: (payload: any) => Promise<void>) => {
+        clientListeners.push({ user: (globalThis as any).game.user, handler: fn });
+      },
+      emit: vi.fn((_ch: string, payload: any) => {
+        const senderUser = (globalThis as any).game?.user;
+        const senderClient = currentClientId;
+        dispatchChain = dispatchChain.then(async () => {
+          if (!(globalThis as any).game) return;
+          for (const entry of clientListeners) {
+            if (entry.user.id === senderUser?.id && payload.action === SOCKET_ACTION_DEFENSE_PROMPT) {
+              continue;
+            }
+            (globalThis as any).game.user = entry.user;
+            currentClientId = entry.user.id;
+            void entry.handler(payload);
+            // Allow resolveTargetActorFromSocketPayload microtasks to reach Dialog.render
+            for (let i = 0; i < 6; i++) {
+              await Promise.resolve();
+            }
+          }
+          if ((globalThis as any).game) {
+            (globalThis as any).game.user = senderUser;
+          }
+          currentClientId = senderClient;
+        });
+      }),
+    };
+
+    (globalThis as any).canvas = { tokens: { get: (id: string) => (id === 'TokPc01' ? targetToken : null) } };
+    (globalThis as any).fromUuid = vi.fn().mockResolvedValue(targetActor);
+
+    // Attach listener on remote player client first, then reset attached flag to attach on GM client
+    (globalThis as any).game = {
+      user: playerOwnerUser,
+      users: activeUsersList,
+      socket: mockSocket,
+    };
+    attachManeuverSocketListener(true);
+
+    (globalThis as any).game.user = gmUser;
+    attachManeuverSocketListener(true);
+
+    let resolvedByGmInitiator: string | null = null;
+    const gmPromptPromise = requestDefenseSkill('man-1', 'grapple', 'Goblin', targetToken).then((s) => {
+      resolvedByGmInitiator = s;
+      return s;
+    });
+
+    await flushSocket();
+
+    // Both GM and Player Owner must have dialogs rendered
+    expect(openedDialogs.some((d) => d.clientId === 'gm-1')).toBe(true);
+    expect(openedDialogs.some((d) => d.clientId === 'player-owner')).toBe(true);
+
+    // GM closes dialog with 'X' -> should NOT force fallback while Player Owner is deciding
+    const gmDialog = openedDialogs.find((d) => d.clientId === 'gm-1')!;
+    gmDialog.config.close();
+    await flushSocket();
+    expect(resolvedByGmInitiator).toBeNull();
+
+    // Player Owner selects Acrobatics -> resolves 'acr' for GM initiator
+    const playerDialog = openedDialogs.find((d) => d.clientId === 'player-owner')!;
+    playerDialog.config.buttons.acrobatics.callback();
+    expect(await gmPromptPromise).toBe('acr');
+    await flushSocket();
+
+    // 3. Player A attacks Player B's actor -> both Player B Owner and GM open dialog;
+    //    GM choosing Athletics closes Player B's open dialog automatically.
+    openedDialogs.length = 0;
+    const playerAUser = { id: 'player-attacker', active: true, isGM: false };
+    (globalThis as any).game.user = playerAUser;
+    currentClientId = 'player-attacker';
+
+    const targetActorNonOwnerView = {
+      ...targetActor,
+      isOwner: false,
+    };
+    const nonOwnerTargetToken = { id: 'TokPc01', name: 'Heroi', actor: targetActorNonOwnerView };
+
+    const playerInitiatedPromise = requestDefenseSkill(
+      'man-2',
+      'shove',
+      'Ladino',
+      nonOwnerTargetToken
+    );
+
+    await flushSocket();
+    expect(openedDialogs.some((d) => d.clientId === 'gm-1')).toBe(true);
+    expect(openedDialogs.some((d) => d.clientId === 'player-owner')).toBe(true);
+
+    const secondGmDialog = openedDialogs.find((d) => d.clientId === 'gm-1')!;
+    const secondPlayerDialog = openedDialogs.find((d) => d.clientId === 'player-owner')!;
+
+    // GM clicks Athletics
+    (globalThis as any).game.user = gmUser;
+    secondGmDialog.config.buttons.athletics.callback();
+
+    expect(await playerInitiatedPromise).toBe('ath');
+    await flushSocket();
+    expect(mockSocket.emit).toHaveBeenCalledWith(
+      expect.any(String),
+      expect.objectContaining({
+        action: SOCKET_ACTION_DEFENSE_RESPONSE,
+        maneuverId: 'man-2',
+        chosenSkill: 'ath',
+      })
+    );
+    expect(secondPlayerDialog.closeSpy).toHaveBeenCalled();
+
+    // 4. Verify registerCombatManeuvers attaches socket listener inside 'ready' when socket was absent in 'init'
+    resetManeuverSocketState();
+    const readyCallbacks: Array<() => Promise<void>> = [];
+    const hookRegistry = {
+      once: vi.fn((hook: string, cb: () => Promise<void>) => {
+        if (hook === 'ready') readyCallbacks.push(cb);
+      }),
+      on: vi.fn(),
+    };
+    (globalThis as any).Hooks = hookRegistry;
+    (globalThis as any).game = {
+      user: { id: 'gm-1', isGM: false },
+      settings: { register: vi.fn() },
+      socket: undefined,
+    };
+
+    registerCombatManeuvers();
+    const lateSocketOn = vi.fn();
+    (globalThis as any).game.socket = { on: lateSocketOn };
+    for (const cb of readyCallbacks) {
+      await cb();
+    }
+    expect(lateSocketOn).toHaveBeenCalledTimes(1);
   });
 });

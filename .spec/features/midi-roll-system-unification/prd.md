@@ -44,6 +44,7 @@ Entretanto, `combat-maneuvers` chamava `ui.EpicRolls5e.requestRoll` diretamente 
 | Suporte preservado a Epic Rolls 5e (`rer`) e fallback nativo D&D 5e | "alternar entre modos de rolagem" | Alta | `AC-034`, `AC-035` |
 | Centralização e bloqueio constitucional para futuras features (`P-013`) | "todas as features de rolagem (exceto quando explicitamente mencionado) use o mesmo sistema" (`ask_question` A1, `2026-12-03`) | Alta | `AC-036` |
 | Fluxo obrigatório `onp-spec-driven` em todos os chats | "espero que todos os chats deste projeto usem essa skill" + `.agents/rules/onp-spec-gate.md` | Alta | `T-002`, `T-006` |
+| Broadcast defensivo para todos os `OWNER`s e `GM`s | "o prompt só aparece pro GM, sendo que deve aparecer para cada jogador que for Owner e pros gamemasters" (`2026-12-03`) | Alta | `AC-037` |
 
 ## Escopo e exclusões
 

@@ -40,6 +40,12 @@
 - Arquivos: src/features/roll-dispatcher/adapter.ts, src/features/combat-maneuvers/adapter.ts, src/main.ts
 - Notas: Executa `npm test`, `npm run build`, `onp-spec verify` em todas as features, `onp-spec audit --ci` e copia `dist/endless-tower.js` para `D:\FoundryVTT\Data\modules\endless-tower\dist\`.
 
+## T-007 — Corrigir broadcast do prompt defensivo para todos os Owners e GMs ativos [concluida]
+
+- Refs: US-035, AC-037
+- Arquivos: module.json, src/features/combat-maneuvers/rules.ts, src/features/combat-maneuvers/adapter.ts, src/features/combat-maneuvers/index.ts, tests/maneuvers.test.ts
+- Notas: Habilita "socket": true no module.json, remove short-circuit por isOwner local, anexa socket listener também em Hooks.once("ready"), resolve todos os destinatários (isGM || ownership[id] === 3) e sincroniza fechamento de diálogos entre clientes.
+
 ## Documentos relacionados
 
 [PRD](prd.md) · [ADR](adr.md) · [TDD](design.md) · [Spec](spec.md) · [Pesquisa](research.md)

@@ -15,15 +15,18 @@
         "summary": "A mudança interfere no domínio da feature midi-roll-system-unification.",
         "files": [
           "src/features/combat-maneuvers/adapter.ts",
-          "src/main.ts"
+          "src/features/combat-maneuvers/index.ts",
+          "src/features/combat-maneuvers/rules.ts",
+          "src/main.ts",
+          "tests/maneuvers.test.ts"
         ],
         "domains": [],
         "rule": ".spec/features/midi-roll-system-unification/prd.md"
       }
     ],
-    "fingerprint": "0346e16db0a45b5536807587443fb0209ae6067fea1b027125a5b5730a5d1531",
+    "fingerprint": "1a35ce982d5d84ac462add8d9dcfe6519a4768d3a1fa9afb8d92ad887f6331d1",
     "ownFingerprint": "b2d2ddca7271596f4b59ed6c4b9c54d3a98458e2a5a1a24c56b44d21ff384969",
-    "reviewedAt": "2026-12-03T17:56:07.503Z",
+    "reviewedAt": "2026-12-03T21:16:55.361Z",
     "documents": [
       ".spec/features/combat-maneuvers/prd.md",
       ".spec/features/combat-maneuvers/adr.md",
@@ -57,6 +60,26 @@
       "ownFingerprint": "b2d2ddca7271596f4b59ed6c4b9c54d3a98458e2a5a1a24c56b44d21ff384969",
       "conflictFingerprint": "b005e3db9836c3554d027dec51f615e99320a8dc779d1d0fa54472442e88ccfb",
       "answeredAt": "2026-12-03T17:56:31.459Z"
+    },
+    {
+      "conflictId": "impacto:midi-roll-system-unification",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Preservar docs antigos, criar nova spec (--grande) + Princípio P-013 na Constituição; (Recommended) Manter diálogo de escolha do defensor (Atletismo vs Acrobacia) e enviar card contestado pronto no chat (silent: true)",
+      "source": "ask_question Q1 & Q2 em 2026-12-03",
+      "fingerprint": "89a602c865663cc7ec8c3a3e75c229b99cd100b59294f6e25b091d060219a7c1",
+      "ownFingerprint": "b2d2ddca7271596f4b59ed6c4b9c54d3a98458e2a5a1a24c56b44d21ff384969",
+      "conflictFingerprint": "9c33174abc17f69c0e95f4edd1b480f5b4e88002017a833fb2aea21aa27fffb4",
+      "answeredAt": "2026-12-03T20:05:57.589Z"
+    },
+    {
+      "conflictId": "impacto:midi-roll-system-unification",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Preservar docs antigos, criar nova spec (--grande) + Princípio P-013 na Constituição; (Recommended) Manter diálogo de escolha do defensor (Atletismo vs Acrobacia) e enviar card contestado pronto no chat (silent: true)",
+      "source": "ask_question Q1 & Q2 em 2026-12-03",
+      "fingerprint": "1a35ce982d5d84ac462add8d9dcfe6519a4768d3a1fa9afb8d92ad887f6331d1",
+      "ownFingerprint": "b2d2ddca7271596f4b59ed6c4b9c54d3a98458e2a5a1a24c56b44d21ff384969",
+      "conflictFingerprint": "9c33174abc17f69c0e95f4edd1b480f5b4e88002017a833fb2aea21aa27fffb4",
+      "answeredAt": "2026-12-03T21:16:55.668Z"
     }
   ]
 }

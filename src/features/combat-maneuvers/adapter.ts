@@ -18,7 +18,9 @@ import {
 import {
   calculatePushVector,
   determineContestWinner,
+  isDefensePromptRecipient,
   normalizeCreatureSize,
+  resolveDefensePromptRecipientIds,
   selectFallbackDefenseSkill,
   validateManeuverPrerequisites,
   type ManeuverType,
@@ -46,6 +48,17 @@ interface ManeuverSocketPayload {
 }
 
 const pendingDefenseResolvers = new Map<string, (chosenSkill: "ath" | "acr") => void>();
+const activeDefenseDialogs = new Map<string, Set<{ closeSilently: () => void }>>();
+let maneuverSocketListenerAttached = false;
+
+function closeActiveDefenseDialogs(maneuverId: string): void {
+  const handles = activeDefenseDialogs.get(maneuverId);
+  if (!handles) return;
+  for (const handle of Array.from(handles)) {
+    handle.closeSilently();
+  }
+  activeDefenseDialogs.delete(maneuverId);
+}
 
 /**
  * Checks whether an item represents one of the module's combat maneuvers.
@@ -269,11 +282,17 @@ async function promptVisibilityDialog(
   });
 }
 
+interface DefenseDialogOutcome {
+  skill: "ath" | "acr";
+  reason: "choice" | "timeout" | "dismissed";
+}
+
 async function showDefenseSelectionDialog(
+  maneuverId: string,
   maneuverName: string,
   attackerName: string,
   targetActor: any
-): Promise<"ath" | "acr"> {
+): Promise<DefenseDialogOutcome> {
   const athMod = targetActor.system?.skills?.ath?.total ?? targetActor.system?.skills?.ath?.mod ?? 0;
   const acrMod = targetActor.system?.skills?.acr?.total ?? targetActor.system?.skills?.acr?.mod ?? 0;
 
@@ -283,14 +302,25 @@ async function showDefenseSelectionDialog(
 
   return new Promise((resolve) => {
     let resolved = false;
+    let silentClose = false;
     let timerInterval: any = null;
     let secondsLeft = Math.floor(DEFENSE_TIMEOUT_MS / 1000);
+    const timerSpanId = `et-seconds-${maneuverId}`;
 
-    const safeResolve = (skill: "ath" | "acr") => {
+    let dialogHandle: { closeSilently: () => void } | null = null;
+
+    const safeResolve = (outcome: DefenseDialogOutcome) => {
       if (resolved) return;
       resolved = true;
       if (timerInterval) clearInterval(timerInterval);
-      resolve(skill);
+      if (dialogHandle) {
+        const handles = activeDefenseDialogs.get(maneuverId);
+        if (handles) {
+          handles.delete(dialogHandle);
+          if (handles.size === 0) activeDefenseDialogs.delete(maneuverId);
+        }
+      }
+      resolve(outcome);
     };
 
     const fallbackLabel =
@@ -303,7 +333,7 @@ async function showDefenseSelectionDialog(
         </p>
         <p class="et-dialog-subtitle">${UI_TEXT.defensePromptSubtitle}</p>
         <div id="et-defense-timer" class="et-dialog-timer">
-          ${UI_TEXT.defenseTimerPrefix} <span id="et-seconds">${secondsLeft}</span>s ${UI_TEXT.defenseTimerFallback(fallbackLabel)}
+          ${UI_TEXT.defenseTimerPrefix} <span id="${timerSpanId}">${secondsLeft}</span>s ${UI_TEXT.defenseTimerFallback(fallbackLabel)}
         </div>
       </div>
     `;
@@ -316,84 +346,152 @@ async function showDefenseSelectionDialog(
           athletics: {
             icon: '<i class="fas fa-fist-raised"></i>',
             label: UI_TEXT.defenseButtonAthletics(athSign),
-            callback: () => safeResolve("ath"),
+            callback: () => safeResolve({ skill: "ath", reason: "choice" }),
           },
           acrobatics: {
             icon: '<i class="fas fa-running"></i>',
             label: UI_TEXT.defenseButtonAcrobatics(acrSign),
-            callback: () => safeResolve("acr"),
+            callback: () => safeResolve({ skill: "acr", reason: "choice" }),
           },
         },
         default: defaultSkill === "acr" ? "acrobatics" : "athletics",
-        close: () => safeResolve(defaultSkill),
+        close: () => safeResolve({ skill: defaultSkill, reason: "dismissed" }),
       },
       { classes: ["et-dialog"] }
     );
+
+    dialogHandle = {
+      closeSilently: () => {
+        if (resolved || silentClose) return;
+        silentClose = true;
+        if (timerInterval) clearInterval(timerInterval);
+        safeResolve({ skill: defaultSkill, reason: "dismissed" });
+        dialog.close?.();
+      },
+    };
+    let handles = activeDefenseDialogs.get(maneuverId);
+    if (!handles) {
+      handles = new Set();
+      activeDefenseDialogs.set(maneuverId, handles);
+    }
+    handles.add(dialogHandle);
 
     dialog.render(true);
 
     timerInterval = setInterval(() => {
       secondsLeft--;
-      const el = document.getElementById("et-seconds");
+      const el =
+        typeof document !== "undefined" ? document.getElementById(timerSpanId) : null;
       if (el) el.textContent = `${secondsLeft}`;
       if (secondsLeft <= 0) {
         clearInterval(timerInterval);
-        dialog.close();
-        safeResolve(defaultSkill);
+        safeResolve({ skill: defaultSkill, reason: "timeout" });
+        dialog.close?.();
       }
     }, 1000);
   });
 }
 
-async function requestDefenseSkill(
+/**
+ * Prompts all active OWNER players and all active GMs to choose a defensive skill,
+ * resolving as soon as any eligible recipient selects Athletics or Acrobatics.
+ */
+export async function requestDefenseSkill(
   maneuverId: string,
   maneuverType: ManeuverType,
   attackerName: string,
   targetToken: any
 ): Promise<"ath" | "acr"> {
   const targetActor = targetToken.actor;
-  const isOwnerLocal = targetActor?.isOwner;
-
-  if (isOwnerLocal) {
-    const def = MANEUVER_DEFINITIONS[maneuverType];
-    return await showDefenseSelectionDialog(def.name, attackerName, targetActor);
-  }
-
-  const activeUsers = (game.users as any)?.filter((u: any) => u.active) || [];
-  const targetOwner =
-    activeUsers.find((u: any) => targetActor.testUserPermission(u, "OWNER") && !u.isGM) ||
-    activeUsers.find((u: any) => u.isGM);
-
   const athMod = targetActor.system?.skills?.ath?.total ?? targetActor.system?.skills?.ath?.mod ?? 0;
   const acrMod = targetActor.system?.skills?.acr?.total ?? targetActor.system?.skills?.acr?.mod ?? 0;
   const defaultSkill = selectFallbackDefenseSkill(athMod, acrMod);
 
-  if (!targetOwner) {
+  const rawUsers = (game as any)?.users;
+  const activeUsers: any[] = rawUsers
+    ? Array.from(rawUsers).filter((u: any) => Boolean(u?.active))
+    : [];
+  const recipientIdSet = new Set(
+    resolveDefensePromptRecipientIds(activeUsers, targetActor?.ownership)
+  );
+  for (const user of activeUsers) {
+    if (user?.id && targetActor?.testUserPermission?.(user, "OWNER")) {
+      recipientIdSet.add(user.id);
+    }
+  }
+
+  const currentUser = (game as any)?.user;
+  const shouldShowLocally =
+    isDefensePromptRecipient(currentUser, targetActor?.ownership) ||
+    Boolean(targetActor?.isOwner);
+  const remoteRecipientIds = Array.from(recipientIdSet).filter((id) => id !== currentUser?.id);
+  const hasRemoteRecipients = remoteRecipientIds.length > 0;
+
+  if (!shouldShowLocally && !hasRemoteRecipients) {
     return defaultSkill;
   }
 
   return new Promise((resolve) => {
-    const timeoutHandle = setTimeout(() => {
-      pendingDefenseResolvers.delete(maneuverId);
-      resolve(defaultSkill);
-    }, DEFENSE_TIMEOUT_MS + DEFENSE_SOCKET_BUFFER_MS);
+    let settled = false;
 
-    pendingDefenseResolvers.set(maneuverId, (chosenSkill) => {
+    const finish = (skill: "ath" | "acr"): void => {
+      if (settled) return;
+      settled = true;
       clearTimeout(timeoutHandle);
-      resolve(chosenSkill);
-    });
-
-    const payload: ManeuverSocketPayload = {
-      action: SOCKET_ACTION_DEFENSE_PROMPT,
-      maneuverId,
-      maneuverType,
-      attackerName,
-      targetName: targetToken.name,
-      targetTokenId: targetToken.id,
-      targetActorUuid: targetActor.uuid,
+      pendingDefenseResolvers.delete(maneuverId);
+      closeActiveDefenseDialogs(maneuverId);
+      resolve(skill);
     };
 
-    (game.socket as any)?.emit(`module.${MODULE_ID}`, payload);
+    const timeoutHandle = setTimeout(() => {
+      if (hasRemoteRecipients) {
+        (game.socket as any)?.emit(`module.${MODULE_ID}`, {
+          action: SOCKET_ACTION_DEFENSE_RESPONSE,
+          maneuverId,
+          chosenSkill: defaultSkill,
+        } satisfies ManeuverSocketPayload);
+      }
+      finish(defaultSkill);
+    }, DEFENSE_TIMEOUT_MS + DEFENSE_SOCKET_BUFFER_MS);
+
+    pendingDefenseResolvers.set(maneuverId, finish);
+
+    if (hasRemoteRecipients) {
+      const payload: ManeuverSocketPayload = {
+        action: SOCKET_ACTION_DEFENSE_PROMPT,
+        maneuverId,
+        maneuverType,
+        attackerName,
+        targetName: targetToken.name,
+        targetTokenId: targetToken.id,
+        targetActorUuid: targetActor.uuid,
+      };
+      console.log(
+        `${MODULE_TITLE} | [Maneuvers] Emitting defense prompt ${maneuverId} (local=${shouldShowLocally}, remoteRecipients=${remoteRecipientIds.join(",")})`
+      );
+      (game.socket as any)?.emit(`module.${MODULE_ID}`, payload);
+    }
+
+    if (shouldShowLocally) {
+      const def = MANEUVER_DEFINITIONS[maneuverType];
+      void showDefenseSelectionDialog(maneuverId, def.name, attackerName, targetActor).then(
+        (outcome) => {
+          if (settled) return;
+          if (outcome.reason === "choice" || outcome.reason === "timeout") {
+            if (hasRemoteRecipients) {
+              (game.socket as any)?.emit(`module.${MODULE_ID}`, {
+                action: SOCKET_ACTION_DEFENSE_RESPONSE,
+                maneuverId,
+                chosenSkill: outcome.skill,
+              } satisfies ManeuverSocketPayload);
+            }
+            finish(outcome.skill);
+          } else if (!hasRemoteRecipients) {
+            finish(outcome.skill);
+          }
+        }
+      );
+    }
   });
 }
 
@@ -772,36 +870,75 @@ export function toggleManeuverEffects(): boolean {
   return next;
 }
 
-function registerSocketListeners(): void {
-  (game.socket as any)?.on(`module.${MODULE_ID}`, async (data: ManeuverSocketPayload) => {
+async function resolveTargetActorFromSocketPayload(data: ManeuverSocketPayload): Promise<any> {
+  if (data.targetTokenId) {
+    const tokenActor = (canvas as any)?.tokens?.get?.(data.targetTokenId)?.actor;
+    if (tokenActor) return tokenActor;
+  }
+  if (data.targetActorUuid) {
+    if (typeof (globalThis as any).fromUuid === "function") {
+      try {
+        const doc = await (globalThis as any).fromUuid(data.targetActorUuid);
+        if (doc?.actor) return doc.actor;
+        if (doc) return doc;
+      } catch {
+        // Ignore and try synchronous lookup below
+      }
+    }
+    if (typeof (globalThis as any).fromUuidSync === "function") {
+      const syncDoc = (globalThis as any).fromUuidSync(data.targetActorUuid);
+      if (syncDoc?.actor) return syncDoc.actor;
+      if (syncDoc) return syncDoc;
+    }
+  }
+  return null;
+}
+
+/**
+ * Attaches the combat maneuver socket listener to coordinate defense prompts across clients.
+ */
+export function attachManeuverSocketListener(forceReattach = false): void {
+  if (maneuverSocketListenerAttached && !forceReattach) return;
+  const socket = (game as any)?.socket;
+  if (!socket?.on) return;
+
+  maneuverSocketListenerAttached = true;
+
+  socket.on(`module.${MODULE_ID}`, async (data: ManeuverSocketPayload) => {
     if (!data || !data.action) return;
 
     if (data.action === SOCKET_ACTION_DEFENSE_PROMPT) {
-      const targetActor: any = data.targetActorUuid ? fromUuidSync(data.targetActorUuid) : null;
-      if (!targetActor || !targetActor.isOwner) return;
+      const targetActor = await resolveTargetActorFromSocketPayload(data);
+      const currentUser = (game as any)?.user;
+      const isEligible =
+        isDefensePromptRecipient(currentUser, targetActor?.ownership) ||
+        Boolean(targetActor?.isOwner);
 
-      if ((game.user as any)?.isGM && targetActor.hasPlayerOwner) {
-        const activePlayerOwner = (game.users as any)?.some(
-          (u: any) => u.active && !u.isGM && targetActor.testUserPermission(u, "OWNER")
-        );
-        if (activePlayerOwner) return;
-      }
+      console.log(
+        `${MODULE_TITLE} | [Maneuvers] Received defense prompt ${data.maneuverId} (user=${currentUser?.id}, eligible=${isEligible}, actor=${targetActor?.name ?? "missing"})`
+      );
+
+      if (!targetActor || !isEligible) return;
 
       const maneuverType = data.maneuverType || "grapple";
       const maneuverDef = MANEUVER_DEFINITIONS[maneuverType];
-      const chosenSkill = await showDefenseSelectionDialog(
+      const outcome = await showDefenseSelectionDialog(
+        data.maneuverId,
         maneuverDef.name,
         data.attackerName || UI_TEXT.defaultAttackerName,
         targetActor
       );
 
-      const responsePayload: ManeuverSocketPayload = {
-        action: SOCKET_ACTION_DEFENSE_RESPONSE,
-        maneuverId: data.maneuverId,
-        chosenSkill,
-      };
-      (game.socket as any)?.emit(`module.${MODULE_ID}`, responsePayload);
+      if (outcome.reason === "choice") {
+        const responsePayload: ManeuverSocketPayload = {
+          action: SOCKET_ACTION_DEFENSE_RESPONSE,
+          maneuverId: data.maneuverId,
+          chosenSkill: outcome.skill,
+        };
+        (game.socket as any)?.emit(`module.${MODULE_ID}`, responsePayload);
+      }
     } else if (data.action === SOCKET_ACTION_DEFENSE_RESPONSE) {
+      closeActiveDefenseDialogs(data.maneuverId);
       const resolver = pendingDefenseResolvers.get(data.maneuverId);
       if (resolver && data.chosenSkill) {
         pendingDefenseResolvers.delete(data.maneuverId);
@@ -809,6 +946,18 @@ function registerSocketListeners(): void {
       }
     }
   });
+}
+
+/**
+ * Resets internal maneuver socket and dialog state (intended for automated tests).
+ */
+export function resetManeuverSocketState(): void {
+  pendingDefenseResolvers.clear();
+  for (const maneuverId of Array.from(activeDefenseDialogs.keys())) {
+    closeActiveDefenseDialogs(maneuverId);
+  }
+  activeDefenseDialogs.clear();
+  maneuverSocketListenerAttached = false;
 }
 
 /**
@@ -826,9 +975,10 @@ export function registerCombatManeuvers(): void {
     default: true,
   });
 
-  registerSocketListeners();
+  attachManeuverSocketListener();
 
   Hooks.once("ready", async () => {
+    attachManeuverSocketListener();
     await syncManeuversOnAllActors();
   });
 

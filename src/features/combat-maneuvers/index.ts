@@ -6,6 +6,9 @@ export {
   getManeuverTypeFromItem,
   toggleManeuverEffects,
   executeManeuverWorkflow,
+  requestDefenseSkill,
+  attachManeuverSocketListener,
+  resetManeuverSocketState,
   type ManeuverDefinition,
 } from "./adapter";
 export {
@@ -16,12 +19,16 @@ export {
   calculatePushVector,
   normalizeCreatureSize,
   selectFallbackDefenseSkill,
+  OWNER_PERMISSION_LEVEL,
+  isDefensePromptRecipient,
+  resolveDefensePromptRecipientIds,
   type ManeuverType,
   type CreatureSize,
   type CreatureInfo,
   type ManeuverValidationResult,
   type DisarmModifiers,
   type Point2D,
+  type DefensePromptUser,
 } from "./rules";
 export {
   MANEUVER_DEFINITIONS,

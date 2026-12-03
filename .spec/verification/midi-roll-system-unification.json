@@ -1,11 +1,11 @@
 {
   "feature": "midi-roll-system-unification",
-  "timestamp": "2026-12-03T17:56:49.761Z",
-  "gitRev": "2066ce0",
+  "timestamp": "2026-12-03T21:17:22.725Z",
+  "gitRev": "7b2c7bf",
   "command": "npx vitest run --reporter=json --outputFile=.spec/verification/raw.json",
   "reporter": "vitest-json",
   "exitCode": 0,
-  "testsParsed": 74,
+  "testsParsed": 75,
   "results": {
     "AC-031": {
       "status": "pass",
@@ -35,6 +35,11 @@
     "AC-036": {
       "status": "pass",
       "testName": "RollDispatcher — Unified Midi-QoL Roll Routing AC-036: Delegates combat-maneuvers contested rolls exclusively to roll-dispatcher @spec:AC-036 AC-036: Delegates combat-maneuvers contested rolls exclusively to roll-dispatcher @spec:AC-036",
+      "method": "vitest-json"
+    },
+    "AC-037": {
+      "status": "pass",
+      "testName": "US-035 — Defense prompt multi-recipient broadcast AC-037: Broadcasts defense prompt simultaneously to all active OWNER players and GMs @spec:AC-037 AC-037: Broadcasts defense prompt simultaneously to all active OWNER players and GMs @spec:AC-037",
       "method": "vitest-json"
     }
   },

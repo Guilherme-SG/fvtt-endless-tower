@@ -166,5 +166,6 @@ Resumo das 3 alternativas analisadas no [ADR](adr.md#alternativas-consideradas):
   - `US-032` / `AC-032`, `AC-033` → `ADR-002` → Seções 5 e 6 → `T-001`, `T-003`, `T-005` → `tests/roll-dispatcher.test.ts` (`@spec:AC-032`, `@spec:AC-033`)
   - `US-033` / `AC-034`, `AC-035` → `ADR-002` → Seção 5 → `T-003`, `T-005` → `tests/roll-dispatcher.test.ts` (`@spec:AC-034`, `@spec:AC-035`)
   - `US-034` / `AC-036` → `P-013` / `ADR-002` → Seções 4 e 9 → `T-002`, `T-004`, `T-005` → `tests/roll-dispatcher.test.ts` (`@spec:AC-036`) e `tests/principles.test.ts` (`@principle:P-013`)
+  - `US-035` / `AC-037` → Correção de broadcast defensivo (`OWNER` + `GM` e ciclo `ready` do `game.socket`) → Seções 5 e 9 → `T-007` → `tests/maneuvers.test.ts` (`@spec:AC-037`)
 
 Estrutura baseada no [Technical Design Doc Creator, Tech Leads Club](https://github.com/tech-leads-club/agent-skills/blob/main/packages/skills-catalog/skills/%28creation%29/create-technical-design-doc/SKILL.md); texto e requisitos de rastreabilidade adaptados para este projeto.

@@ -15,7 +15,10 @@
         "summary": "A mudança interfere no domínio da feature combat-maneuvers.",
         "files": [
           "src/features/combat-maneuvers/adapter.ts",
-          "src/main.ts"
+          "src/features/combat-maneuvers/index.ts",
+          "src/features/combat-maneuvers/rules.ts",
+          "src/main.ts",
+          "tests/maneuvers.test.ts"
         ],
         "domains": [],
         "rule": ".spec/features/combat-maneuvers/prd.md"
@@ -26,9 +29,9 @@
         "rule": ".spec/features/combat-maneuvers/adr.md"
       }
     ],
-    "fingerprint": "7a374b8e8ed863da168784ed75dc183e9a8b1704a112f21ebe27697e712cecc3",
-    "ownFingerprint": "75594cd8b078c3a877c5f249094aabde609338c120816529723d592fd6a2a873",
-    "reviewedAt": "2026-12-03T17:56:08.087Z",
+    "fingerprint": "13cd32648ab2049f081949b61e25f250fa16a21457e4c840f98b85a64de104f8",
+    "ownFingerprint": "2356fec37de489e5789bb92f378243c650a67a24d27d382bd053ca842015e0b2",
+    "reviewedAt": "2026-12-03T21:16:54.418Z",
     "documents": [
       ".spec/features/combat-maneuvers/prd.md",
       ".spec/features/combat-maneuvers/adr.md",
@@ -92,6 +95,46 @@
       "ownFingerprint": "75594cd8b078c3a877c5f249094aabde609338c120816529723d592fd6a2a873",
       "conflictFingerprint": "a0055040e97e9bf244f00f441217fc3cb8237c27c4bfc891dd570e30ff996f24",
       "answeredAt": "2026-12-03T17:56:08.646Z"
+    },
+    {
+      "conflictId": "impacto:combat-maneuvers",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Preservar docs antigos, criar nova spec (--grande) + Princípio P-013 na Constituição; (Recommended) Manter diálogo de escolha do defensor (Atletismo vs Acrobacia) e enviar card contestado pronto no chat (silent: true)",
+      "source": "ask_question Q1 & Q2 em 2026-12-03",
+      "fingerprint": "cfdc82068a039dced34c028d1099a27b82a19bcf50462a5589854cf394a3fd43",
+      "ownFingerprint": "4d1f7f73ca9aa6969e52f57a73b5c3b8828fde7fcabe928534d9a053cc3f023c",
+      "conflictFingerprint": "5527afed9bbcd904df3429e52fa348d954deae0df61105938a846873046330fd",
+      "answeredAt": "2026-12-03T20:05:55.878Z"
+    },
+    {
+      "conflictId": "adr001-ac026-epic-rolls",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Preservar docs antigos, criar nova spec (--grande) + Princípio P-013 na Constituição",
+      "source": "ask_question Q1 em 2026-12-03",
+      "fingerprint": "cfdc82068a039dced34c028d1099a27b82a19bcf50462a5589854cf394a3fd43",
+      "ownFingerprint": "4d1f7f73ca9aa6969e52f57a73b5c3b8828fde7fcabe928534d9a053cc3f023c",
+      "conflictFingerprint": "a0055040e97e9bf244f00f441217fc3cb8237c27c4bfc891dd570e30ff996f24",
+      "answeredAt": "2026-12-03T20:05:56.445Z"
+    },
+    {
+      "conflictId": "impacto:combat-maneuvers",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Preservar docs antigos, criar nova spec (--grande) + Princípio P-013 na Constituição; (Recommended) Manter diálogo de escolha do defensor (Atletismo vs Acrobacia) e enviar card contestado pronto no chat (silent: true)",
+      "source": "ask_question Q1 & Q2 em 2026-12-03",
+      "fingerprint": "13cd32648ab2049f081949b61e25f250fa16a21457e4c840f98b85a64de104f8",
+      "ownFingerprint": "2356fec37de489e5789bb92f378243c650a67a24d27d382bd053ca842015e0b2",
+      "conflictFingerprint": "5527afed9bbcd904df3429e52fa348d954deae0df61105938a846873046330fd",
+      "answeredAt": "2026-12-03T21:16:54.767Z"
+    },
+    {
+      "conflictId": "adr001-ac026-epic-rolls",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Preservar docs antigos, criar nova spec (--grande) + Princípio P-013 na Constituição",
+      "source": "ask_question Q1 em 2026-12-03",
+      "fingerprint": "13cd32648ab2049f081949b61e25f250fa16a21457e4c840f98b85a64de104f8",
+      "ownFingerprint": "2356fec37de489e5789bb92f378243c650a67a24d27d382bd053ca842015e0b2",
+      "conflictFingerprint": "a0055040e97e9bf244f00f441217fc3cb8237c27c4bfc891dd570e30ff996f24",
+      "answeredAt": "2026-12-03T21:16:55.067Z"
     }
   ]
 }

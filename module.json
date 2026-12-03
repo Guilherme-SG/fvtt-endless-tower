@@ -4,6 +4,7 @@
   "title": "Endless Tower",
   "description": "Personal module with homebrew blessings, combat sounds, critical tables, and custom mechanics for D&D 5e.",
   "version": "0.1.0",
+  "socket": true,
   "compatibility": {
     "minimum": "13",
     "verified": "13"

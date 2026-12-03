@@ -792,6 +792,33 @@
       "primeiraVez": "2026-12-03T17:55:20.464Z",
       "ultimaVez": "2026-12-03T17:55:20.464Z",
       "gitRev": "2066ce0"
+    },
+    "VERIFY_FALHOU::midi-roll-system-unification::AC-037": {
+      "codigo": "VERIFY_FALHOU",
+      "feature": "midi-roll-system-unification",
+      "ref": "AC-037",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-12-03T20:06:33.004Z",
+      "ultimaVez": "2026-12-03T20:08:04.182Z",
+      "gitRev": "7b2c7bf"
+    },
+    "TASK_CONCLUIDA_SEM_PROVA::midi-roll-system-unification::T-007": {
+      "codigo": "TASK_CONCLUIDA_SEM_PROVA",
+      "feature": "midi-roll-system-unification",
+      "ref": "T-007",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-12-03T20:06:49.157Z",
+      "ultimaVez": "2026-12-03T20:08:19.082Z",
+      "gitRev": "7b2c7bf"
+    },
+    "AC_SEM_PROVA::midi-roll-system-unification::AC-037": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "midi-roll-system-unification",
+      "ref": "AC-037",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-12-03T20:06:49.159Z",
+      "ultimaVez": "2026-12-03T20:08:19.084Z",
+      "gitRev": "7b2c7bf"
     }
   }
 }

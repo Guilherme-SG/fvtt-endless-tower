@@ -174,3 +174,38 @@ export function normalizeCreatureSize(size: string | undefined): CreatureSize {
 export function selectFallbackDefenseSkill(athMod: number, acrMod: number): "ath" | "acr" {
   return acrMod > athMod ? "acr" : "ath";
 }
+
+export const OWNER_PERMISSION_LEVEL = 3;
+
+export interface DefensePromptUser {
+  id: string;
+  active?: boolean;
+  isGM?: boolean;
+}
+
+/**
+ * Determines whether a user should receive the defense skill prompt for a target actor:
+ * every active GM and every active user with OWNER (level 3) permission.
+ */
+export function isDefensePromptRecipient(
+  user: DefensePromptUser | null | undefined,
+  ownership: Record<string, number> | null | undefined
+): boolean {
+  if (!user || user.active === false) return false;
+  if (user.isGM) return true;
+  if (!ownership) return false;
+  if (ownership[user.id] === OWNER_PERMISSION_LEVEL) return true;
+  return ownership.default === OWNER_PERMISSION_LEVEL;
+}
+
+/**
+ * Resolves the list of user IDs that must receive the defense skill selection dialog.
+ */
+export function resolveDefensePromptRecipientIds(
+  users: ReadonlyArray<DefensePromptUser>,
+  ownership: Record<string, number> | null | undefined
+): string[] {
+  return users
+    .filter((u) => isDefensePromptRecipient(u, ownership))
+    .map((u) => u.id);
+}

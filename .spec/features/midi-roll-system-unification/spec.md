@@ -77,6 +77,20 @@ para que todas as features futuras herdem automaticamente o sistema configurado 
 - **Quando** a suíte de princípios e de integração verifica os adaptadores,
 - **Então** `src/features/combat-maneuvers/adapter.ts` utiliza `requestContestedSkillRoll` de `../roll-dispatcher`, não possui nenhuma referência direta a `EpicRolls5e` ou `MonksTokenBar`, e todas as demais features sob `src/features/` obedecem ao guardrail `@principle:P-013`.
 
+---
+
+### US-035 — Broadcast do Prompt de Defesa para Todos os Owners e GMs
+
+Como Mestre ou jogador dono de uma criatura alvo de uma manobra,
+quero que o prompt de escolha defensiva (Atletismo vs Acrobacia) seja exibido simultaneamente para todos os jogadores com permissão `OWNER` no alvo e para todos os GMs ativos,
+para que qualquer proprietário legítimo ou Mestre possa responder rapidamente sem ficar bloqueado quando um GM inicia a manobra.
+
+#### AC-037 — Entrega simultânea do diálogo defensivo a todos os Owners e GMs ativos
+
+- **Dado** um alvo com um ou mais jogadores `OWNER` (`ownership[id] === 3`) e um ou mais `GM`s ativos (independentemente de quem iniciou a manobra),
+- **Quando** a manobra solicita a escolha de perícia defensiva (`Atletismo` vs `Acrobacia`),
+- **Então** todos os jogadores `OWNER` ativos e todos os `GM`s ativos recebem o diálogo simultaneamente (via listener anexado no `ready`), a primeira resposta explícita define a perícia e fecha automaticamente os diálogos abertos nos demais clientes, e fechar o diálogo sem escolher (`X`) não interrompe a espera enquanto houver outros destinatários ativos.
+
 ## Fora de escopo
 
 - Alteração de rolagens utilitárias não-d20 (`1dc` em `abracado-pelo-destino`, `1d4 - 1` em `sensorial-deturpation`, `RollTable.draw()` em `critical-encounter`).
