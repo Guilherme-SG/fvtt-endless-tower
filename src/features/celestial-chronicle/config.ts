@@ -6,6 +6,7 @@ export const MIN_CYCLE_INTERVAL_SEC = 15;
 export const DEFAULT_GIFT_CHANCE_PERCENT = 0.5;
 export const GATE_REVEAL_DURATION_MS = 850;
 export const QUOTE_FADE_DURATION_MS = 350;
+export const SHORT_QUOTE_MAX_LENGTH = 65;
 export const TRANSITION_PARTICLE_COUNT = 40;
 
 export const UI_TEXT = {
@@ -45,6 +46,8 @@ export const UI_TEXT = {
   fallbackQuoteText: "Desconfio que o lago é o anjo.",
   fallbackQuoteAuthor: "Jogadores do Lago / 4 Asas",
   pauseTooltip: "Jogo Pausado",
+  pauseStateLabel: "Pausado",
+  pauseAuthorEyebrow: "Crônica",
   transitionAlt: "Transição Celestial",
   transitionHint: "Clique para continuar",
   sceneConfigLabel: "Endless Tower: Imagem de Transição (Splash Art)",

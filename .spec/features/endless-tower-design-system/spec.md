@@ -109,11 +109,11 @@ Como Mestre da Torre, quero que anúncios de chefes, combates decisivos e alerta
 
 Como usuário da mesa, quero que a tela de pausa e as transições de cena exibam citações filosóficas da Torre com proporções equilibradas e sem congelar o canvas do Foundry.
 
-#### AC-013 — Barra de pausa com largura intrínseca ajustada e citação centralizada
+#### AC-013 — Barra de pausa retangular em 3 zonas ancorada no `#ui-middle` abaixo das janelas
 
 - **Dado** o jogo pausado pelo Mestre da Torre
 - **Quando** a barra de pausa `.et-pause-bar` é renderizada
-- **Então** ela deve ter largura ajustada ao conteúdo (`width: fit-content; max-width: min(580px, 86vw);`), com ícone de pausa estilizado e citação em itálico com autor centralizado.
+- **Então** `#et-pause-overlay` deve estar ancorado na base de `section#ui-middle` (sem cruzar `#ui-left` ou `#ui-right`) em camada inferior às janelas/fichas (`z-index: 10`), com vinheta radial desacoplada apenas sobre o canvas (`z-index: 1`); a barra retangular deve possuir `width: min(1040px, 100%)`, `min-height: 80px`, bordas arredondadas (`border-radius: var(--et-radius-md)`), `pointer-events: none` e layout em 3 zonas: estado `✧ || ✧` + `PAUSADO` à esquerda (`.et-pause-status`), citação alinhada à esquerda com leitura ampla no centro (`.et-pause-content`) sem truncamento, e selo `CRÔNICA` + autor à direita (`.et-pause-meta`) separado por divisórias hairline.
 
 #### AC-014 — Transição de cena em DOM overlay desacoplada do PixiJS
 

@@ -17,20 +17,58 @@ body.mld-paused:after {
 }
 
 /* ==========================================================================
-   2. In-Game Pause (Soft Vignette + Lower-Third Bar)
+   2. In-Game Pause (Canvas Vignette + Docked #ui-middle Rectangular Bar)
    ========================================================================== */
-#et-pause-overlay {
+
+/* Subtle canvas-only border vignette — sits above #board and below #interface & windows */
+#et-pause-vignette {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 999;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 65%, rgba(10, 8, 6, 0.38) 100%);
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.35s cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+#et-pause-vignette.et-active {
+  opacity: 1;
+}
+
+#et-pause-vignette:not(.et-active) {
+  display: none !important;
+}
+
+/* Ensure section#ui-middle establishes a positioning context for the docked pause bar */
+section#ui-middle:has(#et-pause-overlay) {
+  position: relative;
+}
+
+/* Pause container anchored to bottom of section#ui-middle (below Foundry windows/sheets) */
+#et-pause-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 10;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
-  padding-bottom: calc(75px + 2.5vh);
+  padding: 0 0.75rem 3rem 0.75rem;
+  box-sizing: border-box;
   opacity: 0;
   transition: opacity 0.35s cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+/* Safe fallback if mounted on body before #ui-middle renders */
+body > #et-pause-overlay {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
 }
 
 #et-pause-overlay.et-active {
@@ -41,49 +79,53 @@ body.mld-paused:after {
   display: none !important;
 }
 
-/* Subtle border vignette — zero canvas blur so maps and tokens remain 100% crisp and readable */
-.et-pause-vignette {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 65%, rgba(10, 8, 6, 0.38) 100%);
-  z-index: 1;
-}
-
-/* Lower-Third Pause Bar */
+/* Docked Rectangular 3-Zone Pause Bar */
 .et-pause-bar {
   position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  width: fit-content;
-  max-width: min(580px, 86vw);
-  padding: 0.85rem 1.8rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(130px, 210px);
+  align-items: stretch;
+  width: min(1040px, 100%);
+  min-height: 80px;
+  box-sizing: border-box;
+  padding: 0.75rem 1.25rem;
   background: var(--et-obsidian-88);
   border: 1px solid var(--et-glass-border);
-  border-radius: var(--et-radius-pill);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.85), 0 0 24px rgba(217, 184, 101, 0.25);
+  border-radius: var(--et-radius-md);
+  box-shadow: var(--et-shadow-md);
   backdrop-filter: var(--et-blur-md);
   -webkit-backdrop-filter: var(--et-blur-md);
   transform: translateY(12px);
   transition: transform 0.45s cubic-bezier(0.15, 0.85, 0.35, 1.2);
-  pointer-events: auto;
+  pointer-events: none;
 }
 
 #et-pause-overlay.et-active .et-pause-bar {
   transform: translateY(0);
 }
 
-/* Minimalist Runic Glyph */
+/* Zone 1: Pause Status Anchor (Left) */
+.et-pause-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.22rem;
+  min-width: 5.5rem;
+  padding-right: 1.15rem;
+  border-right: 1px solid var(--et-glass-border-subtle);
+  user-select: none;
+  flex-shrink: 0;
+}
+
 .et-pause-glyph {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: center;
+  gap: 0.35rem;
   color: var(--et-gold);
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   user-select: none;
-  flex-shrink: 0;
   filter: drop-shadow(0 0 6px var(--et-gold-glow));
 }
 
@@ -95,35 +137,53 @@ body.mld-paused:after {
 }
 
 .et-pause-glyph .et-rune-sparkle {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   opacity: 0.8;
 }
 
-/* Quote Layout in Lower-Third */
+.et-pause-label {
+  color: var(--et-gold-deep);
+  font-family: var(--et-font-cinematic);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+/* Zone 2: Editorial Quote Reading Area (Center) */
 .et-pause-content {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: flex-start;
   text-align: left;
+  padding: 0 1.25rem;
   min-width: 0;
   transition: opacity 0.35s ease;
 }
 
-.et-pause-content.et-fade {
+.et-pause-content.is-short {
+  align-items: center;
+  text-align: center;
+}
+
+.et-pause-content.et-fade,
+.et-pause-meta.et-fade {
   opacity: 0;
 }
 
 .et-quote-text {
   color: var(--et-ivory);
   font-family: var(--et-font-cinematic);
-  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  font-size: clamp(0.92rem, 1.15vw, 1.05rem);
   font-weight: 400;
-  line-height: 1.35;
+  line-height: 1.45;
   margin: 0;
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
   white-space: normal;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow: visible;
 }
 
 .et-quote-body {
@@ -146,15 +206,51 @@ body.mld-paused:after {
   filter: drop-shadow(0 0 4px var(--et-gold-glow));
 }
 
+/* Zone 3: Author Attribution Badge (Right) */
+.et-pause-meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  text-align: right;
+  padding-left: 1.15rem;
+  border-left: 1px solid var(--et-glass-border-subtle);
+  min-width: 0;
+  transition: opacity 0.35s ease;
+}
+
+.et-pause-meta-eyebrow {
+  color: var(--et-ivory-muted);
+  font-family: var(--et-font-cinematic);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
 .et-quote-author {
   color: var(--et-gold-deep);
   font-family: var(--et-font-cinematic);
-  font-size: clamp(0.78rem, 1.1vw, 0.88rem);
+  font-size: clamp(0.76rem, 1vw, 0.86rem);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-top: 0.2rem;
-  opacity: 0.9;
+  margin-top: 0.35rem;
+  opacity: 0.92;
+  text-align: center;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+.et-pause-meta .et-quote-author {
+  color: var(--et-gold);
+  font-size: clamp(0.74rem, 0.95vw, 0.84rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.06em;
+  margin-top: 0;
+  text-align: right;
+  overflow-wrap: break-word;
 }
 
 /* ==========================================================================

@@ -18,6 +18,7 @@ import {
 import {
   calculateRemainingTransitionMs,
   formatQuoteHTML,
+  isShortQuote,
   parseQuoteText,
   shouldTriggerSecretGift,
   shuffleDeck,
@@ -150,6 +151,7 @@ export class CelestialChronicle {
   private particleController: ParticleController | null = null;
 
   private pauseOverlayEl: HTMLElement | null = null;
+  private pauseVignetteEl: HTMLElement | null = null;
   private pauseTextEl: HTMLElement | null = null;
   private pauseAuthorEl: HTMLElement | null = null;
 
@@ -328,33 +330,50 @@ export class CelestialChronicle {
   }
 
   private injectDOM(): void {
-    if (document.getElementById("et-pause-overlay")) return;
+    if (!document.getElementById("et-pause-vignette")) {
+      const pauseVignette = document.createElement("div");
+      pauseVignette.id = "et-pause-vignette";
+      pauseVignette.className = "et-pause-vignette";
+      document.body.appendChild(pauseVignette);
+      this.pauseVignetteEl = pauseVignette;
+    } else {
+      this.pauseVignetteEl = document.getElementById("et-pause-vignette");
+    }
 
-    const pauseOverlay = document.createElement("div");
-    pauseOverlay.id = "et-pause-overlay";
-    pauseOverlay.innerHTML = `
-      <div class="et-pause-vignette"></div>
+    if (!document.getElementById("et-pause-overlay")) {
+      const pauseOverlay = document.createElement("div");
+      pauseOverlay.id = "et-pause-overlay";
+      pauseOverlay.innerHTML = `
       <div class="et-pause-bar">
-        <div class="et-pause-glyph" title="${UI_TEXT.pauseTooltip}">
-          <span class="et-rune-sparkle">✧</span>
-          <span class="et-rune-bars">||</span>
-          <span class="et-rune-sparkle">✧</span>
+        <div class="et-pause-status" title="${UI_TEXT.pauseTooltip}">
+          <div class="et-pause-glyph">
+            <span class="et-rune-sparkle">✧</span>
+            <span class="et-rune-bars">||</span>
+            <span class="et-rune-sparkle">✧</span>
+          </div>
+          <span class="et-pause-label">${UI_TEXT.pauseStateLabel}</span>
         </div>
         <div class="et-pause-content">
           <p class="et-quote-text"></p>
+        </div>
+        <div class="et-pause-meta">
+          <span class="et-pause-meta-eyebrow">${UI_TEXT.pauseAuthorEyebrow}</span>
           <span class="et-quote-author"></span>
         </div>
       </div>
     `;
-    document.body.appendChild(pauseOverlay);
+      const uiMiddle = document.getElementById("ui-middle");
+      (uiMiddle ?? document.body).appendChild(pauseOverlay);
 
-    this.pauseOverlayEl = pauseOverlay;
-    this.pauseTextEl = pauseOverlay.querySelector(".et-quote-text");
-    this.pauseAuthorEl = pauseOverlay.querySelector(".et-quote-author");
+      this.pauseOverlayEl = pauseOverlay;
+      this.pauseTextEl = pauseOverlay.querySelector(".et-quote-text");
+      this.pauseAuthorEl = pauseOverlay.querySelector(".et-quote-author");
+    }
 
-    const transitionScreen = document.createElement("div");
-    transitionScreen.id = "et-transition-screen";
-    transitionScreen.innerHTML = `
+    if (!document.getElementById("et-transition-screen")) {
+      const transitionScreen = document.createElement("div");
+      transitionScreen.id = "et-transition-screen";
+      transitionScreen.innerHTML = `
       <img class="et-transition-bg" src="" alt="${UI_TEXT.transitionAlt}" />
       <div class="et-transition-overlay"></div>
       <div class="et-transition-rays"></div>
@@ -365,17 +384,18 @@ export class CelestialChronicle {
       </div>
       <div class="et-transition-hint">${UI_TEXT.transitionHint}</div>
     `;
-    document.body.appendChild(transitionScreen);
+      document.body.appendChild(transitionScreen);
 
-    this.transitionScreenEl = transitionScreen;
-    this.transitionBgEl = transitionScreen.querySelector(".et-transition-bg");
-    this.transitionTextEl = transitionScreen.querySelector(".et-transition-card .et-quote-text");
-    this.transitionAuthorEl = transitionScreen.querySelector(".et-transition-card .et-quote-author");
-    this.transitionParticlesEl = transitionScreen.querySelector("#et-transition-particles");
+      this.transitionScreenEl = transitionScreen;
+      this.transitionBgEl = transitionScreen.querySelector(".et-transition-bg");
+      this.transitionTextEl = transitionScreen.querySelector(".et-transition-card .et-quote-text");
+      this.transitionAuthorEl = transitionScreen.querySelector(".et-transition-card .et-quote-author");
+      this.transitionParticlesEl = transitionScreen.querySelector("#et-transition-particles");
 
-    transitionScreen.addEventListener("click", () => {
-      this.handleEarlyDismiss();
-    });
+      transitionScreen.addEventListener("click", () => {
+        this.handleEarlyDismiss();
+      });
+    }
   }
 
   private registerHooks(): void {
@@ -413,11 +433,24 @@ export class CelestialChronicle {
   }
 
   private ensureDOM(): void {
-    if (!document.getElementById("et-pause-overlay") || !this.pauseOverlayEl?.isConnected) {
+    if (
+      !document.getElementById("et-pause-overlay") ||
+      !document.getElementById("et-pause-vignette") ||
+      !this.pauseOverlayEl?.isConnected ||
+      !this.pauseVignetteEl?.isConnected
+    ) {
       this.pauseOverlayEl = null;
+      this.pauseVignetteEl = null;
       this.transitionScreenEl?.remove();
       document.getElementById("et-pause-overlay")?.remove();
+      document.getElementById("et-pause-vignette")?.remove();
       this.injectDOM();
+      return;
+    }
+
+    const uiMiddle = document.getElementById("ui-middle");
+    if (uiMiddle && this.pauseOverlayEl && this.pauseOverlayEl.parentElement !== uiMiddle) {
+      uiMiddle.appendChild(this.pauseOverlayEl);
     }
   }
 
@@ -451,6 +484,8 @@ export class CelestialChronicle {
       state: this.state,
       worldReady: this.isWorldReady,
       overlayInDom: !!overlay,
+      overlayParentId: overlay?.parentElement?.id ?? null,
+      vignetteInDom: Boolean(document.getElementById("et-pause-vignette")),
       overlayClasses: overlay?.className,
       overlayDisplay: overlay ? getComputedStyle(overlay).display : null,
       overlayOpacity: overlay ? getComputedStyle(overlay).opacity : null,
@@ -470,19 +505,24 @@ export class CelestialChronicle {
 
     if (this.pauseTextEl && this.pauseAuthorEl) {
       this.pauseTextEl.innerHTML = formatQuoteHTML(currentQuote.text);
-      this.pauseAuthorEl.textContent = `— ${currentQuote.author.toUpperCase()}`;
+      this.pauseAuthorEl.textContent = currentQuote.author.toUpperCase();
     }
 
     const contentEl = this.pauseOverlayEl.querySelector(".et-pause-content");
+    const metaEl = this.pauseOverlayEl.querySelector(".et-pause-meta");
+    contentEl?.classList.toggle("is-short", isShortQuote(currentQuote.text));
     contentEl?.classList.remove("et-fade");
+    metaEl?.classList.remove("et-fade");
 
     this.pauseOverlayEl.classList.add("et-active");
+    this.pauseVignetteEl?.classList.add("et-active");
     this.startQuoteCycling();
   }
 
   private hidePauseOverlay(): void {
     if (!this.pauseOverlayEl) return;
     this.pauseOverlayEl.classList.remove("et-active");
+    this.pauseVignetteEl?.classList.remove("et-active");
     this.stopQuoteCycling();
   }
 
@@ -490,18 +530,22 @@ export class CelestialChronicle {
     if (!this.pauseTextEl || !this.pauseAuthorEl) return;
 
     const contentEl = this.pauseOverlayEl?.querySelector(".et-pause-content");
+    const metaEl = this.pauseOverlayEl?.querySelector(".et-pause-meta");
     if (contentEl) {
       contentEl.classList.add("et-fade");
+      metaEl?.classList.add("et-fade");
       setTimeout(() => {
         if (this.pauseTextEl && this.pauseAuthorEl) {
           this.pauseTextEl.innerHTML = formatQuoteHTML(quote.text);
-          this.pauseAuthorEl.textContent = `— ${quote.author.toUpperCase()}`;
+          this.pauseAuthorEl.textContent = quote.author.toUpperCase();
         }
+        contentEl.classList.toggle("is-short", isShortQuote(quote.text));
         contentEl.classList.remove("et-fade");
+        metaEl?.classList.remove("et-fade");
       }, QUOTE_FADE_DURATION_MS);
     } else {
       this.pauseTextEl.innerHTML = formatQuoteHTML(quote.text);
-      this.pauseAuthorEl.textContent = `— ${quote.author.toUpperCase()}`;
+      this.pauseAuthorEl.textContent = quote.author.toUpperCase();
     }
   }
 
@@ -540,6 +584,7 @@ export class CelestialChronicle {
     if (this.pauseOverlayEl) {
       this.pauseOverlayEl.classList.remove("et-active");
     }
+    this.pauseVignetteEl?.classList.remove("et-active");
 
     this.isCanvasReady = false;
     this.isTransitionRevealing = false;
@@ -622,6 +667,7 @@ export class CelestialChronicle {
       this.isTransitionRevealing = false;
 
       this.pauseOverlayEl?.classList.remove("et-active");
+      this.pauseVignetteEl?.classList.remove("et-active");
       this.syncPause("transition-end");
     }, GATE_REVEAL_DURATION_MS);
   }

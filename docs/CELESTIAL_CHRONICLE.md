@@ -6,10 +6,13 @@ O **Celestial Chronicle** é o subsistema nativo do Endless Tower para pausas e 
 
 ## Recursos Principais
 
-### 1. Pausa Tática (Lower-Third)
-- **Zero interferência tática**: Em vez de bloquear o centro da tela com um ícone rotativo pesado, o modo de pausa do Endless Tower exibe um banner inferior translúcido em vidro fosco (*frosted glass*), mantendo o centro do mapa 100% visível para discussões e decisões de combate.
-- **Runa Minimalista**: O indicador de pausa utiliza glifos celestiais (`✧ || ✧`) com pulsação suave em ouro.
-- **Rotação de Citações**: Durante intervalos prolongados (bio, lanche), as frases trocam automaticamente via *cross-fade* suave a cada 45 segundos (configurável).
+### 1. Pausa Tática (Dock Retangular em `#ui-middle` — Anatomia em 3 Zonas)
+- **Zero interferência tática e abaixo das janelas**: Em vez de bloquear o centro da tela ou cobrir fichas abertas, o modo de pausa do Endless Tower exibe um retângulo arredondado em vidro fosco (*frosted glass*) ancorado na base de `section#ui-middle` (sem cruzar as laterais `#ui-left` / `#ui-right`), com altura mínima consistente (`80px`) e `pointer-events: none` para não impedir cliques no mapa. A vinheta radial sutil permanece restrita ao canvas, abaixo de toda a HUD e janelas do Foundry.
+- **Hierarquia em 3 zonas sem competição de espaço**:
+  - **Esquerda**: Glifos celestiais (`✧ || ✧`) com pulsação suave em ouro + rótulo `PAUSADO` separado por divisória *hairline*.
+  - **Centro**: Área ampla de leitura para a citação alinhada à esquerda, sem truncamento para frases longas.
+  - **Direita**: Selo `CRÔNICA` e autoria alinhados à direita com divisória *hairline*, mantendo equilíbrio visual em citações curtas e longas.
+- **Rotação de Citações**: Durante intervalos prolongados (bio, lanche), texto e autoria trocam em sincronia via *cross-fade* suave a cada 45 segundos (configurável).
 
 ### 2. Transições de Cena Cinemáticas (Living Art + Celestial Gate)
 - **Arte Splash Completa**: Ao trocar de cena, uma tela cinematográfica em tela cheia exibe a ilustração com efeito Ken Burns, raios de luz suaves e partículas douradas flutuantes (*Golden Motes*).

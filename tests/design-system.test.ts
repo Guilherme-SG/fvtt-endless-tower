@@ -529,14 +529,27 @@ describe("Endless Tower Design System (Celestial Chronicle)", () => {
   describe("US-005 — Pausa Celestial e Transições de Cena", () => {
     /**
      * @spec:AC-013
-     * Barra de pausa com largura intrínseca ajustada e citação centralizada.
+     * Barra de pausa retangular em 3 zonas ancorada no rodapé de section#ui-middle abaixo de janelas/fichas.
      */
-    it("@spec:AC-013 barra de pausa possui largura ajustada ao conteúdo e limite máximo equilibrado", () => {
+    it("@spec:AC-013 barra de pausa ancora no #ui-middle abaixo de janelas em layout editorial de 3 zonas", () => {
       const chronicleCss = read("styles/chronicle.css");
+      const chronicleTs = read("src/features/celestial-chronicle/adapter.ts");
 
+      expect(chronicleCss).toMatch(/section#ui-middle:has\(#et-pause-overlay\)/);
+      expect(chronicleCss).toMatch(/#et-pause-vignette[\s\S]*z-index:\s*1\b/);
+      expect(chronicleCss).toMatch(/#et-pause-overlay[\s\S]*z-index:\s*10\b/);
       expect(chronicleCss).toMatch(/\.et-pause-bar/);
-      expect(chronicleCss).toMatch(/width:\s*fit-content/);
-      expect(chronicleCss).toMatch(/max-width:\s*min\(580px/);
+      expect(chronicleCss).toMatch(/\.et-pause-status/);
+      expect(chronicleCss).toMatch(/\.et-pause-content\.is-short/);
+      expect(chronicleCss).toMatch(/\.et-pause-meta/);
+      expect(chronicleCss).toMatch(/grid-template-columns:\s*auto\s+minmax\(0,\s*1fr\)\s+minmax\(130px,\s*210px\)/);
+      expect(chronicleCss).toMatch(/width:\s*min\(1040px,\s*100%\)/);
+      expect(chronicleCss).toMatch(/min-height:\s*80px/);
+      expect(chronicleCss).toMatch(/border-radius:\s*var\(--et-radius-md\)/);
+      expect(chronicleCss).toMatch(/\.et-pause-bar[\s\S]*pointer-events:\s*none/);
+      expect(chronicleTs).toMatch(/document\.getElementById\("ui-middle"\)/);
+      expect(chronicleTs).toMatch(/et-pause-status/);
+      expect(chronicleTs).toMatch(/et-pause-meta/);
     });
 
     /**

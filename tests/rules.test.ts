@@ -11,6 +11,7 @@ import {
   measureMinDistanceChebyshev,
   isBearerIsolated,
 } from "../src/features/solitude/rules";
+import { isShortQuote } from "../src/features/celestial-chronicle/rules";
 
 describe("Regras Puras (P-003: Desacoplamento do Foundry)", () => {
   describe("Regras de Conjuração (spellcasting)", () => {
@@ -112,6 +113,14 @@ describe("Regras Puras (P-003: Desacoplamento do Foundry)", () => {
         bounds: { x: 300, y: 0, width: 1, height: 1 },
       };
       expect(isBearerIsolated(bearer, [allyFar])).toBe(true);
+    });
+  });
+
+  describe("Regras da Crônica Celestial (chronicle)", () => {
+    it("classifica citações curtas (<= 65 caracteres) para centralização adaptativa", () => {
+      expect(isShortQuote("UwU")).toBe(true);
+      expect(isShortQuote("O barco é real.")).toBe(true);
+      expect(isShortQuote("Cassinos, circos, coliseus podem ser considerados como templos e santuários de Calax.")).toBe(false);
     });
   });
 });

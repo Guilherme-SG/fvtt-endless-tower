@@ -1,5 +1,5 @@
 import { type Quote } from "../../types/chronicle";
-import { UI_TEXT } from "./config";
+import { SHORT_QUOTE_MAX_LENGTH, UI_TEXT } from "./config";
 
 /**
  * Parses a raw quote line in the format 'Quote text — Author' or 'Quote text - Author'.
@@ -67,4 +67,11 @@ export function calculateRemainingTransitionMs(
 ): number {
   const minDurationMs = Math.max(1, minDurationSeconds) * 1000;
   return Math.max(0, minDurationMs - elapsedMs);
+}
+
+/**
+ * Returns true when a quote fits comfortably on a single line and should center inside the pause bar.
+ */
+export function isShortQuote(text: string): boolean {
+  return text.trim().length <= SHORT_QUOTE_MAX_LENGTH;
 }
