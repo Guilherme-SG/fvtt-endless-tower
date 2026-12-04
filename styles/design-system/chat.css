@@ -970,16 +970,25 @@ body.et-celestial-active .dice-tray button.dice-tray__roll:hover {
 .et-camping-chat-card .et-camp-chat-badge {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.25rem;
-  padding: 0.15rem 0.45rem;
-  border-radius: var(--et-radius-pill);
+  padding: 0.22rem 0.5rem;
+  border-radius: var(--et-radius-sm);
   font-family: var(--et-font-cinematic);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.04em;
+  line-height: 1.2;
   text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-sizing: border-box;
   background: var(--et-obsidian-well);
   color: var(--et-gold);
+}
+
+.et-camping-chat-card .et-card-header .et-camp-chat-badge {
+  width: auto;
 }
 
 .et-camping-chat-card .et-camp-chat-badge.is-success {
@@ -1008,12 +1017,25 @@ body.et-celestial-active .dice-tray button.dice-tray__roll:hover {
 }
 
 .et-camping-chat-card .et-camp-chat-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.25rem 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7.4rem;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.32rem 0;
   border-bottom: 1px solid var(--et-glass-border-subtle);
+}
+
+.et-camping-chat-card .et-camp-chat-row.is-empty {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.et-camping-chat-card .et-camp-chat-row > :first-child {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.et-camping-chat-card .et-camp-chat-row .et-camp-chat-badge {
+  width: 100%;
 }
 
 .et-camping-chat-card .et-camp-chat-row:last-child {

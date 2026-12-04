@@ -435,10 +435,11 @@ export const UI_TEXT = {
   statusPending: "Escolhendo",
   statusRolledPass: (total: number) => `Sucesso (${total})`,
   statusRolledFail: (total: number) => `Falha (${total})`,
-  statusAutoPass: "Sucesso Automático",
+  statusAutoPass: "Auto-Sucesso",
   statusLookoutYes: "De Vigília",
   statusLookoutNo: "Descansando",
   statusWaitingGm: "Esperando Gamemaster...",
+  offSceneBadge: "Fora da cena",
 
   // Phase 1: Making Camp
   makingCampTitle: "Fase 1 — Montagem do Acampamento",
@@ -446,7 +447,7 @@ export const UI_TEXT = {
     "Escolha Survival (STR/INT/WIS) ou uma perícia alternativa (Athletics, Nature, Animal Handling) e confirme Pronto. 0 falhas = CD 5 · 1 falha = CD 10 · 2+ falhas = CD 15.",
   makingCampSkillLabel: "Perícia / Atributo",
   makingCampNoGearLabel: "Sem saco de dormir/tenda (Desvantagem)",
-  startMakingCampRollsBtn: "Iniciar Montagem",
+  startMakingCampRollsBtn: "Montar Acampamento",
   forceAdvanceMakingCampBtn: "Avançar Forçadamente",
 
   // Phase 2: Lookout
@@ -456,6 +457,7 @@ export const UI_TEXT = {
   lookoutToggleYes: "Ficar de Vigília",
   lookoutToggleNo: "Não Ficar de Vigília",
   lookoutBonusGearLabel: "Equipamento/armadilha de alerta (Vantagem)",
+  lookoutCountLabel: (count: number) => (count === 1 ? "1 vigia marcado" : `${count} vigias marcados`),
   startLookoutRollsBtn: "Iniciar Vigília",
   skipLookoutToActivitiesBtn: "Avançar sem Vigia",
 
@@ -464,6 +466,7 @@ export const UI_TEXT = {
   activitiesHelp:
     "Escolha sua atividade de acampamento e, se necessário, troque o atributo do teste em 1 clique. Os vigias descansam enquanto o grupo atua.",
   lookoutExcludedNotice: "Você está de vigília neste descanso e não realiza atividades extras.",
+  lookoutExcludedStripTitle: "Em Vigília (sem atividades extras)",
   abilityOverrideLabel: "Atributo do teste (1 clique):",
   targetAllyLabel: "Aliado a inspirar (não você nem vigia):",
   selectToolLabel: "Ferramenta / Teste:",
@@ -489,6 +492,7 @@ export const UI_TEXT = {
 
   // Spells drawer
   spellsDrawerToggle: "Magias & Preparativos",
+  spellsPendingSuffix: (count: number) => (count === 1 ? " + 1 pendente" : ` + ${count} pendentes`),
   spellsPresetPartyOwned: "Na ficha do grupo",
   spellsCreativeTitle: "+ Magia / Uso Criativo",
   spellsCreativeNamePlaceholder: "Nome da magia ou uso criativo...",
@@ -531,9 +535,11 @@ export const UI_TEXT = {
   // Chat cards
   chatMakingCampTitle: "Montagem do Acampamento",
   chatMakingCampResultSummary: (failures: number, dc: number, bonfireBonus: number) => {
+    const failWord = failures === 1 ? "falha" : "falhas";
+    const bonusWord = bonfireBonus === 1 ? "falha reduzida" : "falhas reduzidas";
     const bonusText =
-      bonfireBonus > 0 ? ` (${bonfireBonus} falha reduzida por magia de acampamento)` : "";
-    return `Resultado: ${failures} falha(s)${bonusText} → Atividades com CD ${dc}.`;
+      bonfireBonus > 0 ? ` (${bonfireBonus} ${bonusWord} por magia de acampamento)` : "";
+    return `Resultado: ${failures} ${failWord}${bonusText} → Atividades com CD ${dc}.`;
   },
   chatLookoutTitle: "Resultado da Vigília",
   chatLookoutSuccessDetail: "Pontos fracos protegidos com sucesso.",
@@ -547,6 +553,10 @@ export const UI_TEXT = {
   chatFalseAlertSuccess: "O vigia percebeu que era apenas um alarme falso e manteve o descanso.",
   chatFalseAlertFailure: "O vigia acordou o grupo sem necessidade; o sono foi perturbado.",
   chatSummaryTitle: "Resumo do Amanhecer — Fim do Acampamento",
+  chatSummaryStats: (participants: number, events: number) =>
+    `${participants} ${participants === 1 ? "participante" : "participantes"} · ${events} ${events === 1 ? "incidente noturno" : "incidentes noturnos"}`,
+  chatAwardBadgeNormal: "Inspiração",
+  chatAwardBadgeBlessed: "Abençoado",
   chatBonusRollLine: (label: string, total: number) => `${label}: +${total} (${BONUS_DICE_FORMULA})`,
   chatInspirationAwarded: (actorName: string, isBlessed: boolean) =>
     `${actorName} recebeu ${isBlessed ? BLESSED_INSPIRATION_DIE_NAME : INSPIRATION_DIE_NAME}`,

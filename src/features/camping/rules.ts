@@ -833,10 +833,15 @@ export function applyActivityResultsAndResolveAwards(
 
     if (total === null) return p;
 
-    const passed =
-      p.activity.activityId === "playGame"
+    const passed = res
+      ? p.activity.activityId === "playGame"
         ? p.activity.passed
-        : total >= session.activityDc;
+        : total >= session.activityDc
+      : p.activity.passed !== null
+        ? p.activity.passed
+        : p.activity.activityId === "playGame"
+          ? p.activity.passed
+          : total >= session.activityDc;
 
     return {
       ...p,
@@ -851,16 +856,21 @@ export function applyActivityResultsAndResolveAwards(
   });
 
   // Resolve Play a Game winners (2+ players: highest wins with shared ties; 1 player: vs activityDc)
+  // Only recompute when at least one playGame participant was freshly rolled or still lacks an outcome,
+  // preserving manual GM toggles after returning via Voltar Fase.
   const gameParticipants = updatedParticipants.filter(
     (p) => !p.isLookout && p.activity.activityId === "playGame" && p.activity.rollTotal !== null
   );
-  if (gameParticipants.length === 1) {
+  const shouldRecomputePlayGame = gameParticipants.some(
+    (gp) => byActorUuid.has(gp.actorUuid) || gp.activity.passed === null
+  );
+  if (shouldRecomputePlayGame && gameParticipants.length === 1) {
     const solo = gameParticipants[0];
     const soloWon = (solo.activity.rollTotal ?? 0) >= session.activityDc;
     updatedParticipants = updatedParticipants.map((p) =>
       p.id === solo.id ? { ...p, activity: { ...p.activity, passed: soloWon } } : p
     );
-  } else if (gameParticipants.length >= 2) {
+  } else if (shouldRecomputePlayGame && gameParticipants.length >= 2) {
     const maxScore = Math.max(...gameParticipants.map((p) => p.activity.rollTotal ?? -Infinity));
     updatedParticipants = updatedParticipants.map((p) => {
       if (p.isLookout || p.activity.activityId !== "playGame" || p.activity.rollTotal === null) {
@@ -1450,7 +1460,7 @@ export function resetParticipantRoll(
         ...session,
         participants: session.participants.map((p) =>
           p.id === participantId
-            ? { ...p, makingCamp: { ...p.makingCamp, rollTotal: null, passed: null } }
+            ? { ...p, makingCamp: { ...p.makingCamp, ready: false, rollTotal: null, passed: null } }
             : p
         ),
         updatedAt: now,
@@ -1468,6 +1478,7 @@ export function resetParticipantRoll(
           p.id === participantId
             ? {
                 ...p,
+                lookoutReady: false,
                 lookoutRollTotal: null,
                 lookoutPassed: null,
                 lookoutFailed: false,
@@ -1490,6 +1501,7 @@ export function resetParticipantRoll(
             ...p,
             activity: {
               ...p.activity,
+              ready: false,
               rollTotal: null,
               passed: null,
               bonusRollTotal: null,
@@ -1770,11 +1782,11 @@ export function buildCampSummaryCardHtml(
             (a) =>
               `<li class="et-camp-chat-row">
                 <span class="et-camp-chat-award ${a.variant === "blessed" ? "is-blessed" : ""}">✦ ${escapeHtml(UI_TEXT.chatInspirationAwarded(a.actorName, a.variant === "blessed"))}</span>
-                <span class="et-camp-chat-badge is-success">${escapeHtml(a.variant === "blessed" ? BLESSED_INSPIRATION_DIE_NAME : INSPIRATION_DIE_NAME)}</span>
+                <span class="et-camp-chat-badge is-success">${escapeHtml(a.variant === "blessed" ? UI_TEXT.chatAwardBadgeBlessed : UI_TEXT.chatAwardBadgeNormal)}</span>
               </li>`
           )
           .join("")
-      : `<li class="et-camp-chat-row"><span>Nenhuma inspiração de descanso concedida nesta noite.</span></li>`;
+      : `<li class="et-camp-chat-row is-empty"><span>Nenhuma inspiração de descanso concedida nesta noite.</span></li>`;
 
   const approvedSpells = session.spells
     .filter((s) => s.approved)
@@ -1788,7 +1800,7 @@ export function buildCampSummaryCardHtml(
         <span class="et-camp-chat-badge is-success">${escapeHtml(UI_TEXT.dcBadgeLabel(session.activityDc))}</span>
       </div>
       <div class="et-card-body">
-        <p><strong>${escapeHtml(session.campaignName)}</strong> · ${session.participants.length} participante(s) · ${session.nightEvents.length} incidente(s) noturno(s).</p>
+        <p><strong>${escapeHtml(session.campaignName)}</strong> · ${escapeHtml(UI_TEXT.chatSummaryStats(session.participants.length, session.nightEvents.length))}.</p>
         ${approvedSpells ? `<p><strong>Magias usadas:</strong> ${approvedSpells}</p>` : ""}
         <ul class="et-camp-chat-list">${awardsList}</ul>
         ${appliedLongRest ? `<div class="et-card-roll-result">${escapeHtml(UI_TEXT.chatLongRestApplied)}</div>` : ""}

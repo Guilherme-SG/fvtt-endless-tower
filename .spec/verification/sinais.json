@@ -527,10 +527,10 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "endless-tower-design-system",
       "ref": "—",
-      "ocorrencias": 4,
+      "ocorrencias": 5,
       "primeiraVez": "2026-11-17T01:15:29.428Z",
-      "ultimaVez": "2026-12-03T23:35:51.383Z",
-      "gitRev": "b83c46f"
+      "ultimaVez": "2026-12-04T03:05:01.497Z",
+      "gitRev": "57bd3b4"
     },
     "ARQUIVO_ORFAO::—::src/features/design-system/celestial-sheets.ts": {
       "codigo": "ARQUIVO_ORFAO",
@@ -734,10 +734,10 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "combat-maneuvers",
       "ref": "—",
-      "ocorrencias": 4,
+      "ocorrencias": 5,
       "primeiraVez": "2026-11-18T18:18:53.773Z",
-      "ultimaVez": "2026-12-03T23:35:51.383Z",
-      "gitRev": "b83c46f"
+      "ultimaVez": "2026-12-04T03:05:01.496Z",
+      "gitRev": "57bd3b4"
     },
     "REVISAO_IMPACTO_PENDENTE::midi-roll-system-unification::.spec\\features\\midi-roll-system-unification\\governance.json": {
       "codigo": "REVISAO_IMPACTO_PENDENTE",
@@ -833,10 +833,10 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "midi-roll-system-unification",
       "ref": "—",
-      "ocorrencias": 1,
+      "ocorrencias": 2,
       "primeiraVez": "2026-12-03T23:35:51.383Z",
-      "ultimaVez": "2026-12-03T23:35:51.383Z",
-      "gitRev": "b83c46f"
+      "ultimaVez": "2026-12-04T03:05:01.497Z",
+      "gitRev": "57bd3b4"
     }
   }
 }

@@ -455,8 +455,8 @@ class CampingWindow extends RuntimeApplicationV2 {
       resizable: true,
     },
     position: {
-      width: 780,
-      height: 660,
+      width: 960,
+      height: 780,
     },
   };
 
@@ -1180,8 +1180,10 @@ export class CampingManager {
     for (const p of getNonLookoutParticipants(workingSession)) {
       const res = rollResults.find((r) => r.actorUuid === p.actorUuid);
       const total = res ? res.total : p.activity.rollTotal;
-      const passed = total !== null && total >= workingSession.activityDc;
-      if (!passed) continue;
+      const passed = res
+        ? total !== null && total >= workingSession.activityDc
+        : p.activity.passed === true;
+      if (!passed || (p.activity.bonusRollTotal !== null && p.activity.bonusRollTotal !== undefined && !res)) continue;
 
       const needsCookBonus =
         p.activity.activityId === "cook-food" &&
@@ -1781,7 +1783,10 @@ export class CampingManager {
                   <label class="et-camp-token-chip ${selected ? "is-selected" : ""}">
                     <input type="checkbox" data-camp-toggle-actor="${escapeHtml(c.actor.id)}" ${selected ? "checked" : ""} />
                     <img class="et-camp-avatar" src="${escapeHtml(c.actor.img)}" alt="${escapeHtml(c.actor.name)}" />
-                    <span>${escapeHtml(c.actor.name)}</span>
+                    <span class="et-camp-token-info">
+                      <span class="et-camp-token-name">${escapeHtml(c.actor.name)}</span>
+                      ${!c.tokenId ? `<span class="et-camp-offscene-tag">${escapeHtml(UI_TEXT.offSceneBadge)}</span>` : ""}
+                    </span>
                   </label>
                 `;
               })
@@ -1808,7 +1813,7 @@ export class CampingManager {
     const headerBtn = `
       <div class="et-camp-panel-header">
         <button type="button" class="et-camp-btn et-camp-btn-azure et-camp-btn-sm" data-camp-action="toggle-spells-drawer">
-          <i class="fa-solid fa-sparkles"></i> ${escapeHtml(UI_TEXT.spellsDrawerToggle)} (${activeCount}${pendingCount > 0 ? ` + ${pendingCount} pendente` : ""})
+          <i class="fa-solid fa-sparkles"></i> ${escapeHtml(UI_TEXT.spellsDrawerToggle)} (${activeCount}${pendingCount > 0 ? escapeHtml(UI_TEXT.spellsPendingSuffix(pendingCount)) : ""})
         </button>
       </div>
     `;
@@ -2009,6 +2014,12 @@ export class CampingManager {
           p.lookoutReady ? UI_TEXT.statusReady : UI_TEXT.statusPending
         )}</span>`;
 
+        const modPill = mods.autoSuccess
+          ? `<span class="et-camp-pill is-ready">${escapeHtml(UI_TEXT.statusAutoPass)}</span>`
+          : !p.lookoutHasGearOrMagic && mods.advantage
+            ? `<span class="et-camp-pill is-azure">Vantagem (Magia)</span>`
+            : "";
+
         return `
           <div class="et-camp-participant-card ${p.lookoutReady ? "is-ready" : ""}">
             <div class="et-camp-participant-head">
@@ -2019,6 +2030,8 @@ export class CampingManager {
               <div class="et-camp-topbar-actions">${pill}${readyPill}</div>
             </div>
 
+            ${modPill ? `<div class="et-camp-topbar-actions">${modPill}</div>` : ""}
+
             <div class="et-camp-ability-pills">
               <button type="button" class="et-camp-btn et-camp-btn-sm ${p.isLookout ? "et-camp-btn-primary" : ""}" data-camp-action="lk-set-duty" data-participant-id="${escapeHtml(p.id)}" data-lookout="true" ${!canEdit || locked ? "disabled" : ""}>${escapeHtml(UI_TEXT.lookoutToggleYes)}</button>
               <button type="button" class="et-camp-btn et-camp-btn-sm ${!p.isLookout ? "et-camp-btn-emerald" : ""}" data-camp-action="lk-set-duty" data-participant-id="${escapeHtml(p.id)}" data-lookout="false" ${!canEdit || locked ? "disabled" : ""}>${escapeHtml(UI_TEXT.lookoutToggleNo)}</button>
@@ -2028,7 +2041,7 @@ export class CampingManager {
               p.isLookout
                 ? `<label class="et-camp-checkbox-row">
                     <input type="checkbox" data-camp-action="lk-toggle-gear" data-participant-id="${escapeHtml(p.id)}" ${p.lookoutHasGearOrMagic ? "checked" : ""} ${!canEdit || locked ? "disabled" : ""} />
-                    <span>${escapeHtml(UI_TEXT.lookoutBonusGearLabel)}${mods.autoSuccess ? " (Auto-sucesso ativo!)" : mods.advantage ? " (Vantagem ativa)" : ""}</span>
+                    <span>${escapeHtml(UI_TEXT.lookoutBonusGearLabel)}</span>
                   </label>`
                 : ""
             }
@@ -2057,7 +2070,7 @@ export class CampingManager {
         ${
           isGM
             ? `<div class="et-camp-footer">
-                <span class="et-camp-help">${lookoutsCount} vigia(s) marcado(s) · ${escapeHtml(UI_TEXT.activityDcBadgeLabel(session.activityDc))}</span>
+                <span class="et-camp-help">${escapeHtml(UI_TEXT.lookoutCountLabel(lookoutsCount))} · ${escapeHtml(UI_TEXT.activityDcBadgeLabel(session.activityDc))}</span>
                 <button type="button" class="et-camp-btn et-camp-btn-primary" data-camp-action="gm-start-lookout">
                   <i class="fa-solid fa-eye"></i> ${escapeHtml(
                     lookoutsCount > 0 ? UI_TEXT.startLookoutRollsBtn : UI_TEXT.skipLookoutToActivitiesBtn
@@ -2071,22 +2084,33 @@ export class CampingManager {
   }
 
   private renderActivitiesPhaseHtml(session: CampSession, isGM: boolean): string {
-    const cards = session.participants
-      .map((p) => {
-        if (p.isLookout) {
-          return `
-            <div class="et-camp-participant-card">
-              <div class="et-camp-participant-head">
-                <div class="et-camp-participant-identity">
-                  <img class="et-camp-avatar" src="${escapeHtml(p.img)}" alt="${escapeHtml(p.name)}" />
-                  <span class="et-camp-participant-name">${escapeHtml(p.name)}</span>
-                </div>
-                <span class="et-camp-pill is-warning">${escapeHtml(UI_TEXT.statusLookoutYes)}</span>
-              </div>
-              <p class="et-camp-help">${escapeHtml(UI_TEXT.lookoutExcludedNotice)}</p>
+    const lookouts = session.participants.filter((p) => p.isLookout);
+    const activeParticipants = session.participants.filter((p) => !p.isLookout);
+
+    const lookoutStripHtml =
+      lookouts.length > 0
+        ? `
+          <div class="et-camp-lookout-strip">
+            <span class="et-camp-label"><i class="fa-solid fa-eye"></i> ${escapeHtml(UI_TEXT.lookoutExcludedStripTitle)}</span>
+            <div class="et-camp-lookout-strip-list">
+              ${lookouts
+                .map(
+                  (p) => `
+                    <span class="et-camp-lookout-chip">
+                      <img class="et-camp-avatar is-sm" src="${escapeHtml(p.img)}" alt="${escapeHtml(p.name)}" />
+                      <span>${escapeHtml(p.name)}</span>
+                      <span class="et-camp-pill is-warning">${escapeHtml(UI_TEXT.statusLookoutYes)}</span>
+                    </span>
+                  `
+                )
+                .join("")}
             </div>
-          `;
-        }
+          </div>
+        `
+        : "";
+
+    const cards = activeParticipants
+      .map((p) => {
 
         const canEdit = (isGM || userOwnsActor(p.actorId)) && p.activity.rollTotal === null;
         const locked = p.activity.ready || p.activity.rollTotal !== null;
@@ -2286,7 +2310,12 @@ export class CampingManager {
           <h3 class="et-camp-panel-title">${escapeHtml(UI_TEXT.activitiesTitle)}</h3>
         </div>
         <p class="et-camp-help">${escapeHtml(UI_TEXT.activitiesHelp)}</p>
-        <div class="et-camp-participant-grid">${cards}</div>
+        ${lookoutStripHtml}
+        ${
+          activeParticipants.length > 0
+            ? `<div class="et-camp-participant-grid is-activities">${cards}</div>`
+            : `<p class="et-camp-help">${escapeHtml(UI_TEXT.lookoutExcludedNotice)}</p>`
+        }
         ${
           isGM
             ? `<div class="et-camp-footer">

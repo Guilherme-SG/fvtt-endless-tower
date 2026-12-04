@@ -1017,8 +1017,43 @@ describe("Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contr
     const toggled = toggleParticipantOutcomeManually(session, "activities", "a1");
     expect(toggled.awardsToGrant).toHaveLength(1);
 
+    // GM manual override (Alternar Sucesso/Falha) survives re-running/advancing activities without new roll results
+    const preservedStandard = applyActivityResultsAndResolveAwards(toggled.session, [], {});
+    expect(preservedStandard.session.participants[0].activity.passed).toBe(true);
+    expect(preservedStandard.awards).toHaveLength(1);
+
+    // Same override preservation holds for Play a Game
+    const gameSessionBase = applyPlayerActionToSession(
+      { ...session, participants: [{ ...p1, activity: { ...p1.activity, activityId: "playGame" } }, p2] },
+      { type: "setActivityChoice", participantId: "a2", patch: { activityId: "playGame", abilityOverride: "int" } }
+    );
+    const rolledGame = applyActivityResultsAndResolveAwards(gameSessionBase, [
+      { actorUuid: "Actor.a1", tokenId: "t1", total: 9, passed: false },
+      { actorUuid: "Actor.a2", tokenId: "t2", total: 14, passed: true },
+    ]).session;
+    const toggledGame = toggleParticipantOutcomeManually(rolledGame, "activities", "a1");
+    const preservedGame = applyActivityResultsAndResolveAwards(toggledGame.session, [], {});
+    expect(preservedGame.session.participants[0].activity.passed).toBe(true);
+    expect(preservedGame.session.participants[1].activity.passed).toBe(true);
+
     const resetRes = resetParticipantRoll(toggled.session, "activities", "a1");
     expect(resetRes.awardsToRevoke).toHaveLength(1);
+    expect(resetRes.session.participants[0].activity.ready).toBe(false);
+
+    // Refazer unlocks ready state in making-camp and lookout too
+    const resetMc = resetParticipantRoll(
+      { ...session, participants: [{ ...p1, makingCamp: { ...p1.makingCamp, ready: true, rollTotal: 8, passed: false } }] },
+      "making-camp",
+      "a1"
+    );
+    expect(resetMc.session.participants[0].makingCamp.ready).toBe(false);
+
+    const resetLk = resetParticipantRoll(
+      { ...session, participants: [{ ...p1, isLookout: true, lookoutReady: true, lookoutRollTotal: 8, lookoutPassed: false }] },
+      "lookout",
+      "a1"
+    );
+    expect(resetLk.session.participants[0].lookoutReady).toBe(false);
 
     const reverted = revertToPreviousPhase(toggled.session);
     expect(reverted.session.phase).toBe("lookout");
@@ -1057,7 +1092,98 @@ describe("Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contr
 
     // PT-BR player copy preserving EN spell/skill/ability identifiers
     expect(UI_TEXT.startCampButton).toBe("Iniciar Acampamento");
+    expect(UI_TEXT.startMakingCampRollsBtn).toBe("Montar Acampamento");
     expect(UI_TEXT.nightPromptNeutralFlavor).toContain("WIS (Perception)");
+
+    // Natural PT-BR singular/plural helpers (no "(s)")
+    expect(UI_TEXT.chatMakingCampResultSummary(0, 5, 0)).toContain("0 falhas");
+    expect(UI_TEXT.chatMakingCampResultSummary(1, 10, 0)).toContain("1 falha");
+    expect(UI_TEXT.chatMakingCampResultSummary(1, 5, 1)).toContain("1 falha reduzida");
+    expect(UI_TEXT.chatMakingCampResultSummary(2, 10, 2)).toContain("2 falhas reduzidas");
+    expect(UI_TEXT.lookoutCountLabel(1)).toBe("1 vigia marcado");
+    expect(UI_TEXT.lookoutCountLabel(2)).toBe("2 vigias marcados");
+    expect(UI_TEXT.chatSummaryStats(1, 1)).toBe("1 participante · 1 incidente noturno");
+    expect(UI_TEXT.chatSummaryStats(3, 2)).toBe("3 participantes · 2 incidentes noturnos");
+
+    // Layout & badge CSS guarantees: Foundry button height reset, soft rounded rectangles, fixed-width chat badge column
+    expect(campingCss).toContain(".et-camp-root button");
+    expect(campingCss).toContain("height: auto !important");
+    expect(campingCss).toContain("flex-wrap: wrap");
+    expect(campingCss).not.toContain("border-radius: var(--et-radius-pill)");
+
+    const chatCss = fs.readFileSync(
+      path.join(rootDir, "styles/design-system/chat.css"),
+      "utf-8"
+    );
+    expect(chatCss).toContain("grid-template-columns: minmax(0, 1fr)");
+    expect(chatCss).toContain("border-radius: var(--et-radius-sm)");
+
+    // Rendered window checks: Lookout removes "(Vantagem ativa)", Activities isolates lookouts in strip
+    const pLookout = createCampParticipant({
+      actorId: "a1",
+      actorUuid: "Actor.a1",
+      tokenId: "t1",
+      name: "Vigia",
+      img: "a.png",
+    });
+    pLookout.isLookout = true;
+    pLookout.lookoutHasGearOrMagic = true;
+    const pCamper = createCampParticipant({
+      actorId: "a2",
+      actorUuid: "Actor.a2",
+      tokenId: "",
+      name: "Camper",
+      img: "b.png",
+    });
+    const uiSession = createCampSession({
+      id: "s-ui",
+      campaignId: "c-ui",
+      campaignName: "UI Test",
+      sceneId: "sc1",
+      difficulty: "10",
+      participants: [pLookout, pCamper],
+    });
+    uiSession.phase = "lookout";
+    (globalThis as any).game = {
+      user: { isGM: true, id: "gm", viewedScene: "sc1" },
+      settings: {
+        get: vi.fn((_mod: string, key: string) =>
+          key === "campSessions" ? { "c-ui": uiSession } : { "c-ui": { id: "c-ui", name: "UI Test", createdAt: 1, lastPlayedAt: 1 } }
+        ),
+      },
+      actors: new Map(),
+      users: { contents: [] },
+    };
+    const mgr = CampingManager.getInstance();
+    mgr.resetState();
+    const lookoutHtml = mgr.renderWindowHtml();
+    expect(lookoutHtml).not.toContain("(Vantagem ativa)");
+    expect(lookoutHtml).toContain("1 vigia marcado");
+
+    // Tiny Hut renders Auto-Sucesso badge in its own strip below the header so participant name never truncates
+    uiSession.spells = [
+      {
+        id: "preset-tiny-hut",
+        presetId: "tiny-hut",
+        name: "Leomund's Tiny Hut",
+        effectType: "lookoutAutoSuccess",
+        addedByName: "GM",
+        approved: true,
+        phaseHint: "lookout",
+      },
+    ];
+    mgr.resetState();
+    const hutLookoutHtml = mgr.renderWindowHtml();
+    expect(hutLookoutHtml).toContain(UI_TEXT.statusAutoPass);
+    const headerBlockMatch = hutLookoutHtml.match(/<div class="et-camp-participant-head">[\s\S]*?<\/div>\s*<\/div>/);
+    expect(headerBlockMatch?.[0] ?? "").not.toContain(UI_TEXT.statusAutoPass);
+    uiSession.spells = [];
+
+    uiSession.phase = "activities";
+    mgr.resetState();
+    const activitiesHtml = mgr.renderWindowHtml();
+    expect(activitiesHtml).toContain("et-camp-lookout-strip");
+    expect(activitiesHtml).toContain("et-camp-participant-grid is-activities");
 
     // Idempotent DOM listener binding prevents exponential re-render freeze on rapid toggles
     const listeners: Record<string, Array<(ev: any) => void>> = {};
@@ -1068,7 +1194,6 @@ describe("Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contr
         listeners[type].push(fn);
       }),
     };
-    const mgr = CampingManager.getInstance();
     mgr.bindWindowEvents(mockRoot);
     mgr.bindWindowEvents(mockRoot);
     mgr.bindWindowEvents(mockRoot);

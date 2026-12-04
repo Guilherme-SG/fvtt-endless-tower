@@ -1,7 +1,7 @@
 {
   "feature": "camping-system",
-  "timestamp": "2026-12-04T02:17:16.521Z",
-  "gitRev": "b83c46f",
+  "timestamp": "2026-12-04T04:33:17.609Z",
+  "gitRev": "57bd3b4",
   "command": "npx vitest run --reporter=json --outputFile=.spec/verification/raw.json",
   "reporter": "vitest-json",
   "exitCode": 0,

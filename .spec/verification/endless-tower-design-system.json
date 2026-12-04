@@ -1,7 +1,7 @@
 {
   "feature": "endless-tower-design-system",
-  "timestamp": "2026-12-04T02:17:11.292Z",
-  "gitRev": "b83c46f",
+  "timestamp": "2026-12-04T04:33:32.558Z",
+  "gitRev": "57bd3b4",
   "command": "npx vitest run --reporter=json --outputFile=.spec/verification/raw.json",
   "reporter": "vitest-json",
   "exitCode": 0,
