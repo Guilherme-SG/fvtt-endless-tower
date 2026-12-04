@@ -379,9 +379,10 @@ export const UI_TEXT = {
   speakerAlias: "Crônica do Acampamento",
 
   // Banners
-  bannerCampStartTitle: "ACAMPAMENTO MONTADO",
-  bannerCampStartSubtitle: (campaign: string) =>
-    `${campaign} — O grupo se prepara para a vigília e descanso noturno`,
+  bannerCampStartTitle: "ACAMPAMENTO",
+  bannerCampStartSubtitle: "O grupo se prepara para repor as energias",
+  bannerCampStartCrest:
+    '<span class="et-rune-sparkle">✦</span> <i class="fa-solid fa-campfire"></i> <span class="et-rune-sparkle">✦</span>',
   bannerAmbushTitle: "EMBOSCADA NA NOITE",
   bannerAmbushSubtitleDetected: "A vigília percebeu ameaças se aproximando nas sombras",
   bannerAmbushSubtitleSurprised: "Intrusos cercaram o acampamento antes que a guarda reagisse",
@@ -512,8 +513,14 @@ export const UI_TEXT = {
     "Nenhum vigia foi escalado. Selecione um participante acima caso precise rolar Perception de emergência.",
   nightAmbushTitle: "Emboscada",
   nightAmbushDcLabel: "CD de Stealth dos Inimigos",
-  nightPullStealthBtn: "Rolar Stealth do Token Selecionado",
+  nightPullStealthBtn: "Rolar Stealth dos Tokens Selecionados",
   nightTriggerAmbushBtn: "Disparar Emboscada",
+  nightStealthGroupFlavor: (count: number, singleName?: string) =>
+    count === 1 && singleName ? `Stealth — ${singleName}` : `Stealth do Grupo (${count} inimigos)`,
+  infoStealthGroupResult: (lowest: number, count: number) =>
+    count === 1
+      ? `Stealth do inimigo: ${lowest} → CD da Emboscada atualizada.`
+      : `Stealth do grupo (${count} inimigos): menor resultado = ${lowest} → CD da Emboscada atualizada.`,
   nightFalseAlertTitle: "Alarme Falso",
   nightFalseAlertDcLabel: "CD do Alarme Falso",
   nightTriggerFalseAlertBtn: "Disparar Alarme Falso",
@@ -527,7 +534,7 @@ export const UI_TEXT = {
   warnCampaignNameRequired: "Selecione uma campanha ou informe o nome da nova campanha.",
   warnNoParticipantsSelected: "Selecione pelo menos um participante para iniciar o acampamento.",
   warnSelectAllyRequired: "Escolha o aliado que receberá a inspiração antes de confirmar Pronto.",
-  warnNoSelectedCanvasToken: "Selecione um token inimigo no mapa para rolar Stealth.",
+  warnNoSelectedCanvasToken: "Selecione um ou mais tokens inimigos no mapa para rolar Stealth.",
   warnRollCancelled: "A rolagem foi cancelada. Você pode tentar novamente quando desejar.",
   infoCampPaused: (name: string) => `Acampamento "${name}" pausado e salvo com segurança.`,
   infoCampEnded: (name: string) => `Acampamento "${name}" encerrado.`,

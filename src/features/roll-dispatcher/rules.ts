@@ -102,6 +102,7 @@ export interface GroupCheckRollRequest {
   participants: SingleCheckParticipant[];
   dc?: number;
   showDc?: boolean;
+  fastForward?: boolean;
   rollMode: FoundryRollMode | string;
   flavor?: string;
 }
@@ -209,7 +210,7 @@ export function mapFoundryRollModeToMonks(rollMode: string | undefined): MonksRo
  * Returns true when the selected roll visibility should hide totals from regular players.
  */
 export function isBlindOrPrivateRollMode(rollMode: string | undefined): boolean {
-  return rollMode === "blindroll" || rollMode === "gmroll";
+  return rollMode === "blindroll" || rollMode === "gmroll" || rollMode === "selfroll";
 }
 
 /**
@@ -420,7 +421,7 @@ export function buildMonksGroupPayload(
       ...(typeof req.dc === "number" && req.dc > 0 ? { dc: req.dc } : {}),
       showdc: Boolean(req.showDc),
       silent: true,
-      fastForward: false,
+      fastForward: Boolean(req.fastForward),
       rollMode: mapFoundryRollModeToMonks(req.rollMode),
       flavor: req.flavor,
     },
@@ -470,12 +471,15 @@ export function extractMonksGroupResults(
   const extracted: SingleCheckResult[] = [];
   for (const participant of batch) {
     const actorShortId = participant.actorUuid.replace(/^Actor\./, "");
-    const entry = tokenResults.find(
-      (item) =>
-        matchesMonksTokenEntry(item, participant.tokenId) ||
-        item?.actor?.id === actorShortId ||
-        item?.actor?.uuid === participant.actorUuid
-    );
+    const entry =
+      (participant.tokenId
+        ? tokenResults.find((item) => matchesMonksTokenEntry(item, participant.tokenId))
+        : undefined) ??
+      tokenResults.find(
+        (item) =>
+          item?.actor?.id === actorShortId ||
+          item?.actor?.uuid === participant.actorUuid
+      );
     const total = entry?.roll?.total;
     if (typeof total !== "number" || Number.isNaN(total)) {
       return null;

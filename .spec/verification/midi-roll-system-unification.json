@@ -1,7 +1,7 @@
 {
   "feature": "midi-roll-system-unification",
-  "timestamp": "2026-12-04T04:33:40.211Z",
-  "gitRev": "57bd3b4",
+  "timestamp": "2026-12-04T05:47:38.461Z",
+  "gitRev": "9cb691d",
   "command": "npx vitest run --reporter=json --outputFile=.spec/verification/raw.json",
   "reporter": "vitest-json",
   "exitCode": 0,

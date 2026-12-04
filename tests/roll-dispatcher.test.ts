@@ -19,6 +19,8 @@ import {
   groupParticipantsByCheck,
   buildMonksGroupPayload,
   buildEpicRollsGroupPayload,
+  extractMonksGroupResults,
+  isBlindOrPrivateRollMode,
   resetRollDispatcherState,
   SOCKET_ACTION_MTB_CONTESTED_REQUEST,
   SOCKET_ACTION_MTB_CONTESTED_RESULT,
@@ -460,5 +462,35 @@ describe("RollDispatcher — Unified Midi-QoL Roll Routing", () => {
       { configure: false },
       { rollMode: "publicroll" }
     );
+
+    // 4. Private selfroll group check + distinguishing duplicate actor UUIDs by tokenId
+    expect(isBlindOrPrivateRollMode("selfroll")).toBe(true);
+    const enemyBatch = [
+      { actorUuid: "Actor.goblin", tokenId: "tok-g1", rollType: "skill" as const, key: "ste" },
+      { actorUuid: "Actor.goblin", tokenId: "tok-g2", rollType: "skill" as const, key: "ste" },
+      { actorUuid: "Actor.goblin", tokenId: "tok-g3", rollType: "skill" as const, key: "ste" },
+    ];
+    const selfPayload = buildMonksGroupPayload(enemyBatch, {
+      participants: enemyBatch,
+      rollMode: "selfroll",
+      fastForward: true,
+      flavor: "Stealth do Grupo (3 inimigos)",
+    });
+    expect(selfPayload.options.rollMode).toBe("selfroll");
+    expect(selfPayload.options.fastForward).toBe(true);
+
+    const extractedGroup = extractMonksGroupResults(
+      [
+        { id: "tok-g1", actor: { id: "goblin", uuid: "Actor.goblin" }, roll: { total: 14 } },
+        { id: "tok-g2", actor: { id: "goblin", uuid: "Actor.goblin" }, roll: { total: 7 } },
+        { id: "tok-g3", actor: { id: "goblin", uuid: "Actor.goblin" }, roll: { total: 19 } },
+      ],
+      enemyBatch
+    );
+    expect(extractedGroup?.map((r) => `${r.tokenId}:${r.total}`)).toEqual([
+      "tok-g1:14",
+      "tok-g2:7",
+      "tok-g3:19",
+    ]);
   });
 });

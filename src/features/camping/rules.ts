@@ -1809,3 +1809,14 @@ export function buildCampSummaryCardHtml(
     </div>
   `;
 }
+
+/**
+ * Computes the lowest Stealth roll total among an enemy ambush group (weakest link sets the DC).
+ */
+export function resolveLowestStealthTotal(results: SingleCheckResult[]): number | null {
+  const valid = results
+    .map((r) => Number(r.total))
+    .filter((n) => Number.isFinite(n));
+  if (valid.length === 0) return null;
+  return Math.min(...valid);
+}

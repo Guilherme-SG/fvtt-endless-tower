@@ -1,7 +1,7 @@
 {
   "feature": "combat-maneuvers",
-  "timestamp": "2026-12-04T04:33:25.526Z",
-  "gitRev": "57bd3b4",
+  "timestamp": "2026-12-04T05:47:41.296Z",
+  "gitRev": "9cb691d",
   "command": "npx vitest run --reporter=json --outputFile=.spec/verification/raw.json",
   "reporter": "vitest-json",
   "exitCode": 0,

@@ -576,7 +576,7 @@ async function runMonksGroupBatchOnGm(
 
       if (requestPromise && typeof requestPromise.then === "function") {
         requestPromise.then((msg: any) => {
-          if (!msg && !settled) {
+          if (!payload.options.fastForward && !msg && !settled) {
             finish(null);
           }
         });

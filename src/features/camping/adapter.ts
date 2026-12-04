@@ -2,9 +2,9 @@ import { MODULE_ID, MODULE_TITLE } from "../../constants";
 import { BannerService, DesignSystemSound } from "../design-system";
 import {
   requestGroupCheckRoll,
-  requestSingleCheckRoll,
   type CheckRollType,
   type Dnd5eAbilityKey,
+  type SingleCheckParticipant,
 } from "../roll-dispatcher";
 import {
   ABILITY_KEYS,
@@ -71,6 +71,7 @@ import {
   resetParticipantRoll,
   resolveActivityCheckSpec,
   resolveLookoutRollModifiers,
+  resolveLowestStealthTotal,
   resolveNightPerceptionModifiers,
   resolveVisibleSessionForClient,
   resumeSession,
@@ -970,7 +971,8 @@ export class CampingManager {
     if (typeof document !== "undefined") {
       BannerService.getInstance().show({
         title: UI_TEXT.bannerCampStartTitle,
-        subtitle: UI_TEXT.bannerCampStartSubtitle(campaign.name),
+        subtitle: UI_TEXT.bannerCampStartSubtitle,
+        crest: UI_TEXT.bannerCampStartCrest,
         type: "celestial",
         duration: CAMP_BANNER_DURATION_MS,
         broadcast: true,
@@ -1251,32 +1253,47 @@ export class CampingManager {
 
   public async pullStealthFromSelectedToken(): Promise<number | null> {
     if (!(game as any)?.user?.isGM) return null;
-    const token = (canvas as any)?.tokens?.controlled?.[0];
-    if (!token?.actor) {
+    const tokens: any[] = ((canvas as any)?.tokens?.controlled ?? []).filter((t: any) =>
+      Boolean(t?.actor)
+    );
+    if (tokens.length === 0) {
       (ui as any)?.notifications?.warn?.(UI_TEXT.warnNoSelectedCanvasToken);
       return null;
     }
 
-    const { result, cancelled } = await requestSingleCheckRoll(
-      {
-        actorUuid: token.actor.uuid ?? `Actor.${token.actor.id}`,
-        tokenId: token.id ?? "",
-        actorName: token.name ?? token.actor.name,
+    const actorsByUuid: Record<string, any> = {};
+    const participants: SingleCheckParticipant[] = tokens.map((token: any) => {
+      const actorUuid = String(token.actor.uuid ?? `Actor.${token.actor.id}`);
+      actorsByUuid[actorUuid] = token.actor;
+      return {
+        actorUuid,
+        tokenId: String(token.id ?? ""),
+        actorName: String(token.name ?? token.actor.name ?? ""),
         rollType: "skill",
         key: "ste",
         abilityOverride: "dex",
-      },
+      };
+    });
+
+    const outcome = await requestGroupCheckRoll(
       {
-        rollMode: "gmroll",
-        flavor: `Stealth — ${token.name ?? token.actor.name}`,
+        participants,
+        rollMode: "selfroll",
+        fastForward: true,
+        flavor: UI_TEXT.nightStealthGroupFlavor(
+          tokens.length,
+          tokens[0].name ?? tokens[0].actor.name
+        ),
       },
-      token.actor
+      actorsByUuid
     );
 
-    if (cancelled || !result) return null;
-    this.nightDraft.ambushDc = result.total;
+    const lowest = resolveLowestStealthTotal(outcome.results);
+    if (outcome.cancelled || lowest === null) return null;
+    this.nightDraft.ambushDc = lowest;
     if (this.windowApp?.rendered) this.windowApp.render(true);
-    return result.total;
+    (ui as any)?.notifications?.info?.(UI_TEXT.infoStealthGroupResult(lowest, tokens.length));
+    return lowest;
   }
 
   public async triggerNightIncident(kind: "ambush" | "false-alert"): Promise<void> {

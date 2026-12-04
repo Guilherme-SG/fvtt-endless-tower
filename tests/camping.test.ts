@@ -37,6 +37,7 @@ import {
   removeParticipantFromSession,
   resetParticipantRoll,
   resolveActivityCheckSpec,
+  resolveLowestStealthTotal,
   resolveNightPerceptionModifiers,
   resolveVisibleSessionForClient,
   resumeSession,
@@ -887,7 +888,7 @@ describe("Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contr
     expect(session.spells[0].approved).toBe(true);
   });
 
-  it("AC-046 & AC-047: Handles Night Watch Ambush/False Alert modifiers (adv/dis cancellation) and End Camp summary @spec:AC-046 @spec:AC-047", () => {
+  it("AC-046 & AC-047: Handles Night Watch Ambush/False Alert modifiers (adv/dis cancellation) and End Camp summary @spec:AC-046 @spec:AC-047", async () => {
     const p1 = createCampParticipant({
       actorId: "a1",
       actorUuid: "Actor.a1",
@@ -953,6 +954,46 @@ describe("Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contr
     const summaryCard = buildCampSummaryCardHtml(session, true);
     expect(summaryCard).toContain(UI_TEXT.chatSummaryTitle);
     expect(summaryCard).toContain("Dados de Inspiração preservados");
+
+    // Lowest Stealth helper returns minimum across group
+    expect(resolveLowestStealthTotal([])).toBeNull();
+    expect(
+      resolveLowestStealthTotal([
+        { actorUuid: "Actor.g1", tokenId: "tg1", total: 14, passed: true },
+        { actorUuid: "Actor.g2", tokenId: "tg2", total: 7, passed: true },
+        { actorUuid: "Actor.g3", tokenId: "tg3", total: 19, passed: true },
+      ])
+    ).toBe(7);
+
+    // pullStealthFromSelectedToken rolls all 3 controlled tokens privately (selfroll) and takes minimum
+    const rollSpy = vi
+      .fn()
+      .mockResolvedValueOnce([{ total: 14 }])
+      .mockResolvedValueOnce([{ total: 7 }])
+      .mockResolvedValueOnce([{ total: 19 }]);
+    const goblinActor = { id: "g1", uuid: "Actor.g1", name: "Goblin", rollSkill: rollSpy };
+    (globalThis as any).game = {
+      user: { isGM: true, id: "gm" },
+      modules: { get: () => null },
+      settings: { get: () => ({}) },
+      actors: { get: () => goblinActor },
+    };
+    (globalThis as any).canvas = {
+      tokens: {
+        controlled: [
+          { id: "tg1", name: "Goblin 1", actor: goblinActor },
+          { id: "tg2", name: "Goblin 2", actor: goblinActor },
+          { id: "tg3", name: "Goblin 3", actor: goblinActor },
+        ],
+      },
+    };
+    (globalThis as any).ui = { notifications: { info: vi.fn(), warn: vi.fn() } };
+    const lowest = await CampingManager.getInstance().pullStealthFromSelectedToken();
+    expect(lowest).toBe(7);
+    expect(rollSpy).toHaveBeenCalledTimes(3);
+    for (const call of rollSpy.mock.calls) {
+      expect(call[2]).toEqual({ rollMode: "selfroll" });
+    }
   });
 
   it("AC-048 & AC-049: Supports Undo/Overrides/Participant Edits and F5/Crash Partial-Roll Resumption @spec:AC-048 @spec:AC-049", async () => {
@@ -1090,10 +1131,14 @@ describe("Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contr
     expect(adapterTs).not.toMatch(/\bstyle\s*=\s*["']/);
     expect(adapterTs).not.toMatch(/\b(EpicRolls5e|MonksTokenBar)\b/);
 
-    // PT-BR player copy preserving EN spell/skill/ability identifiers
+    // PT-BR player copy preserving EN spell/skill/ability identifiers + Camp Start banner copy/icon
     expect(UI_TEXT.startCampButton).toBe("Iniciar Acampamento");
     expect(UI_TEXT.startMakingCampRollsBtn).toBe("Montar Acampamento");
     expect(UI_TEXT.nightPromptNeutralFlavor).toContain("WIS (Perception)");
+    expect(UI_TEXT.bannerCampStartTitle).toBe("ACAMPAMENTO");
+    expect(UI_TEXT.bannerCampStartSubtitle).toBe("O grupo se prepara para repor as energias");
+    expect(UI_TEXT.bannerCampStartCrest).toContain("fa-campfire");
+    expect(UI_TEXT.bannerCampStartCrest).not.toContain("fa-crown");
 
     // Natural PT-BR singular/plural helpers (no "(s)")
     expect(UI_TEXT.chatMakingCampResultSummary(0, 5, 0)).toContain("0 falhas");
