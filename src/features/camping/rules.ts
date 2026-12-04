@@ -450,6 +450,29 @@ export function removeSession(
 }
 
 /**
+ * Permanently removes a campaign from the campaign registry along with any associated camp session.
+ */
+export function deleteCampaignAndSession(
+  campaigns: Record<string, CampCampaign>,
+  sessions: Record<string, CampSession>,
+  campaignId: string
+): {
+  campaigns: Record<string, CampCampaign>;
+  sessions: Record<string, CampSession>;
+  removedWasActive: boolean;
+} {
+  const removedWasActive = sessions[campaignId]?.status === "active";
+  const nextCampaigns = { ...campaigns };
+  delete nextCampaigns[campaignId];
+  const nextSessions = removeSession(sessions, campaignId);
+  return {
+    campaigns: nextCampaigns,
+    sessions: nextSessions,
+    removedWasActive,
+  };
+}
+
+/**
  * Resolves the single active session visible to a connected client, isolating paused campaigns
  * and preventing cross-campaign leaks even when players participate in multiple campaigns.
  */

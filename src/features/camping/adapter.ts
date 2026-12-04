@@ -55,6 +55,7 @@ import {
   buildNightPerceptionParticipants,
   createCampParticipant,
   createCampSession,
+  deleteCampaignAndSession,
   detectPartyPresetSpells,
   escapeHtml,
   findSessionByCampaign,
@@ -108,6 +109,12 @@ interface MissclickPromptState {
   actorIds: string[];
 }
 
+interface DeleteCampaignPromptState {
+  campaignId: string;
+  campaignName: string;
+  hasSession: boolean;
+}
+
 interface SetupDraftState {
   selectedCampaignId: string;
   newCampaignName: string;
@@ -115,6 +122,7 @@ interface SetupDraftState {
   selectedActorIds: string[];
   showManager: boolean;
   missclickPrompt: MissclickPromptState | null;
+  deleteCampaignPrompt: DeleteCampaignPromptState | null;
 }
 
 interface NightDraftState {
@@ -518,6 +526,7 @@ export class CampingManager {
     selectedActorIds: [],
     showManager: false,
     missclickPrompt: null,
+    deleteCampaignPrompt: null,
   };
 
   private nightDraft: NightDraftState = {
@@ -549,6 +558,7 @@ export class CampingManager {
     this.socketAttached = false;
     this.windowApp = null;
     this.setupDraft.missclickPrompt = null;
+    this.setupDraft.deleteCampaignPrompt = null;
     this.setupDraft.showManager = false;
   }
 
@@ -958,6 +968,7 @@ export class CampingManager {
 
     const nextSessions = activateNewSession(sessions, newSession);
     this.setupDraft.missclickPrompt = null;
+    this.setupDraft.deleteCampaignPrompt = null;
     this.setupDraft.showManager = false;
     this.setupDraft.selectedCampaignId = campaign.id;
     this.setupDraft.newCampaignName = "";
@@ -1003,6 +1014,7 @@ export class CampingManager {
     );
 
     this.setupDraft.missclickPrompt = null;
+    this.setupDraft.deleteCampaignPrompt = null;
     this.setupDraft.showManager = false;
 
     await this.persistAndSync(updatedCampaigns, nextSessions);
@@ -1033,6 +1045,31 @@ export class CampingManager {
     if (!(game as any)?.user?.isGM) return;
     const nextSessions = removeSession(this.getSessions(), campaignId);
     await this.persistAndSync(this.getCampaigns(), nextSessions);
+  }
+
+  public async deleteCampaign(campaignId: string): Promise<boolean> {
+    if (!(game as any)?.user?.isGM) return false;
+    const campaigns = this.getCampaigns();
+    const target = campaigns[campaignId];
+    if (!target) return false;
+
+    const next = deleteCampaignAndSession(campaigns, this.getSessions(), campaignId);
+    this.setupDraft.deleteCampaignPrompt = null;
+    this.setupDraft.missclickPrompt = null;
+
+    const remaining = Object.values(next.campaigns).sort(
+      (a, b) => b.lastPlayedAt - a.lastPlayedAt
+    );
+    this.setupDraft.selectedCampaignId = remaining.length > 0 ? remaining[0].id : "__new__";
+
+    await this.persistAndSync(next.campaigns, next.sessions);
+    if (next.removedWasActive) {
+      (game as any)?.socket?.emit?.(`module.${MODULE_ID}`, {
+        action: SOCKET_CAMP_CLOSE,
+      } satisfies CampingSocketMessage);
+    }
+    (globalThis as any).ui?.notifications?.info?.(UI_TEXT.infoCampaignDeleted(target.name));
+    return true;
   }
 
   private buildActorsMap(session: CampSession): Record<string, any> {
@@ -1671,6 +1708,7 @@ export class CampingManager {
     const sessions = Object.values(this.getSessions()).sort((a, b) => b.updatedAt - a.updatedAt);
     const candidates = collectSceneCandidateActors();
     const missclick = this.setupDraft.missclickPrompt;
+    const deletePrompt = this.setupDraft.deleteCampaignPrompt;
 
     const missclickHtml = missclick
       ? `
@@ -1691,6 +1729,23 @@ export class CampingManager {
               <i class="fa-solid fa-arrows-rotate"></i> ${escapeHtml(UI_TEXT.missclickReplaceBtn)}
             </button>
             <button type="button" class="et-camp-btn" data-camp-action="missclick-cancel">${escapeHtml(UI_TEXT.cancelButton)}</button>
+          </div>
+        </div>
+      `
+      : "";
+
+    const deletePromptHtml = deletePrompt
+      ? `
+        <div class="et-camp-warning-box">
+          <strong><i class="fa-solid fa-trash"></i> ${escapeHtml(UI_TEXT.deleteCampaignConfirmTitle)}</strong>
+          <p class="et-camp-help">${escapeHtml(
+            UI_TEXT.deleteCampaignConfirmBody(deletePrompt.campaignName, deletePrompt.hasSession)
+          )}</p>
+          <div class="et-camp-warning-actions">
+            <button type="button" class="et-camp-btn et-camp-btn-danger" data-camp-action="confirm-delete-campaign">
+              <i class="fa-solid fa-trash"></i> ${escapeHtml(UI_TEXT.deleteCampaignConfirmBtn)}
+            </button>
+            <button type="button" class="et-camp-btn" data-camp-action="cancel-delete-campaign">${escapeHtml(UI_TEXT.cancelButton)}</button>
           </div>
         </div>
       `
@@ -1739,6 +1794,7 @@ export class CampingManager {
       </div>
 
       ${missclickHtml}
+      ${deletePromptHtml}
 
       <div class="et-camp-panel">
         <h3 class="et-camp-panel-title">${escapeHtml(UI_TEXT.savedSessionsTitle)}</h3>
@@ -1750,15 +1806,25 @@ export class CampingManager {
         <div class="et-camp-grid-2">
           <div class="et-camp-field">
             <label class="et-camp-label">${escapeHtml(UI_TEXT.campaignSelectLabel)}</label>
-            <select class="et-camp-select" data-camp-field="setup-campaign-id">
-              ${campaigns
-                .map(
-                  (c) =>
-                    `<option value="${escapeHtml(c.id)}" ${this.setupDraft.selectedCampaignId === c.id ? "selected" : ""}>${escapeHtml(c.name)}</option>`
-                )
-                .join("")}
-              <option value="__new__" ${this.setupDraft.selectedCampaignId === "__new__" ? "selected" : ""}>${escapeHtml(UI_TEXT.campaignNewOption)}</option>
-            </select>
+            <div class="et-camp-campaign-select-row">
+              <select class="et-camp-select" data-camp-field="setup-campaign-id">
+                ${campaigns
+                  .map(
+                    (c) =>
+                      `<option value="${escapeHtml(c.id)}" ${this.setupDraft.selectedCampaignId === c.id ? "selected" : ""}>${escapeHtml(c.name)}</option>`
+                  )
+                  .join("")}
+                <option value="__new__" ${this.setupDraft.selectedCampaignId === "__new__" ? "selected" : ""}>${escapeHtml(UI_TEXT.campaignNewOption)}</option>
+              </select>
+              ${
+                this.setupDraft.selectedCampaignId !== "__new__" &&
+                Boolean(this.getCampaigns()[this.setupDraft.selectedCampaignId])
+                  ? `<button type="button" class="et-camp-btn et-camp-btn-danger et-camp-btn-icon" data-camp-action="request-delete-campaign" title="${escapeHtml(UI_TEXT.deleteCampaignTooltip)}">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>`
+                  : ""
+              }
+            </div>
           </div>
           <div class="et-camp-field">
             <label class="et-camp-label">${escapeHtml(UI_TEXT.difficultyLabel)}</label>
@@ -2476,6 +2542,7 @@ export class CampingManager {
 
       if (field === "setup-campaign-id") {
         this.setupDraft.selectedCampaignId = (target as HTMLSelectElement).value;
+        this.setupDraft.deleteCampaignPrompt = null;
         this.windowApp?.render(true);
         return;
       }
@@ -2701,6 +2768,27 @@ export class CampingManager {
       }
       if (action === "missclick-cancel") {
         this.setupDraft.missclickPrompt = null;
+        this.windowApp?.render(true);
+        return;
+      }
+      if (action === "request-delete-campaign") {
+        const campaign = this.getCampaigns()[this.setupDraft.selectedCampaignId];
+        if (!campaign) return;
+        this.setupDraft.missclickPrompt = null;
+        this.setupDraft.deleteCampaignPrompt = {
+          campaignId: campaign.id,
+          campaignName: campaign.name,
+          hasSession: Boolean(this.getSessions()[campaign.id]),
+        };
+        this.windowApp?.render(true);
+        return;
+      }
+      if (action === "confirm-delete-campaign" && this.setupDraft.deleteCampaignPrompt) {
+        await this.deleteCampaign(this.setupDraft.deleteCampaignPrompt.campaignId);
+        return;
+      }
+      if (action === "cancel-delete-campaign") {
+        this.setupDraft.deleteCampaignPrompt = null;
         this.windowApp?.render(true);
         return;
       }

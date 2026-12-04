@@ -276,6 +276,22 @@
   gap: 0.75rem;
 }
 
+.et-camp-campaign-select-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.45rem;
+}
+
+.et-camp-campaign-select-row .et-camp-select {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.et-camp-btn-icon {
+  flex-shrink: 0;
+  padding: 0.45rem 0.72rem;
+}
+
 .et-camp-checkbox-row {
   display: inline-flex;
   align-items: center;

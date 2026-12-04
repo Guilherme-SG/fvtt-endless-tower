@@ -26,6 +26,7 @@ import {
   calculateActivityDcFromFailures,
   createCampParticipant,
   createCampSession,
+  deleteCampaignAndSession,
   detectPartyPresetSpells,
   findInspirationDieItemOnActor,
   getEligibleInspirationAllies,
@@ -236,6 +237,33 @@ describe("Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contr
     await mgr.resumeSavedSession(campA.campaign.id);
     expect(mgr.getSessions()[campA.campaign.id].status).toBe("active");
     expect(mgr.getSessions()[campB.campaign.id].status).toBe("paused");
+
+    // Pure deleteCampaignAndSession removes both campaign and session, leaving others intact
+    const pureDeleted = deleteCampaignAndSession(
+      mgr.getCampaigns(),
+      mgr.getSessions(),
+      campA.campaign.id
+    );
+    expect(pureDeleted.removedWasActive).toBe(true);
+    expect(pureDeleted.campaigns[campA.campaign.id]).toBeUndefined();
+    expect(pureDeleted.sessions[campA.campaign.id]).toBeUndefined();
+    expect(pureDeleted.campaigns[campB.campaign.id]).toBeDefined();
+    expect(pureDeleted.sessions[campB.campaign.id]).toBeDefined();
+
+    // Manager.deleteCampaign persists deletion, emits SOCKET_CAMP_CLOSE for active camp, and removes from selectbox
+    const deleted = await mgr.deleteCampaign(campA.campaign.id);
+    expect(deleted).toBe(true);
+    expect(mgr.getCampaigns()[campA.campaign.id]).toBeUndefined();
+    expect(mgr.getSessions()[campA.campaign.id]).toBeUndefined();
+    expect(worldSettings.campCampaigns[campA.campaign.id]).toBeUndefined();
+    expect((globalThis as any).game.socket.emit).toHaveBeenCalledWith(
+      "module.endless-tower",
+      { action: "CAMP_CLOSE" }
+    );
+    const renderedManagerHtml = mgr.renderWindowHtml();
+    expect(renderedManagerHtml).not.toContain(`value="${campA.campaign.id}"`);
+    expect(renderedManagerHtml).toContain(`value="${campB.campaign.id}"`);
+    expect(renderedManagerHtml).toContain(`data-camp-action="request-delete-campaign"`);
   });
 
   it("AC-039: Isolates campaign visibility for repeated players and injects #players button below Request Trade @spec:AC-039", () => {

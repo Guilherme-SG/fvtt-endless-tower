@@ -408,6 +408,14 @@ export const UI_TEXT = {
   pauseButton: "Pausar",
   discardButton: "Descartar",
   sessionsToolbarBtn: "Campanhas",
+  deleteCampaignBtn: "Excluir",
+  deleteCampaignTooltip: "Excluir campanha selecionada",
+  deleteCampaignConfirmTitle: "Excluir campanha?",
+  deleteCampaignConfirmBody: (name: string, hasSession: boolean) =>
+    hasSession
+      ? `A campanha "${name}" possui um acampamento salvo em andamento. Excluir a campanha também descartará esse acampamento permanentemente.`
+      : `Tem certeza que deseja excluir a campanha "${name}"? Ela será removida da lista de campanhas.`,
+  deleteCampaignConfirmBtn: "Confirmar Exclusão",
 
   // Missclick warning
   missclickTitle: "Esta campanha já possui um acampamento salvo!",
@@ -538,6 +546,7 @@ export const UI_TEXT = {
   warnRollCancelled: "A rolagem foi cancelada. Você pode tentar novamente quando desejar.",
   infoCampPaused: (name: string) => `Acampamento "${name}" pausado e salvo com segurança.`,
   infoCampEnded: (name: string) => `Acampamento "${name}" encerrado.`,
+  infoCampaignDeleted: (name: string) => `Campanha "${name}" excluída.`,
 
   // Chat cards
   chatMakingCampTitle: "Montagem do Acampamento",
