@@ -861,6 +861,7 @@ body.et-celestial-active .dice-tray button.dice-tray__roll:hover {
 }
 
 /* --- Feature Chat Cards: Anti-Box-in-Box Contract (P-011) --- */
+.et-camping-chat-card,
 .et-maneuver-card,
 .et-temporal-chat-card {
   box-sizing: border-box;
@@ -877,17 +878,20 @@ body.et-celestial-active .dice-tray button.dice-tray__roll:hover {
 }
 
 .et-maneuver-card .et-card-header,
-.et-temporal-chat-card .et-card-header {
+.et-temporal-chat-card .et-card-header,
+.et-camping-chat-card .et-card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
   border-bottom: 1px solid var(--et-glass-border-subtle);
   padding-bottom: 0.45rem;
   margin-bottom: 0.65rem;
 }
 
 .et-maneuver-card .et-card-title,
-.et-temporal-chat-card .et-card-title {
+.et-temporal-chat-card .et-card-title,
+.et-camping-chat-card .et-card-title {
   font-family: var(--et-font-cinematic);
   font-size: 0.9rem;
   font-weight: 700;
@@ -914,7 +918,8 @@ body.et-celestial-active .dice-tray button.dice-tray__roll:hover {
 }
 
 .et-maneuver-card .et-card-roll-result,
-.et-temporal-chat-card .et-card-roll-result {
+.et-temporal-chat-card .et-card-roll-result,
+.et-camping-chat-card .et-card-roll-result {
   background: var(--et-obsidian-well);
   border-left: 3px solid var(--et-gold-deep);
   border-radius: 0 var(--et-radius-xs) var(--et-radius-xs) 0;
@@ -931,7 +936,8 @@ body.et-celestial-active .dice-tray button.dice-tray__roll:hover {
 }
 
 .et-maneuver-card .et-card-body,
-.et-temporal-chat-card .et-card-body {
+.et-temporal-chat-card .et-card-body,
+.et-camping-chat-card .et-card-body {
   font-size: 0.9rem;
   line-height: 1.45;
   color: var(--et-ivory-dim);
@@ -939,23 +945,95 @@ body.et-celestial-active .dice-tray button.dice-tray__roll:hover {
 }
 
 .et-maneuver-card .et-card-body p,
-.et-temporal-chat-card .et-card-body p {
+.et-temporal-chat-card .et-card-body p,
+.et-camping-chat-card .et-card-body p {
   margin: 0 0 0.4rem 0;
 }
 
 .et-maneuver-card .et-card-body p:last-child,
-.et-temporal-chat-card .et-card-body p:last-child {
+.et-temporal-chat-card .et-card-body p:last-child,
+.et-camping-chat-card .et-card-body p:last-child {
   margin-bottom: 0;
 }
 
 .et-maneuver-card .et-card-footer,
-.et-temporal-chat-card .et-card-footer {
+.et-temporal-chat-card .et-card-footer,
+.et-camping-chat-card .et-card-footer {
   margin-top: 0.55rem;
   padding-top: 0.45rem;
   border-top: 1px solid var(--et-glass-border-subtle);
   font-size: 0.78rem;
   color: var(--et-ivory-muted);
   text-align: right;
+}
+
+.et-camping-chat-card .et-camp-chat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--et-radius-pill);
+  font-family: var(--et-font-cinematic);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--et-obsidian-well);
+  color: var(--et-gold);
+}
+
+.et-camping-chat-card .et-camp-chat-badge.is-success {
+  color: var(--et-emerald-pale);
+  background: var(--et-emerald-glass);
+}
+
+.et-camping-chat-card .et-camp-chat-badge.is-failure,
+.et-camping-chat-card .et-camp-chat-badge.is-ambush {
+  color: var(--et-crimson-pale);
+  background: var(--et-crimson-glass);
+}
+
+.et-camping-chat-card .et-camp-chat-badge.is-warning {
+  color: var(--et-amber-light);
+  background: var(--et-amber-glass);
+}
+
+.et-camping-chat-card .et-camp-chat-list {
+  list-style: none;
+  margin: 0.35rem 0 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.et-camping-chat-card .et-camp-chat-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--et-glass-border-subtle);
+}
+
+.et-camping-chat-card .et-camp-chat-row:last-child {
+  border-bottom: none;
+}
+
+.et-camping-chat-card .et-camp-chat-detail {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--et-ivory-muted);
+  margin-top: 0.15rem;
+}
+
+.et-camping-chat-card .et-camp-chat-award {
+  color: var(--et-emerald-pale);
+  font-weight: 600;
+}
+
+.et-camping-chat-card .et-camp-chat-award.is-blessed {
+  color: var(--et-gold-bright);
 }
 
 .et-maneuver-card .et-card-footer {

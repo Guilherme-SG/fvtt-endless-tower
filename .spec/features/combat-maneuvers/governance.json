@@ -5,9 +5,20 @@
   "domains": [],
   "clientRequest": "Lets implement a generic feature to do disarm/shove/grapple automation. The 3 actions are manovers that all creatures can do and are based on Athletics vs Athletics or Acrobatics. The workflow must be: - Attacker select a target - Attacker uses the feature - Owner of attacker and attacked get prompt to roll check (The attacked chooses what they'll roll, Allows all kind of visibility, Can use other modules already provided)",
   "review": {
-    "summary": "Sincronizacao semantica apos introducao de midi-roll-system-unification (ADR-002) e P-013. Documentos historicos de combat-maneuvers permanecem preservados (preservacao.md); a substituicao do acoplamento exclusivo ao Epic Rolls 5e por despacho dinamico via Midi-QoL esta formalizada em .spec/features/midi-roll-system-unification/adr.md e aprovada pelo cliente.",
-    "reviewer": "antigravity-execution-session-4009c53a",
+    "summary": "Sincronizacao semantica apos adicao de camping-system. Documentos historicos de combat-maneuvers permanecem preservados (preservacao.md); src/main.ts recebe apenas registro aditivo de camping-system, sem alterar o fluxo de manobras de combate.",
+    "reviewer": "antigravity-execution-session-fa951ff7",
     "conflicts": [
+      {
+        "id": "impacto:camping-system",
+        "automatic": true,
+        "feature": "camping-system",
+        "summary": "A mudança interfere no domínio da feature camping-system.",
+        "files": [
+          "src/main.ts"
+        ],
+        "domains": [],
+        "rule": ".spec/features/camping-system/prd.md"
+      },
       {
         "id": "impacto:midi-roll-system-unification",
         "automatic": true,
@@ -24,10 +35,16 @@
         "rule": ".spec/features/midi-roll-system-unification/prd.md"
       }
     ],
-    "fingerprint": "1a35ce982d5d84ac462add8d9dcfe6519a4768d3a1fa9afb8d92ad887f6331d1",
-    "ownFingerprint": "b2d2ddca7271596f4b59ed6c4b9c54d3a98458e2a5a1a24c56b44d21ff384969",
-    "reviewedAt": "2026-12-03T21:16:55.361Z",
+    "fingerprint": "fabed77fb1c921f81b7ef7bd1124b5f3f3b404c9b52ceb93cb741c8780caf730",
+    "ownFingerprint": "09dc4c00bf670df45f8a6bb597ecb9ead079bb669f76ce51c4a85313c5244044",
+    "reviewedAt": "2026-12-03T23:37:27.605Z",
     "documents": [
+      ".spec/features/camping-system/prd.md",
+      ".spec/features/camping-system/adr.md",
+      ".spec/features/camping-system/design.md",
+      ".spec/features/camping-system/spec.md",
+      ".spec/features/camping-system/tasks.md",
+      ".spec/features/camping-system/research.md",
       ".spec/features/combat-maneuvers/prd.md",
       ".spec/features/combat-maneuvers/adr.md",
       ".spec/features/combat-maneuvers/design.md",
@@ -80,6 +97,26 @@
       "ownFingerprint": "b2d2ddca7271596f4b59ed6c4b9c54d3a98458e2a5a1a24c56b44d21ff384969",
       "conflictFingerprint": "9c33174abc17f69c0e95f4edd1b480f5b4e88002017a833fb2aea21aa27fffb4",
       "answeredAt": "2026-12-03T21:16:55.668Z"
+    },
+    {
+      "conflictId": "impacto:camping-system",
+      "choice": "prosseguir",
+      "answer": "Aprovado pelo cliente em 2026-12-03 via ask_question (estender roll-dispatcher e design-system e integrar camping-system em src/main.ts preservando contratos anteriores).",
+      "source": "ask_question em 2026-12-03",
+      "fingerprint": "fabed77fb1c921f81b7ef7bd1124b5f3f3b404c9b52ceb93cb741c8780caf730",
+      "ownFingerprint": "09dc4c00bf670df45f8a6bb597ecb9ead079bb669f76ce51c4a85313c5244044",
+      "conflictFingerprint": "beae9df795d0a3337a8a512a58ec6fb72d56c915c07da4bfa963d03d4756c828",
+      "answeredAt": "2026-12-03T23:37:27.848Z"
+    },
+    {
+      "conflictId": "impacto:midi-roll-system-unification",
+      "choice": "prosseguir",
+      "answer": "Sim — aprovo o blueprint multi-campanha e a extensao de roll-dispatcher e design-system; pode iniciar a especificacao (onp-spec --grande) e o plano de implementacao / Sim — criar a especificacao completa e ja implementar, testar e validar tudo ate passar no audit --ci.",
+      "source": "ask_question em 2026-12-03",
+      "fingerprint": "fabed77fb1c921f81b7ef7bd1124b5f3f3b404c9b52ceb93cb741c8780caf730",
+      "ownFingerprint": "09dc4c00bf670df45f8a6bb597ecb9ead079bb669f76ce51c4a85313c5244044",
+      "conflictFingerprint": "9c33174abc17f69c0e95f4edd1b480f5b4e88002017a833fb2aea21aa27fffb4",
+      "answeredAt": "2026-12-03T23:37:28.073Z"
     }
   ]
 }

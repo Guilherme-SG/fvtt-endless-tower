@@ -82,6 +82,82 @@ export interface EpicRollsContestedPayload {
   };
 }
 
+export type CheckRollType = "skill" | "ability" | "save" | "tool";
+
+export type Dnd5eAbilityKey = "str" | "dex" | "con" | "int" | "wis" | "cha";
+
+export interface SingleCheckParticipant {
+  actorUuid: string;
+  tokenId: string;
+  actorName?: string;
+  rollType: CheckRollType;
+  key: string;
+  abilityOverride?: Dnd5eAbilityKey;
+  advantage?: boolean;
+  disadvantage?: boolean;
+  toolSlug?: string;
+}
+
+export interface GroupCheckRollRequest {
+  participants: SingleCheckParticipant[];
+  dc?: number;
+  showDc?: boolean;
+  rollMode: FoundryRollMode | string;
+  flavor?: string;
+}
+
+export interface SingleCheckResult {
+  actorUuid: string;
+  tokenId: string;
+  total: number;
+  passed: boolean;
+  cancelled?: boolean;
+}
+
+export interface GroupCheckRollOutcome {
+  results: SingleCheckResult[];
+  engine: ConfiguredRollEngine;
+  cancelled?: boolean;
+}
+
+export interface MonksGroupTokenEntry {
+  token: string;
+  advantage: boolean;
+  disadvantage: boolean;
+}
+
+export interface MonksGroupPayload {
+  tokens: MonksGroupTokenEntry[];
+  options: {
+    request: string;
+    dc?: number;
+    showdc: boolean;
+    silent: true;
+    fastForward: false;
+    rollMode: MonksRollMode;
+    flavor?: string;
+  };
+}
+
+export interface EpicRollsGroupPayload {
+  actors: string[];
+  type: string;
+  options: {
+    formula: string;
+    DC: number;
+    showDC: boolean;
+    blindRoll: boolean;
+    autoColor: boolean;
+    showRollResults: boolean;
+    noMessage: boolean;
+    rollSettings: Array<{
+      uuid: string;
+      advantage?: boolean;
+      disadvantage?: boolean;
+    }>;
+  };
+}
+
 /**
  * Resolves the target roll engine from Midi-QoL configuration and module availability,
  * falling back cleanly to native D&D 5e rolling when an external module is unavailable.
@@ -264,4 +340,178 @@ export function extractSkillRollTotal(rollResult: any): number {
   const firstRoll = Array.isArray(rollResult) ? rollResult[0] : rollResult;
   const total = Number(firstRoll?.total);
   return Number.isNaN(total) ? 0 : total;
+}
+
+/**
+ * Evaluates a numeric roll total against an optional numeric DC.
+ */
+export function evaluateRollAgainstDc(total: number, dc?: number): boolean {
+  if (typeof dc !== "number" || Number.isNaN(dc) || dc <= 0) return true;
+  return total >= dc;
+}
+
+/**
+ * Builds the Monk's Token Bar request string for a single or group check.
+ */
+export function buildMonksCheckRequestString(
+  rollType: CheckRollType,
+  key: string,
+  toolSlug?: string
+): string {
+  switch (rollType) {
+    case "skill":
+      return `skill:${key}`;
+    case "ability":
+      return `ability:${key}`;
+    case "save":
+      return `save:${key}`;
+    case "tool":
+      return `tool:${toolSlug || key}`;
+  }
+}
+
+/**
+ * Maps a CheckRollType to the prefix expected by Epic Rolls 5e.
+ */
+export function buildEpicRollsCheckTypeString(rollType: CheckRollType, key: string): string {
+  const prefix = rollType === "ability" ? "check" : rollType;
+  return `${prefix}.${key}`;
+}
+
+/**
+ * Partitions participants into homogeneous batches that share the same check type and key.
+ */
+export function groupParticipantsByCheck(
+  participants: SingleCheckParticipant[]
+): SingleCheckParticipant[][] {
+  const batches = new Map<string, SingleCheckParticipant[]>();
+  for (const participant of participants) {
+    const batchKey = `${participant.rollType}::${participant.key}::${participant.toolSlug ?? ""}`;
+    const list = batches.get(batchKey);
+    if (list) {
+      list.push(participant);
+    } else {
+      batches.set(batchKey, [participant]);
+    }
+  }
+  return Array.from(batches.values());
+}
+
+/**
+ * Builds the parameter bundle expected by MonksTokenBar.requestRoll for a homogeneous batch.
+ */
+export function buildMonksGroupPayload(
+  batch: SingleCheckParticipant[],
+  req: GroupCheckRollRequest
+): MonksGroupPayload {
+  const first = batch[0];
+  const request = first
+    ? buildMonksCheckRequestString(first.rollType, first.key, first.toolSlug)
+    : "ability:wis";
+
+  return {
+    tokens: batch.map((p) => ({
+      token: p.tokenId || p.actorUuid.replace(/^Actor\./, ""),
+      advantage: Boolean(p.advantage),
+      disadvantage: Boolean(p.disadvantage),
+    })),
+    options: {
+      request,
+      ...(typeof req.dc === "number" && req.dc > 0 ? { dc: req.dc } : {}),
+      showdc: Boolean(req.showDc),
+      silent: true,
+      fastForward: false,
+      rollMode: mapFoundryRollModeToMonks(req.rollMode),
+      flavor: req.flavor,
+    },
+  };
+}
+
+/**
+ * Builds the parameter payload expected by EpicRolls5e.requestRoll for a homogeneous batch.
+ */
+export function buildEpicRollsGroupPayload(
+  batch: SingleCheckParticipant[],
+  req: GroupCheckRollRequest
+): EpicRollsGroupPayload {
+  const first = batch[0];
+  const type = first ? buildEpicRollsCheckTypeString(first.rollType, first.key) : "check.wis";
+
+  return {
+    actors: batch.map((p) => p.actorUuid),
+    type,
+    options: {
+      formula: "",
+      DC: typeof req.dc === "number" ? req.dc : 0,
+      showDC: Boolean(req.showDc),
+      blindRoll: isBlindOrPrivateRollMode(req.rollMode),
+      autoColor: true,
+      showRollResults: true,
+      noMessage: false,
+      rollSettings: batch.map((p) => ({
+        uuid: p.actorUuid,
+        advantage: Boolean(p.advantage),
+        disadvantage: Boolean(p.disadvantage),
+      })),
+    },
+  };
+}
+
+/**
+ * Extracts per-participant totals and pass status from Monk's Token Bar tokenresults.
+ */
+export function extractMonksGroupResults(
+  tokenResults: any[] | null | undefined,
+  batch: SingleCheckParticipant[],
+  dc?: number
+): SingleCheckResult[] | null {
+  if (!Array.isArray(tokenResults)) return null;
+
+  const extracted: SingleCheckResult[] = [];
+  for (const participant of batch) {
+    const actorShortId = participant.actorUuid.replace(/^Actor\./, "");
+    const entry = tokenResults.find(
+      (item) =>
+        matchesMonksTokenEntry(item, participant.tokenId) ||
+        item?.actor?.id === actorShortId ||
+        item?.actor?.uuid === participant.actorUuid
+    );
+    const total = entry?.roll?.total;
+    if (typeof total !== "number" || Number.isNaN(total)) {
+      return null;
+    }
+    extracted.push({
+      actorUuid: participant.actorUuid,
+      tokenId: participant.tokenId,
+      total,
+      passed: evaluateRollAgainstDc(total, dc),
+    });
+  }
+  return extracted;
+}
+
+/**
+ * Extracts per-participant totals and pass status from Epic Rolls 5e results.
+ */
+export function extractEpicRollsGroupResults(
+  results: any[] | null | undefined,
+  batch: SingleCheckParticipant[],
+  dc?: number
+): SingleCheckResult[] | null {
+  if (!Array.isArray(results)) return null;
+
+  const extracted: SingleCheckResult[] = [];
+  for (const participant of batch) {
+    const res = results.find((r: any) => r?.actor?.uuid === participant.actorUuid);
+    if (!res) return null;
+    const total = Number(res.value ?? res.roll?.total);
+    if (Number.isNaN(total)) return null;
+    extracted.push({
+      actorUuid: participant.actorUuid,
+      tokenId: participant.tokenId,
+      total,
+      passed: evaluateRollAgainstDc(total, dc),
+    });
+  }
+  return extracted;
 }

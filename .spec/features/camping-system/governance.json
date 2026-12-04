@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "large": true,
+  "documentationContract": "onp-docs-v1",
+  "domains": [],
+  "clientRequest": "Feature de acampamento baseada em GiffyGlyph Darker Dungeons com multi-campanha persistente, escolha de dificuldade ou pular montagem, vigilia em lobby, atividades de acampamento e improvisada, atributos alternativos com baixa friccao, magias uteis e uso criativo, Dado de Inspiracao do Descanso e versao Abencoada (O Show Tem Que Continuar e Solitude), emboscadas e alarmes falsos no painel do GM, desfazer/reconexao e integracao com roll-dispatcher e Design System.",
+  "review": {
+    "summary": "Revisao semantica dos contratos de midi-roll-system-unification (ADR-002 / P-013), endless-tower-design-system (P-011 / chat-feature-card) e combat-maneuvers (apenas sobreposicao aditiva em src/main.ts). A feature camping-system estende roll-dispatcher de forma retrocompativel (requestGroupCheckRoll + preRollSkill/preRollTool abilityOverride), registra .et-camping-chat-card em agentic-tokens.ts/chat.css, e adiciona camping em src/main.ts sem alterar manobras de combate nem documentos historicos.",
+    "reviewer": "antigravity-execution-session-fa951ff7",
+    "conflicts": [
+      {
+        "id": "impacto:combat-maneuvers",
+        "automatic": true,
+        "feature": "combat-maneuvers",
+        "summary": "A mudança interfere no domínio da feature combat-maneuvers.",
+        "files": [
+          "src/main.ts"
+        ],
+        "domains": [],
+        "rule": ".spec/features/combat-maneuvers/prd.md"
+      },
+      {
+        "id": "impacto:endless-tower-design-system",
+        "automatic": true,
+        "feature": "endless-tower-design-system",
+        "summary": "A mudança interfere no domínio da feature endless-tower-design-system.",
+        "files": [
+          "src/features/design-system/agentic-tokens.ts",
+          "styles/design-system/chat.css"
+        ],
+        "domains": [],
+        "rule": ".spec/features/endless-tower-design-system/prd.md"
+      },
+      {
+        "id": "impacto:midi-roll-system-unification",
+        "automatic": true,
+        "feature": "midi-roll-system-unification",
+        "summary": "A mudança interfere no domínio da feature midi-roll-system-unification.",
+        "files": [
+          "onpspec.config.json",
+          "src/features/roll-dispatcher/adapter.ts",
+          "src/features/roll-dispatcher/config.ts",
+          "src/features/roll-dispatcher/index.ts",
+          "src/features/roll-dispatcher/rules.ts",
+          "src/main.ts",
+          "tests/roll-dispatcher.test.ts"
+        ],
+        "domains": [],
+        "rule": ".spec/features/midi-roll-system-unification/prd.md"
+      }
+    ],
+    "fingerprint": "1ab47bf67d10b9899e7be34f1a4b014165eeb9204b9b7bed109a86649db8ce29",
+    "ownFingerprint": "d024d48c3fdcf3efa29c68cc7e8a3be4470b61089f158c1b1c4aba32605bfc0f",
+    "reviewedAt": "2026-12-03T23:35:45.900Z",
+    "documents": [
+      ".spec/features/camping-system/prd.md",
+      ".spec/features/camping-system/adr.md",
+      ".spec/features/camping-system/design.md",
+      ".spec/features/camping-system/spec.md",
+      ".spec/features/camping-system/tasks.md",
+      ".spec/features/camping-system/research.md",
+      ".spec/features/combat-maneuvers/prd.md",
+      ".spec/features/combat-maneuvers/adr.md",
+      ".spec/features/combat-maneuvers/design.md",
+      ".spec/features/combat-maneuvers/spec.md",
+      ".spec/features/combat-maneuvers/tasks.md",
+      ".spec/features/combat-maneuvers/research.md",
+      ".spec/features/endless-tower-design-system/prd.md",
+      ".spec/features/endless-tower-design-system/adr.md",
+      ".spec/features/endless-tower-design-system/design.md",
+      ".spec/features/endless-tower-design-system/spec.md",
+      ".spec/features/endless-tower-design-system/tasks.md",
+      ".spec/features/endless-tower-design-system/research.md",
+      ".spec/features/midi-roll-system-unification/prd.md",
+      ".spec/features/midi-roll-system-unification/adr.md",
+      ".spec/features/midi-roll-system-unification/design.md",
+      ".spec/features/midi-roll-system-unification/spec.md",
+      ".spec/features/midi-roll-system-unification/tasks.md",
+      ".spec/features/midi-roll-system-unification/research.md",
+      ".spec/constituicao.md",
+      "onpspec.config.json"
+    ]
+  },
+  "decisions": [
+    {
+      "conflictId": "impacto:combat-maneuvers",
+      "choice": "prosseguir",
+      "answer": "Sobreposicao estritamente aditiva em src/main.ts (registro de registerCampingFeature e api.camping), sem alterar src/features/combat-maneuvers/ nem documentos historicos; aprovado pelo cliente junto com a criacao completa de camping-system.",
+      "source": "ask_question em 2026-12-03",
+      "fingerprint": "cbcc74373be0af159326cec630783c8bd180d9e393cd0dc91d8928bd232fe084",
+      "ownFingerprint": "5297495cab4cf3890e8e65b270592b142ee9dda03080e153bb8be67fa172b8c0",
+      "conflictFingerprint": "c2071d7c43ad4d498de01b9d573fc40da947c95d1f7c7552d14256c278f8c2e3",
+      "answeredAt": "2026-12-03T23:16:00.836Z"
+    },
+    {
+      "conflictId": "impacto:endless-tower-design-system",
+      "choice": "prosseguir",
+      "answer": "Sim — aprovo o blueprint multi-campanha e a extensao de roll-dispatcher e design-system; pode iniciar a especificacao (onp-spec --grande) e o plano de implementacao / Sim — criar a especificacao completa e ja implementar, testar e validar tudo ate passar no audit --ci.",
+      "source": "ask_question em 2026-12-03",
+      "fingerprint": "cbcc74373be0af159326cec630783c8bd180d9e393cd0dc91d8928bd232fe084",
+      "ownFingerprint": "5297495cab4cf3890e8e65b270592b142ee9dda03080e153bb8be67fa172b8c0",
+      "conflictFingerprint": "93f1c72ce7debf3de63c01384b2aebc7ce728e1d92533e01acbcd3948a1a9c08",
+      "answeredAt": "2026-12-03T23:16:01.120Z"
+    },
+    {
+      "conflictId": "impacto:midi-roll-system-unification",
+      "choice": "prosseguir",
+      "answer": "Sim — aprovo o blueprint multi-campanha e a extensao de roll-dispatcher e design-system; pode iniciar a especificacao (onp-spec --grande) e o plano de implementacao / Sim — criar a especificacao completa e ja implementar, testar e validar tudo ate passar no audit --ci.",
+      "source": "ask_question em 2026-12-03",
+      "fingerprint": "cbcc74373be0af159326cec630783c8bd180d9e393cd0dc91d8928bd232fe084",
+      "ownFingerprint": "5297495cab4cf3890e8e65b270592b142ee9dda03080e153bb8be67fa172b8c0",
+      "conflictFingerprint": "6e33fed99df52f69e1f4a95678485d2c52acc023d10800641355bbac17690795",
+      "answeredAt": "2026-12-03T23:16:01.369Z"
+    },
+    {
+      "conflictId": "impacto:combat-maneuvers",
+      "choice": "prosseguir",
+      "answer": "Sobreposicao estritamente aditiva em src/main.ts (registro de registerCampingFeature e api.camping), sem alterar src/features/combat-maneuvers/ nem documentos historicos; aprovado pelo cliente junto com a criacao completa de camping-system.",
+      "source": "ask_question em 2026-12-03",
+      "fingerprint": "1ab47bf67d10b9899e7be34f1a4b014165eeb9204b9b7bed109a86649db8ce29",
+      "ownFingerprint": "d024d48c3fdcf3efa29c68cc7e8a3be4470b61089f158c1b1c4aba32605bfc0f",
+      "conflictFingerprint": "c2071d7c43ad4d498de01b9d573fc40da947c95d1f7c7552d14256c278f8c2e3",
+      "answeredAt": "2026-12-03T23:35:46.253Z"
+    },
+    {
+      "conflictId": "impacto:endless-tower-design-system",
+      "choice": "prosseguir",
+      "answer": "Sim — aprovo o blueprint multi-campanha e a extensao de roll-dispatcher e design-system; pode iniciar a especificacao (onp-spec --grande) e o plano de implementacao / Sim — criar a especificacao completa e ja implementar, testar e validar tudo ate passar no audit --ci.",
+      "source": "ask_question em 2026-12-03",
+      "fingerprint": "1ab47bf67d10b9899e7be34f1a4b014165eeb9204b9b7bed109a86649db8ce29",
+      "ownFingerprint": "d024d48c3fdcf3efa29c68cc7e8a3be4470b61089f158c1b1c4aba32605bfc0f",
+      "conflictFingerprint": "93f1c72ce7debf3de63c01384b2aebc7ce728e1d92533e01acbcd3948a1a9c08",
+      "answeredAt": "2026-12-03T23:35:46.508Z"
+    },
+    {
+      "conflictId": "impacto:midi-roll-system-unification",
+      "choice": "prosseguir",
+      "answer": "Sim — aprovo o blueprint multi-campanha e a extensao de roll-dispatcher e design-system; pode iniciar a especificacao (onp-spec --grande) e o plano de implementacao / Sim — criar a especificacao completa e ja implementar, testar e validar tudo ate passar no audit --ci.",
+      "source": "ask_question em 2026-12-03",
+      "fingerprint": "1ab47bf67d10b9899e7be34f1a4b014165eeb9204b9b7bed109a86649db8ce29",
+      "ownFingerprint": "d024d48c3fdcf3efa29c68cc7e8a3be4470b61089f158c1b1c4aba32605bfc0f",
+      "conflictFingerprint": "6e33fed99df52f69e1f4a95678485d2c52acc023d10800641355bbac17690795",
+      "answeredAt": "2026-12-03T23:35:46.777Z"
+    }
+  ]
+}

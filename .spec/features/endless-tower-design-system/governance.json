@@ -11,13 +11,32 @@
   ],
   "clientRequest": "Let make the design system for this project. The foundry vtt world Endless Tower will have a unified UX/UI under the same system. With this system, all other chats and features will have visual coherence. The desired look is the one we created and called it as celestial chronical. The UI: menu, chat, card, popup, banner, forms, button, fonts, free text, visual/sound effect, everything.",
   "review": {
-    "summary": "Sincronizacao semantica apos adicao de midi-roll-system-unification e P-013. O alternador de rolagens mtb/rer em critical-encounter (AC-007) permanece intacto e passa a governar tambem as disputas contestadas atraves do roll-dispatcher.",
-    "reviewer": "antigravity-execution-session-4009c53a",
-    "conflicts": [],
-    "fingerprint": "91d6c8bc0b20d03968ca8e6b547888bd86f8216834f4379e626edb24c9d5db56",
-    "ownFingerprint": "ae9b72fce5ed25d87e3fcba9cbeb017bce34d0211cf9c8825a35139e185b34b5",
-    "reviewedAt": "2026-12-03T21:16:55.946Z",
+    "summary": "Sincronizacao semantica apos adicao de camping-system. Contratos do Celestial Chronicle Design System preservados; apenas .et-camping-chat-card foi registrado aditivamente no contrato chat-feature-card.",
+    "reviewer": "antigravity-execution-session-fa951ff7",
+    "conflicts": [
+      {
+        "id": "impacto:camping-system",
+        "automatic": true,
+        "feature": "camping-system",
+        "summary": "A mudança interfere no domínio da feature camping-system.",
+        "files": [
+          "src/features/design-system/agentic-tokens.ts",
+          "styles/design-system/chat.css"
+        ],
+        "domains": [],
+        "rule": ".spec/features/camping-system/prd.md"
+      }
+    ],
+    "fingerprint": "0ea71a573c6a1278724651106962abe327ba2eece2111989bf8122310e6579c0",
+    "ownFingerprint": "20a0fd3e97940ab376c011062298d2e8988b9af71344afab594bc4e1a42be195",
+    "reviewedAt": "2026-12-03T23:37:28.305Z",
     "documents": [
+      ".spec/features/camping-system/prd.md",
+      ".spec/features/camping-system/adr.md",
+      ".spec/features/camping-system/design.md",
+      ".spec/features/camping-system/spec.md",
+      ".spec/features/camping-system/tasks.md",
+      ".spec/features/camping-system/research.md",
       ".spec/features/combat-maneuvers/prd.md",
       ".spec/features/combat-maneuvers/adr.md",
       ".spec/features/combat-maneuvers/design.md",
@@ -40,5 +59,16 @@
       "onpspec.config.json"
     ]
   },
-  "decisions": []
+  "decisions": [
+    {
+      "conflictId": "impacto:camping-system",
+      "choice": "prosseguir",
+      "answer": "Aprovado pelo cliente em 2026-12-03 via ask_question (estender roll-dispatcher e design-system e integrar camping-system em src/main.ts preservando contratos anteriores).",
+      "source": "ask_question em 2026-12-03",
+      "fingerprint": "0ea71a573c6a1278724651106962abe327ba2eece2111989bf8122310e6579c0",
+      "ownFingerprint": "20a0fd3e97940ab376c011062298d2e8988b9af71344afab594bc4e1a42be195",
+      "conflictFingerprint": "04fb28c829d15dd7116295dc6e08aad7c0c47e2fbbc699781969d02b0d24166c",
+      "answeredAt": "2026-12-03T23:37:28.611Z"
+    }
+  ]
 }

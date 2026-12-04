@@ -1,11 +1,11 @@
 {
   "feature": "combat-maneuvers",
-  "timestamp": "2026-12-03T21:17:28.320Z",
-  "gitRev": "7b2c7bf",
+  "timestamp": "2026-12-04T02:17:09.028Z",
+  "gitRev": "b83c46f",
   "command": "npx vitest run --reporter=json --outputFile=.spec/verification/raw.json",
   "reporter": "vitest-json",
   "exitCode": 0,
-  "testsParsed": 75,
+  "testsParsed": 86,
   "results": {
     "AC-021": {
       "status": "pass",
@@ -14,12 +14,12 @@
     },
     "AC-022": {
       "status": "pass",
-      "testName": "AC-022: Bloqueio de alvos fora do alcance corpo a corpo @spec:AC-022 AC-022: Bloqueio de alvos fora do alcance corpo a corpo @spec:AC-022",
+      "testName": "validateManeuverPrerequisites @spec:AC-022 — válido a 5 pés com mesmo tamanho (grapple) @spec:AC-022 — válido a 5 pés com mesmo tamanho (grapple)",
       "method": "vitest-json"
     },
     "AC-023": {
       "status": "pass",
-      "testName": "AC-023: Bloqueio de Agarrar/Empurrar em alvos com tamanho superior ao permitido @spec:AC-023 AC-023: Bloqueio de Agarrar/Empurrar em alvos com tamanho superior ao permitido @spec:AC-023",
+      "testName": "validateManeuverPrerequisites @spec:AC-023 — falha: Huge vs Medium no grapple (diferença > 1 categoria) @spec:AC-023 — falha: Huge vs Medium no grapple (diferença > 1 categoria)",
       "method": "vitest-json"
     },
     "AC-024": {
@@ -34,7 +34,7 @@
     },
     "AC-026": {
       "status": "pass",
-      "testName": "AC-026: Disputa via Epic Rolls 5e e vitória do defensor no empate @spec:AC-026 AC-026: Disputa via Epic Rolls 5e e vitória do defensor no empate @spec:AC-026",
+      "testName": "determineContestWinner @spec:AC-026 — empate favorece o defensor (15 vs 15) @spec:AC-026 — empate favorece o defensor (15 vs 15)",
       "method": "vitest-json"
     },
     "AC-027": {
@@ -44,7 +44,7 @@
     },
     "AC-028": {
       "status": "pass",
-      "testName": "AC-028: Escolha entre Derrubar Caído ou Deslocamento Vetorial de 5 pés @spec:AC-028 AC-028: Escolha entre Derrubar Caído ou Deslocamento Vetorial de 5 pés @spec:AC-028",
+      "testName": "calculatePushVector @spec:AC-028 — empurrão para o Norte (atacante abaixo do alvo) @spec:AC-028 — empurrão para o Norte (atacante abaixo do alvo)",
       "method": "vitest-json"
     },
     "AC-029": {

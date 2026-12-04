@@ -523,6 +523,7 @@ export const COMPONENT_CONTRACTS: Record<string, ComponentContract> = {
       ".et-maneuver-card",
       ".et-temporal-chat-card",
       ".et-critical-table-card",
+      ".et-camping-chat-card",
     ],
     requiredRules: ["background: transparent", "border: none", "padding: 0.5rem 0.75rem"],
     forbiddenPatterns: ["box-shadow: 0 4px", "border: 1px solid"],

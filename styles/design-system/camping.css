@@ -1,0 +1,652 @@
+/* ==========================================================================
+   Endless Tower: Camping System UI — Celestial Chronicle Design System
+   Strictly scoped under .et-camp-* and .et-window.et-camp-window (P-011).
+   Zero hardcoded hex colors; internal borders <= 0.16 alpha.
+   ========================================================================== */
+
+/* --- #players Panel Trigger Button (below Request Trade) --- */
+.et-camp-players-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.38rem 0.6rem;
+  background: var(--et-obsidian-88);
+  border: 1px solid var(--et-glass-border-subtle);
+  border-radius: var(--et-radius-sm);
+  color: var(--et-ivory);
+  font-family: var(--et-font-cinematic);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all var(--et-transition-fast);
+}
+
+.et-camp-players-btn:hover {
+  border-color: var(--et-gold-deep);
+  color: var(--et-gold-bright);
+  box-shadow: 0 0 10px var(--et-gold-glow-subtle);
+}
+
+.et-camp-players-btn.is-active {
+  background: var(--et-amber-glass);
+  border-color: var(--et-gold-deep);
+  color: var(--et-gold-bright);
+  box-shadow: 0 0 14px var(--et-amber-glow);
+}
+
+/* --- Main Camping Application Window --- */
+.et-window.et-camp-window {
+  background: var(--et-obsidian-95);
+  backdrop-filter: var(--et-blur-md);
+  -webkit-backdrop-filter: var(--et-blur-md);
+  border: 1px solid var(--et-glass-border);
+  box-shadow: var(--et-shadow-lg);
+  color: var(--et-ivory);
+}
+
+.et-window.et-camp-window .window-content {
+  background: transparent;
+  padding: 0;
+  overflow-y: auto;
+}
+
+.et-camp-root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem 1rem 1rem;
+  color: var(--et-ivory);
+  font-family: var(--et-font-body);
+}
+
+/* --- Top Header, Campaign Pill & Stepper --- */
+.et-camp-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--et-glass-border-subtle);
+}
+
+.et-camp-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.et-camp-brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--et-radius-sm);
+  background: var(--et-amber-glass);
+  border: 1px solid var(--et-amber-border);
+  color: var(--et-amber-light);
+  font-size: 0.95rem;
+}
+
+.et-camp-title {
+  margin: 0;
+  font-family: var(--et-font-cinematic);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--et-ivory);
+}
+
+.et-camp-subtitle {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--et-ivory-muted);
+}
+
+.et-camp-topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.et-camp-dc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--et-radius-pill);
+  background: var(--et-obsidian-well);
+  border: 1px solid var(--et-gold-deep);
+  color: var(--et-gold-bright);
+  font-family: var(--et-font-cinematic);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.et-camp-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.et-camp-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: var(--et-radius-sm);
+  background: var(--et-obsidian-well);
+  border: 1px solid var(--et-glass-border-subtle);
+  color: var(--et-ivory-muted);
+  font-family: var(--et-font-cinematic);
+  font-size: 0.76rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.et-camp-step.is-current {
+  border-color: var(--et-gold-deep);
+  color: var(--et-gold-bright);
+  background: var(--et-amber-glass);
+}
+
+.et-camp-step.is-done {
+  border-color: var(--et-glass-border-subtle);
+  color: var(--et-emerald-pale);
+  background: var(--et-emerald-glass);
+}
+
+/* --- Generic Panels & Sections --- */
+.et-camp-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: var(--et-radius-md);
+  background: var(--et-obsidian-card);
+  border: 1px solid var(--et-glass-border-subtle);
+}
+
+.et-camp-panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.et-camp-panel-title {
+  margin: 0;
+  font-family: var(--et-font-cinematic);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--et-gold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.et-camp-help {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.4;
+  color: var(--et-ivory-dim);
+}
+
+.et-camp-warning-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--et-radius-sm);
+  background: var(--et-amber-glass);
+  border: 1px solid var(--et-amber-border);
+  color: var(--et-ivory);
+}
+
+.et-camp-warning-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+/* --- Form Controls inside .et-camp-root --- */
+.et-camp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.et-camp-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--et-ivory-dim);
+  letter-spacing: 0.02em;
+}
+
+.et-camp-input,
+.et-camp-select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.42rem 0.6rem;
+  border-radius: var(--et-radius-sm);
+  background: var(--et-obsidian-well);
+  border: 1px solid var(--et-glass-border-subtle);
+  color: var(--et-ivory);
+  font-family: var(--et-font-body);
+  font-size: 0.86rem;
+}
+
+.et-camp-input:focus,
+.et-camp-select:focus {
+  outline: none;
+  border-color: var(--et-gold-deep);
+  box-shadow: 0 0 10px var(--et-gold-glow-subtle);
+}
+
+.et-camp-select option {
+  background: var(--et-obsidian-solid);
+  color: var(--et-ivory);
+}
+
+.et-camp-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.et-camp-checkbox-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.83rem;
+  color: var(--et-ivory-dim);
+  cursor: pointer;
+}
+
+/* --- Buttons --- */
+.et-camp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  padding: 0.44rem 0.8rem;
+  border-radius: var(--et-radius-sm);
+  border: 1px solid var(--et-glass-border-subtle);
+  background: var(--et-obsidian-well);
+  color: var(--et-ivory);
+  font-family: var(--et-font-cinematic);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all var(--et-transition-fast);
+}
+
+.et-camp-btn:hover:not(:disabled) {
+  border-color: var(--et-gold-deep);
+  color: var(--et-gold-bright);
+}
+
+.et-camp-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.et-camp-btn-primary {
+  background: var(--et-gradient-gold-btn);
+  border-color: var(--et-gold-deep);
+  color: var(--et-ink);
+  font-weight: 700;
+}
+
+.et-camp-btn-primary:hover:not(:disabled) {
+  background: var(--et-gradient-gold-btn-hover);
+  color: var(--et-ink);
+  box-shadow: 0 0 14px var(--et-gold-glow-subtle);
+}
+
+.et-camp-btn-emerald {
+  background: var(--et-emerald-glass);
+  border-color: var(--et-emerald-border);
+  color: var(--et-emerald-pale);
+}
+
+.et-camp-btn-danger {
+  background: var(--et-crimson-glass);
+  border-color: var(--et-crimson-border);
+  color: var(--et-crimson-pale);
+}
+
+.et-camp-btn-azure {
+  background: var(--et-azure-glass);
+  border-color: var(--et-azure-border);
+  color: var(--et-azure-pale);
+}
+
+.et-camp-btn-sm {
+  padding: 0.28rem 0.52rem;
+  font-size: 0.74rem;
+}
+
+/* --- Session Manager & Setup Lists --- */
+.et-camp-session-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.et-camp-session-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--et-radius-sm);
+  background: var(--et-obsidian-well);
+  border: 1px solid var(--et-glass-border-subtle);
+}
+
+.et-camp-session-card.is-active {
+  border-color: var(--et-gold-deep);
+}
+
+.et-camp-token-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 0.45rem;
+}
+
+.et-camp-token-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.55rem;
+  border-radius: var(--et-radius-sm);
+  background: var(--et-obsidian-well);
+  border: 1px solid var(--et-glass-border-subtle);
+  cursor: pointer;
+}
+
+.et-camp-token-chip.is-selected {
+  border-color: var(--et-gold-deep);
+  background: var(--et-amber-glass);
+}
+
+.et-camp-avatar {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: var(--et-radius-xs);
+  object-fit: cover;
+  border: 1px solid var(--et-glass-border-subtle);
+  flex-shrink: 0;
+}
+
+/* --- Participant Lobby Cards --- */
+.et-camp-participant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 0.6rem;
+}
+
+.et-camp-participant-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: var(--et-radius-md);
+  background: var(--et-obsidian-well);
+  border: 1px solid var(--et-glass-border-subtle);
+}
+
+.et-camp-participant-card.is-ready {
+  border-color: var(--et-emerald-border);
+}
+
+.et-camp-participant-card.is-mine {
+  box-shadow: 0 0 12px var(--et-gold-glow-subtle);
+}
+
+.et-camp-participant-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.et-camp-participant-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.et-camp-participant-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--et-ivory);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.et-camp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.14rem 0.48rem;
+  border-radius: var(--et-radius-pill);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: var(--et-slate-glass);
+  color: var(--et-slate-light);
+}
+
+.et-camp-pill.is-ready,
+.et-camp-pill.is-success {
+  background: var(--et-emerald-glass);
+  color: var(--et-emerald-pale);
+}
+
+.et-camp-pill.is-warning {
+  background: var(--et-amber-glass);
+  color: var(--et-amber-light);
+}
+
+.et-camp-pill.is-failure {
+  background: var(--et-crimson-glass);
+  color: var(--et-crimson-pale);
+}
+
+.et-camp-pill.is-azure {
+  background: var(--et-azure-glass);
+  color: var(--et-azure-pale);
+}
+
+/* --- One-Click Alternate Ability Strip --- */
+.et-camp-ability-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+}
+
+.et-camp-ability-pill {
+  padding: 0.22rem 0.48rem;
+  border-radius: var(--et-radius-xs);
+  border: 1px solid var(--et-glass-border-subtle);
+  background: var(--et-obsidian-card);
+  color: var(--et-ivory-muted);
+  font-family: var(--et-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--et-transition-fast);
+}
+
+.et-camp-ability-pill:hover:not(:disabled) {
+  color: var(--et-ivory);
+  border-color: var(--et-gold-deep);
+}
+
+.et-camp-ability-pill.is-selected {
+  background: var(--et-amber-glass);
+  border-color: var(--et-gold-deep);
+  color: var(--et-gold-bright);
+}
+
+/* --- Activity Selector Cards --- */
+.et-camp-activity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.45rem;
+}
+
+.et-camp-activity-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--et-radius-sm);
+  background: var(--et-obsidian-card);
+  border: 1px solid var(--et-glass-border-subtle);
+  color: var(--et-ivory-dim);
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--et-transition-fast);
+}
+
+.et-camp-activity-card:hover:not(:disabled) {
+  border-color: var(--et-gold-deep);
+  color: var(--et-ivory);
+}
+
+.et-camp-activity-card.is-selected {
+  background: var(--et-amber-glass);
+  border-color: var(--et-gold-deep);
+  color: var(--et-gold-bright);
+}
+
+.et-camp-activity-title {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--et-font-cinematic);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.et-camp-activity-meta {
+  font-size: 0.71rem;
+  color: var(--et-ivory-muted);
+}
+
+/* --- Useful Spells & Creative Drawer --- */
+.et-camp-spells-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--et-radius-md);
+  background: var(--et-azure-glass);
+  border: 1px solid var(--et-glass-border-subtle);
+}
+
+.et-camp-spell-chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.4rem;
+}
+
+.et-camp-spell-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.48rem 0.6rem;
+  border-radius: var(--et-radius-sm);
+  background: var(--et-obsidian-88);
+  border: 1px solid var(--et-glass-border-subtle);
+  color: var(--et-ivory-dim);
+  text-align: left;
+  cursor: pointer;
+}
+
+.et-camp-spell-chip.is-active {
+  border-color: var(--et-azure-border);
+  color: var(--et-azure-pale);
+}
+
+.et-camp-spell-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.et-camp-spell-desc {
+  font-size: 0.73rem;
+  color: var(--et-ivory-muted);
+  line-height: 1.3;
+}
+
+.et-camp-creative-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: var(--et-radius-sm);
+  background: var(--et-obsidian-88);
+  border: 1px solid var(--et-glass-border-subtle);
+}
+
+/* --- GM Controls, Night Watch & Footer --- */
+.et-camp-gm-microbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--et-glass-border-subtle);
+}
+
+.et-camp-night-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.et-camp-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--et-glass-border-subtle);
+}
+
+.et-camp-waiting-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--et-radius-sm);
+  background: var(--et-obsidian-well);
+  border: 1px solid var(--et-glass-border-subtle);
+  color: var(--et-gold);
+  font-family: var(--et-font-cinematic);
+  font-size: 0.85rem;
+}

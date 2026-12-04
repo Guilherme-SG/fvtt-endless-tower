@@ -1,0 +1,1079 @@
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import * as fs from "node:fs";
+import * as path from "node:path";
+import {
+  BLESSED_INSPIRATION_DIE_NAME,
+  BLESSED_INSPIRATION_DIE_UUID,
+  CampingManager,
+  INSPIRATION_DIE_NAME,
+  INSPIRATION_DIE_UUID,
+  UI_TEXT,
+  activateNewSession,
+  addCreativeSpell,
+  addParticipantToSession,
+  applyActivityResultsAndResolveAwards,
+  applyLookoutResults,
+  applyMakingCampResults,
+  applyPlayerActionToSession,
+  approveOrRejectCreativeSpell,
+  buildActivitiesCardHtml,
+  buildActivitiesRollParticipants,
+  buildCampSummaryCardHtml,
+  buildLookoutRollParticipants,
+  buildMakingCampRollParticipants,
+  buildNightEventCardHtml,
+  buildNightPerceptionParticipants,
+  calculateActivityDcFromFailures,
+  createCampParticipant,
+  createCampSession,
+  detectPartyPresetSpells,
+  findInspirationDieItemOnActor,
+  getEligibleInspirationAllies,
+  grantInspirationDie,
+  hasCampingGear,
+  pauseSession,
+  recordNightEvent,
+  registerCampaign,
+  removeParticipantFromSession,
+  resetParticipantRoll,
+  resolveActivityCheckSpec,
+  resolveNightPerceptionModifiers,
+  resolveVisibleSessionForClient,
+  resumeSession,
+  revertToPreviousPhase,
+  revokeInspirationDie,
+  toggleParticipantOutcomeManually,
+  togglePresetSpell,
+  type CampCampaign,
+  type CampSession,
+} from "../src/features/camping";
+import {
+  COMPONENT_CONTRACTS,
+  auditAgenticTokens,
+} from "../src/features/design-system/agentic-tokens";
+
+function makeActorMock(id: string, name: string, options: { items?: any[]; effects?: any[]; owners?: string[] } = {}) {
+  const items: any[] = [...(options.items ?? [])];
+  const effects: any[] = [...(options.effects ?? [])];
+  const ownership: Record<string, number> = {};
+  for (const u of options.owners ?? []) {
+    ownership[u] = 3;
+  }
+
+  return {
+    id,
+    uuid: `Actor.${id}`,
+    name,
+    type: "character",
+    img: "icons/svg/mystery-man.svg",
+    hasPlayerOwner: true,
+    isOwner: true,
+    ownership,
+    items,
+    effects,
+    createEmbeddedDocuments: vi.fn(async (docType: string, docs: any[]) => {
+      if (docType === "Item") {
+        const created = docs.map((d, idx) => {
+          const itemObj = {
+            ...d,
+            id: d.id ?? `item-${items.length + idx + 1}`,
+            update: vi.fn(async (patch: Record<string, any>) => {
+              if ("system.uses.spent" in patch) {
+                itemObj.system.uses.spent = patch["system.uses.spent"];
+              }
+            }),
+          };
+          items.push(itemObj);
+          return itemObj;
+        });
+        return created;
+      }
+      if (docType === "ActiveEffect") {
+        const created = docs.map((d, idx) => {
+          const effObj = {
+            ...d,
+            id: `eff-${effects.length + idx + 1}`,
+            update: vi.fn(async (patch: Record<string, any>) => {
+              Object.assign(effObj, patch);
+            }),
+          };
+          effects.push(effObj);
+          return effObj;
+        });
+        return created;
+      }
+      return [];
+    }),
+    deleteEmbeddedDocuments: vi.fn(async (docType: string, ids: string[]) => {
+      if (docType === "ActiveEffect") {
+        for (const effId of ids) {
+          const idx = effects.findIndex((e) => e.id === effId);
+          if (idx >= 0) effects.splice(idx, 1);
+        }
+      }
+    }),
+    longRest: vi.fn(async () => {
+      // Simulate DAE specialDuration: ["longRest"] stripping the effect during long rest
+      for (let i = effects.length - 1; i >= 0; i--) {
+        if (effects[i].name === INSPIRATION_DIE_NAME || effects[i].name === BLESSED_INSPIRATION_DIE_NAME) {
+          effects.splice(i, 1);
+        }
+      }
+      return { longRest: true };
+    }),
+    rollSkill: vi.fn().mockResolvedValue([{ total: 14 }]),
+    rollAbilityCheck: vi.fn().mockResolvedValue([{ total: 13 }]),
+    rollToolCheck: vi.fn().mockResolvedValue([{ total: 12 }]),
+  };
+}
+
+describe("Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contracts", () => {
+  const originalGame = (globalThis as any).game;
+  const originalUi = (globalThis as any).ui;
+  const originalCanvas = (globalThis as any).canvas;
+  const originalChatMessage = (globalThis as any).ChatMessage;
+  const originalFromUuid = (globalThis as any).fromUuid;
+  const originalDocument = (globalThis as any).document;
+
+  beforeEach(() => {
+    CampingManager.getInstance().resetState();
+  });
+
+  afterEach(() => {
+    (globalThis as any).game = originalGame;
+    (globalThis as any).ui = originalUi;
+    (globalThis as any).canvas = originalCanvas;
+    (globalThis as any).ChatMessage = originalChatMessage;
+    (globalThis as any).fromUuid = originalFromUuid;
+    (globalThis as any).document = originalDocument;
+    vi.restoreAllMocks();
+  });
+
+  it("AC-038: Registers campaigns explicitly, pauses prior active camp on switch, and flags missclicks @spec:AC-038", async () => {
+    let campaigns: Record<string, CampCampaign> = {};
+    let sessions: Record<string, CampSession> = {};
+
+    const campA = registerCampaign(campaigns, "Torre Sem Fim", 100);
+    campaigns = campA.campaigns;
+    const campB = registerCampaign(campaigns, "Avernus", 200);
+    campaigns = campB.campaigns;
+
+    const p1 = createCampParticipant({
+      actorId: "a1",
+      actorUuid: "Actor.a1",
+      tokenId: "t1",
+      name: "Glauber",
+      img: "a.png",
+    });
+
+    const sessionA = createCampSession({
+      id: "s-a",
+      campaignId: campA.campaign.id,
+      campaignName: campA.campaign.name,
+      sceneId: "scene-1",
+      difficulty: "15",
+      participants: [p1],
+      now: 100,
+    });
+    sessions = activateNewSession(sessions, sessionA, 100);
+    expect(sessions[campA.campaign.id].status).toBe("active");
+
+    // Starting Campaign B auto-pauses Campaign A without losing its data
+    const sessionB = createCampSession({
+      id: "s-b",
+      campaignId: campB.campaign.id,
+      campaignName: campB.campaign.name,
+      sceneId: "scene-2",
+      difficulty: "10",
+      participants: [p1],
+      now: 200,
+    });
+    sessions = activateNewSession(sessions, sessionB, 200);
+    expect(sessions[campA.campaign.id].status).toBe("paused");
+    expect(sessions[campA.campaign.id].makingCampDc).toBe(15);
+    expect(sessions[campB.campaign.id].status).toBe("active");
+
+    // Manager missclick guard when trying to start another camp on a campaign with an existing session
+    const worldSettings: Record<string, any> = {
+      campCampaigns: campaigns,
+      campSessions: sessions,
+    };
+    const actor = makeActorMock("a1", "Glauber", { owners: ["u1"] });
+
+    (globalThis as any).game = {
+      user: { id: "gm-1", isGM: true, viewedScene: "scene-1" },
+      actors: {
+        contents: [actor],
+        get: (id: string) => (id === "a1" ? actor : null),
+        [Symbol.iterator]: function* () {
+          yield actor;
+        },
+      },
+      settings: {
+        get: (_m: string, key: string) => worldSettings[key],
+        set: vi.fn(async (_m: string, key: string, val: any) => {
+          worldSettings[key] = val;
+        }),
+      },
+      socket: { emit: vi.fn(), on: vi.fn() },
+    };
+    (globalThis as any).canvas = { scene: { id: "scene-1" }, tokens: { placeables: [] } };
+
+    const mgr = CampingManager.getInstance();
+    const attempt = await mgr.requestStartCamp({
+      campaignSelection: campA.campaign.id,
+      difficulty: "10",
+      actorIds: ["a1"],
+      forceReplace: false,
+    });
+    expect(attempt.started).toBe(false);
+    expect(attempt.missclickPrompt?.campaignId).toBe(campA.campaign.id);
+    // Campaign A was NOT overwritten
+    expect(mgr.getSessions()[campA.campaign.id].id).toBe("s-a");
+
+    // Resuming Campaign A pauses Campaign B and restores Campaign A
+    await mgr.resumeSavedSession(campA.campaign.id);
+    expect(mgr.getSessions()[campA.campaign.id].status).toBe("active");
+    expect(mgr.getSessions()[campB.campaign.id].status).toBe("paused");
+  });
+
+  it("AC-039: Isolates campaign visibility for repeated players and injects #players button below Request Trade @spec:AC-039", () => {
+    const pRepeated = createCampParticipant({
+      actorId: "a1",
+      actorUuid: "Actor.a1",
+      tokenId: "t1",
+      name: "Glauber",
+      img: "a.png",
+    });
+    const sessionA = createCampSession({
+      id: "s-a",
+      campaignId: "camp-a",
+      campaignName: "Camp A",
+      sceneId: "scene-a",
+      difficulty: "10",
+      participants: [pRepeated],
+      now: 100,
+    });
+    const sessionB = createCampSession({
+      id: "s-b",
+      campaignId: "camp-b",
+      campaignName: "Camp B",
+      sceneId: "scene-b",
+      difficulty: "15",
+      participants: [pRepeated],
+      now: 200,
+    });
+    const sessions = activateNewSession(activateNewSession({}, sessionA, 100), sessionB, 200);
+
+    // Repeated player only sees active Camp B when viewing Camp B's scene, never paused Camp A
+    expect(
+      resolveVisibleSessionForClient(sessions, {
+        isGM: false,
+        ownedActorIds: ["a1"],
+        viewedSceneId: "scene-b",
+      })?.campaignId
+    ).toBe("camp-b");
+
+    // Unrelated player sees nothing
+    expect(
+      resolveVisibleSessionForClient(sessions, {
+        isGM: false,
+        ownedActorIds: ["other-actor"],
+        viewedSceneId: "scene-b",
+      })
+    ).toBeNull();
+
+    // DOM injection below Request Trade (lightweight mock DOM for Node environment)
+    const createMockEl = (tag: string) => {
+      const classes = new Set<string>();
+      let _className = "";
+      let _innerHTML = "";
+      const el: any = {
+        tagName: tag.toUpperCase(),
+        id: "",
+        type: "",
+        textContent: "",
+        children: [] as any[],
+        parentElement: null as any,
+        get className() {
+          return _className;
+        },
+        set className(val: string) {
+          _className = val;
+          classes.clear();
+          for (const c of val.split(/\s+/).filter(Boolean)) classes.add(c);
+        },
+        get innerHTML() {
+          return _innerHTML;
+        },
+        set innerHTML(val: string) {
+          _innerHTML = val;
+          el.textContent = val.replace(/<[^>]+>/g, " ").trim();
+        },
+        classList: {
+          add: (c: string) => classes.add(c),
+          remove: (c: string) => classes.delete(c),
+          toggle: (c: string, force?: boolean) => {
+            if (force === true) classes.add(c);
+            else if (force === false) classes.delete(c);
+            else if (classes.has(c)) classes.delete(c);
+            else classes.add(c);
+          },
+          contains: (c: string) => classes.has(c),
+        },
+        addEventListener: vi.fn(),
+        appendChild: (child: any) => {
+          child.parentElement = el;
+          el.children.push(child);
+          return child;
+        },
+        insertAdjacentElement: (_pos: string, sibling: any) => {
+          const parent = el.parentElement;
+          if (!parent) return;
+          const idx = parent.children.indexOf(el);
+          sibling.parentElement = parent;
+          parent.children.splice(idx + 1, 0, sibling);
+        },
+        querySelector: (selector: string): any => {
+          if (selector.startsWith("#")) {
+            const targetId = selector.slice(1);
+            const findId = (node: any): any => {
+              if (node.id === targetId) return node;
+              for (const ch of node.children) {
+                const found = findId(ch);
+                if (found) return found;
+              }
+              return null;
+            };
+            return findId(el);
+          }
+          if (selector.startsWith(".")) {
+            const targetClass = selector.slice(1);
+            const findCls = (node: any): any => {
+              if (node.classList.contains(targetClass)) return node;
+              for (const ch of node.children) {
+                const found = findCls(ch);
+                if (found) return found;
+              }
+              return null;
+            };
+            return findCls(el);
+          }
+          return null;
+        },
+        querySelectorAll: (selector: string): any[] => {
+          const results: any[] = [];
+          const walk = (node: any) => {
+            if (node.tagName.toLowerCase() === selector.toLowerCase()) results.push(node);
+            for (const ch of node.children) walk(ch);
+          };
+          walk(el);
+          return results;
+        },
+        remove: () => {
+          if (!el.parentElement) return;
+          el.parentElement.children = el.parentElement.children.filter((c: any) => c !== el);
+        },
+      };
+      return el;
+    };
+
+    (globalThis as any).document = {
+      createElement: createMockEl,
+      getElementById: () => null,
+    };
+
+    const playersEl = createMockEl("div");
+    playersEl.id = "players";
+    const list = createMockEl("div");
+    list.id = "players-active";
+    const tradeBtn = createMockEl("button");
+    tradeBtn.textContent = "Request Trade";
+    list.appendChild(tradeBtn);
+    playersEl.appendChild(list);
+
+    (globalThis as any).game = {
+      user: { id: "gm-1", isGM: true, viewedScene: "scene-b" },
+      settings: { get: () => sessions },
+      actors: { contents: [], [Symbol.iterator]: function* () {} },
+    };
+
+    const mgr = CampingManager.getInstance();
+    mgr.injectPlayersButton(playersEl);
+    const buttons = Array.from(list.querySelectorAll("button"));
+    expect(buttons).toHaveLength(2);
+    expect(buttons[1].classList.contains("et-camp-players-btn")).toBe(true);
+    expect(buttons[1].classList.contains("is-active")).toBe(true);
+    expect(buttons[1].textContent).toContain(UI_TEXT.playersButtonActive);
+  });
+
+  it("AC-040: Computes Making Camp skip mode (DC 5), failures->DC (5/10/15), Create Bonfire, and gear disadvantage @spec:AC-040", () => {
+    expect(hasCampingGear(["Backpack", "Bedroll", "Rope"])).toBe(true);
+    expect(hasCampingGear(["Leather Armor", "Dagger"])).toBe(false);
+
+    expect(calculateActivityDcFromFailures(0, 0)).toBe(5);
+    expect(calculateActivityDcFromFailures(1, 0)).toBe(10);
+    expect(calculateActivityDcFromFailures(2, 0)).toBe(15);
+    expect(calculateActivityDcFromFailures(2, 1)).toBe(10);
+
+    const p1 = createCampParticipant({
+      actorId: "a1",
+      actorUuid: "Actor.a1",
+      tokenId: "t1",
+      name: "P1",
+      img: "a.png",
+      lacksCampingGear: true,
+    });
+    const p2 = createCampParticipant({
+      actorId: "a2",
+      actorUuid: "Actor.a2",
+      tokenId: "t2",
+      name: "P2",
+      img: "b.png",
+    });
+
+    // Skip mode jumps straight to lookout with DC 5
+    const skipped = createCampSession({
+      id: "s-skip",
+      campaignId: "c1",
+      campaignName: "C1",
+      sceneId: "sc1",
+      difficulty: "skip",
+      participants: [p1, p2],
+    });
+    expect(skipped.phase).toBe("lookout");
+    expect(skipped.makingCampSkipped).toBe(true);
+    expect(skipped.activityDc).toBe(5);
+
+    // Normal mode with alternate skills (without rigid lock) + Create Bonfire reducing 1 failure
+    let session = createCampSession({
+      id: "s-mc",
+      campaignId: "c1",
+      campaignName: "C1",
+      sceneId: "sc1",
+      difficulty: "15",
+      participants: [p1, p2],
+    });
+    session = applyPlayerActionToSession(session, {
+      type: "setMakingCampChoice",
+      participantId: "a1",
+      rollType: "skill",
+      skillKey: "ath",
+      ability: "str",
+      lacksCampingGear: true,
+    });
+    session = togglePresetSpell(session, "create-bonfire", "Mago", false);
+
+    const rollReqs = buildMakingCampRollParticipants(session);
+    expect(rollReqs.find((r) => r.actorUuid === "Actor.a1")?.disadvantage).toBe(true);
+    expect(rollReqs.find((r) => r.actorUuid === "Actor.a1")?.abilityOverride).toBe("str");
+
+    // 2 raw failures minus 1 Create Bonfire => 1 net failure => DC 10
+    session = applyMakingCampResults(session, [
+      { actorUuid: "Actor.a1", tokenId: "t1", total: 11, passed: false },
+      { actorUuid: "Actor.a2", tokenId: "t2", total: 14, passed: false },
+    ]);
+    expect(session.activityDc).toBe(10);
+  });
+
+  it("AC-041: Handles Lookout lobby selection, INT (Survival), Alarm advantage, Tiny Hut auto-success, and failure flag @spec:AC-041", () => {
+    const p1 = createCampParticipant({
+      actorId: "a1",
+      actorUuid: "Actor.a1",
+      tokenId: "t1",
+      name: "Vigia1",
+      img: "a.png",
+    });
+    const p2 = createCampParticipant({
+      actorId: "a2",
+      actorUuid: "Actor.a2",
+      tokenId: "t2",
+      name: "Vigia2",
+      img: "b.png",
+    });
+    let session = createCampSession({
+      id: "s-lk",
+      campaignId: "c1",
+      campaignName: "C1",
+      sceneId: "sc1",
+      difficulty: "skip",
+      participants: [p1, p2],
+    });
+    session.activityDc = 10;
+
+    session = applyPlayerActionToSession(session, {
+      type: "setLookoutChoice",
+      participantId: "a1",
+      isLookout: true,
+      lookoutHasGearOrMagic: false,
+    });
+    session = togglePresetSpell(session, "alarm", "Ranger", false);
+
+    const lookoutReqs = buildLookoutRollParticipants(session);
+    expect(lookoutReqs).toHaveLength(1);
+    expect(lookoutReqs[0].key).toBe("sur");
+    expect(lookoutReqs[0].abilityOverride).toBe("int");
+    expect(lookoutReqs[0].advantage).toBe(true);
+
+    // Failed lookout check sets lookoutFailed = true
+    session = applyLookoutResults(session, [
+      { actorUuid: "Actor.a1", tokenId: "t1", total: 7, passed: false },
+    ]);
+    expect(session.participants[0].lookoutFailed).toBe(true);
+
+    // Tiny Hut auto-passes lookouts without needing a roll
+    let hutSession = createCampSession({
+      id: "s-hut",
+      campaignId: "c1",
+      campaignName: "C1",
+      sceneId: "sc1",
+      difficulty: "skip",
+      participants: [p1],
+    });
+    hutSession = applyPlayerActionToSession(hutSession, {
+      type: "setLookoutChoice",
+      participantId: "a1",
+      isLookout: true,
+      lookoutHasGearOrMagic: false,
+    });
+    hutSession = togglePresetSpell(hutSession, "tiny-hut", "Wizard", false);
+    expect(buildLookoutRollParticipants(hutSession)).toHaveLength(0);
+    hutSession = applyLookoutResults(hutSession, []);
+    expect(hutSession.participants[0].lookoutAutoPassed).toBe(true);
+    expect(hutSession.participants[0].lookoutPassed).toBe(true);
+    expect(hutSession.participants[0].lookoutFailed).toBe(false);
+  });
+
+  it("AC-042: Resolves all Camp Activities, Cook/Brew 1d4+1 cards, Play a Game (multi & solo), and Improvised @spec:AC-042", () => {
+    const p1 = createCampParticipant({
+      actorId: "a1",
+      actorUuid: "Actor.a1",
+      tokenId: "t1",
+      name: "Cozinheiro",
+      img: "a.png",
+    });
+    const p2 = createCampParticipant({
+      actorId: "a2",
+      actorUuid: "Actor.a2",
+      tokenId: "t2",
+      name: "Jogador1",
+      img: "b.png",
+    });
+    const p3 = createCampParticipant({
+      actorId: "a3",
+      actorUuid: "Actor.a3",
+      tokenId: "t3",
+      name: "Jogador2",
+      img: "c.png",
+    });
+    const p4 = createCampParticipant({
+      actorId: "a4",
+      actorUuid: "Actor.a4",
+      tokenId: "t4",
+      name: "Criativo",
+      img: "d.png",
+    });
+
+    let session = createCampSession({
+      id: "s-act",
+      campaignId: "c1",
+      campaignName: "C1",
+      sceneId: "sc1",
+      difficulty: "skip",
+      participants: [p1, p2, p3, p4],
+    });
+    session.phase = "activities";
+    session.activityDc = 10;
+
+    // p1 is lookout -> excluded from activities and ally inspiration list
+    session = applyPlayerActionToSession(session, {
+      type: "setLookoutChoice",
+      participantId: "a1",
+      isLookout: true,
+      lookoutHasGearOrMagic: false,
+    });
+    const alliesForP2 = getEligibleInspirationAllies(session, "a2");
+    expect(alliesForP2.map((a) => a.actorId)).toEqual(["a3", "a4"]);
+
+    // p2 & p3 play a game, p4 improvised with GM grant checkbox
+    session = applyPlayerActionToSession(session, {
+      type: "setActivityChoice",
+      participantId: "a2",
+      patch: { activityId: "playGame", abilityOverride: "int" },
+    });
+    session = applyPlayerActionToSession(session, {
+      type: "setActivityChoice",
+      participantId: "a3",
+      patch: { activityId: "playGame", abilityOverride: "int" },
+    });
+    session = applyPlayerActionToSession(session, {
+      type: "setActivityChoice",
+      participantId: "a4",
+      patch: {
+        activityId: "improvised",
+        customRollType: "skill",
+        customRollKey: "arc",
+        abilityOverride: "str",
+        improvisedDescription: "Erguer cristal arcano",
+        improvisedGrantsInspiration: true,
+      },
+    });
+
+    const actReqs = buildActivitiesRollParticipants(session);
+    expect(actReqs.find((r) => r.actorUuid === "Actor.a4")?.abilityOverride).toBe("str");
+
+    const { session: resolved, awards } = applyActivityResultsAndResolveAwards(
+      session,
+      [
+        { actorUuid: "Actor.a2", tokenId: "t2", total: 18, passed: true },
+        { actorUuid: "Actor.a3", tokenId: "t3", total: 18, passed: true },
+        { actorUuid: "Actor.a4", tokenId: "t4", total: 12, passed: true },
+      ],
+      {}
+    );
+
+    // Tied top players both win Play a Game, and improvised with GM checkbox grants Normal die
+    expect(awards.map((a) => `${a.actorId}:${a.variant}`)).toEqual([
+      "a2:normal",
+      "a3:normal",
+      "a4:normal",
+    ]);
+
+    // Cook Food 1d4+1 rendering
+    const pCook = createCampParticipant({
+      actorId: "c1",
+      actorUuid: "Actor.c1",
+      tokenId: "tc1",
+      name: "Chef",
+      img: "a.png",
+    });
+    let cookSession = createCampSession({
+      id: "s-cook",
+      campaignId: "c1",
+      campaignName: "C1",
+      sceneId: "sc1",
+      difficulty: "skip",
+      participants: [pCook],
+    });
+    cookSession.phase = "activities";
+    cookSession = applyPlayerActionToSession(cookSession, {
+      type: "setActivityChoice",
+      participantId: "c1",
+      patch: { activityId: "cook-food", subOption: "stretch-rations", abilityOverride: "wis" },
+    });
+    const cookResolved = applyActivityResultsAndResolveAwards(
+      cookSession,
+      [{ actorUuid: "Actor.c1", tokenId: "tc1", total: 14, passed: true }],
+      { c1: 4 }
+    );
+    const cardHtml = buildActivitiesCardHtml(cookResolved.session, cookResolved.awards);
+    expect(cardHtml).toContain("et-camping-chat-card");
+    expect(cardHtml).toContain("+4 (1d4 + 1)");
+    expect(cardHtml).not.toMatch(/\bstyle\s*=/i);
+
+    // 1-player Play a Game rolls against activityDc
+    const soloGame = applyActivityResultsAndResolveAwards(
+      {
+        ...cookSession,
+        activityDc: 12,
+        participants: [
+          {
+            ...pCook,
+            activity: { ...pCook.activity, activityId: "playGame", abilityOverride: "int" },
+          },
+        ],
+      },
+      [{ actorUuid: "Actor.c1", tokenId: "tc1", total: 10, passed: false }]
+    );
+    expect(soloGame.awards).toEqual([]);
+  });
+
+  it("AC-044: Applies O Show Tem Que Continuar & Solitude, distinguishes Normal vs Blessed dice, and survives longRest() @spec:AC-044", async () => {
+    const normalTemplate = {
+      name: INSPIRATION_DIE_NAME,
+      type: "feat",
+      system: { identifier: "dado-de-Inspiracao-do-descanso", uses: { max: "1", spent: 1 } },
+      effects: [{ name: INSPIRATION_DIE_NAME, disabled: false, transfer: false, changes: [] }],
+      toObject() {
+        return JSON.parse(JSON.stringify(this));
+      },
+    };
+    const blessedTemplate = {
+      name: BLESSED_INSPIRATION_DIE_NAME,
+      type: "feat",
+      system: { identifier: "dado-de-Inspiracao-do-descanso", uses: { max: "1", spent: 1 } },
+      effects: [{ name: BLESSED_INSPIRATION_DIE_NAME, disabled: false, transfer: false, changes: [] }],
+      toObject() {
+        return JSON.parse(JSON.stringify(this));
+      },
+    };
+
+    (globalThis as any).fromUuid = vi.fn(async (uuid: string) => {
+      if (uuid === INSPIRATION_DIE_UUID) return normalTemplate;
+      if (uuid === BLESSED_INSPIRATION_DIE_UUID) return blessedTemplate;
+      return null;
+    });
+
+    // Bard has O Show Tem Que Continuar AND already holds an exhausted Normal die (same identifier!)
+    const bard = makeActorMock("bard", "Bardo", {
+      items: [
+        {
+          id: "existing-normal",
+          name: INSPIRATION_DIE_NAME,
+          system: { identifier: "dado-de-Inspiracao-do-descanso", uses: { max: "1", spent: 1 } },
+          update: vi.fn(async (p) => {
+            bard.items[0].system.uses.spent = p["system.uses.spent"];
+          }),
+        },
+      ],
+    });
+    const ally = makeActorMock("ally", "Aliado");
+    const monk = makeActorMock("monk", "Monge");
+
+    // Verify Normal vs Blessed distinction despite identical system.identifier
+    expect(findInspirationDieItemOnActor(bard, "normal")?.id).toBe("existing-normal");
+    expect(findInspirationDieItemOnActor(bard, "blessed")).toBeNull();
+
+    await grantInspirationDie(bard, "blessed");
+    const blessedOnBard = findInspirationDieItemOnActor(bard, "blessed");
+    expect(blessedOnBard).not.toBeNull();
+    expect(blessedOnBard.system.uses.spent).toBe(0);
+    expect(bard.effects.some((e) => e.name === BLESSED_INSPIRATION_DIE_NAME && !e.disabled)).toBe(
+      true
+    );
+
+    // Pure blessing calculation:
+    // 1) Play Music with O Show Tem Que Continuar -> ally gets Normal AND performer gets Blessed
+    // 2) Relax in Solitude with Solitude -> automatic advantage AND performer gets Blessed
+    const pBard = createCampParticipant({
+      actorId: "bard",
+      actorUuid: "Actor.bard",
+      tokenId: "t-bard",
+      name: "Bardo",
+      img: "a.png",
+      hasShowMustGoOn: true,
+    });
+    const pAlly = createCampParticipant({
+      actorId: "ally",
+      actorUuid: "Actor.ally",
+      tokenId: "t-ally",
+      name: "Aliado",
+      img: "b.png",
+    });
+    const pMonk = createCampParticipant({
+      actorId: "monk",
+      actorUuid: "Actor.monk",
+      tokenId: "t-monk",
+      name: "Monge",
+      img: "c.png",
+      hasSolitude: true,
+    });
+
+    let session = createCampSession({
+      id: "s-bless",
+      campaignId: "c1",
+      campaignName: "C1",
+      sceneId: "sc1",
+      difficulty: "skip",
+      participants: [pBard, pAlly, pMonk],
+    });
+    session.phase = "activities";
+    session.activityDc = 10;
+
+    session = applyPlayerActionToSession(session, {
+      type: "setActivityChoice",
+      participantId: "bard",
+      patch: { activityId: "play-music", abilityOverride: "dex", targetAllyActorId: "ally" },
+    });
+    session = applyPlayerActionToSession(session, {
+      type: "setActivityChoice",
+      participantId: "ally",
+      patch: { activityId: "repair-item", abilityOverride: "int" },
+    });
+    session = applyPlayerActionToSession(session, {
+      type: "setActivityChoice",
+      participantId: "monk",
+      patch: { activityId: "relax-solitude", abilityOverride: "wis" },
+    });
+
+    expect(resolveActivityCheckSpec(session.participants[2], session.spells).advantage).toBe(true);
+
+    const resolved = applyActivityResultsAndResolveAwards(session, [
+      { actorUuid: "Actor.bard", tokenId: "t-bard", total: 15, passed: true },
+      { actorUuid: "Actor.ally", tokenId: "t-ally", total: 11, passed: true },
+      { actorUuid: "Actor.monk", tokenId: "t-monk", total: 14, passed: true },
+    ]);
+
+    expect(resolved.awards).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ actorId: "ally", variant: "normal" }),
+        expect.objectContaining({ actorId: "bard", variant: "blessed" }),
+        expect.objectContaining({ actorId: "monk", variant: "blessed" }),
+      ])
+    );
+
+    // End Camp with longRest() preserves newly earned Inspiration Die ActiveEffect
+    const sessionsStore: Record<string, CampSession> = {
+      c1: { ...resolved.session, phase: "night" },
+    };
+    const actorsMap: Record<string, any> = { bard, ally, monk };
+    (globalThis as any).game = {
+      user: { id: "gm-1", isGM: true },
+      actors: { get: (id: string) => actorsMap[id] ?? null },
+      settings: {
+        get: (_m: string, k: string) => (k === "campSessions" ? sessionsStore : {}),
+        set: vi.fn(async (_m: string, k: string, val: any) => {
+          if (k === "campSessions") Object.assign(sessionsStore, val);
+        }),
+      },
+      socket: { emit: vi.fn(), on: vi.fn() },
+    };
+    (globalThis as any).ChatMessage = { create: vi.fn().mockResolvedValue({}) };
+    (globalThis as any).ui = { notifications: { info: vi.fn(), warn: vi.fn() } };
+
+    await grantInspirationDie(ally, "normal");
+    await grantInspirationDie(monk, "blessed");
+    await CampingManager.getInstance().endCamp(true);
+
+    expect(bard.longRest).toHaveBeenCalled();
+    expect(ally.effects.some((e) => e.name === INSPIRATION_DIE_NAME)).toBe(true);
+    expect(bard.effects.some((e) => e.name === BLESSED_INSPIRATION_DIE_NAME)).toBe(true);
+    expect(monk.effects.some((e) => e.name === BLESSED_INSPIRATION_DIE_NAME)).toBe(true);
+  });
+
+  it("AC-045: Supports instant preset spell toggles, party spell detection, and GM approval for creative spells @spec:AC-045", () => {
+    expect(detectPartyPresetSpells(["Create Bonfire", "Goodberry", "Fireball"])).toEqual([
+      "create-bonfire",
+      "goodberry",
+    ]);
+
+    const p1 = createCampParticipant({
+      actorId: "a1",
+      actorUuid: "Actor.a1",
+      tokenId: "t1",
+      name: "Druid",
+      img: "a.png",
+    });
+    let session = createCampSession({
+      id: "s-sp",
+      campaignId: "c1",
+      campaignName: "C1",
+      sceneId: "sc1",
+      difficulty: "10",
+      participants: [p1],
+    });
+
+    // Preset activates immediately
+    session = togglePresetSpell(session, "create-bonfire", "Druid", false);
+    expect(session.spells[0].approved).toBe(true);
+
+    // GM can uncheck any preset
+    session = togglePresetSpell(session, "create-bonfire", "GM", true);
+    expect(session.spells).toHaveLength(0);
+
+    // Player creative spell with mechanical effect starts pending until GM approves
+    session = addCreativeSpell(session, {
+      id: "sp-1",
+      name: "Mold Earth Trench",
+      effectType: "makingCampAutoSuccess",
+      addedByName: "Druid",
+      isGM: false,
+      phaseHint: "making-camp",
+    });
+    expect(session.spells[0].approved).toBe(false);
+    expect(calculateActivityDcFromFailures(1, 0)).toBe(10);
+
+    session = approveOrRejectCreativeSpell(session, "sp-1", true);
+    expect(session.spells[0].approved).toBe(true);
+  });
+
+  it("AC-046 & AC-047: Handles Night Watch Ambush/False Alert modifiers (adv/dis cancellation) and End Camp summary @spec:AC-046 @spec:AC-047", () => {
+    const p1 = createCampParticipant({
+      actorId: "a1",
+      actorUuid: "Actor.a1",
+      tokenId: "t1",
+      name: "VigiaFalhou",
+      img: "a.png",
+    });
+    p1.isLookout = true;
+    p1.lookoutFailed = true;
+
+    const p2 = createCampParticipant({
+      actorId: "a2",
+      actorUuid: "Actor.a2",
+      tokenId: "t2",
+      name: "VigiaPassou",
+      img: "b.png",
+    });
+    p2.isLookout = true;
+    p2.lookoutFailed = false;
+
+    let session = createCampSession({
+      id: "s-night",
+      campaignId: "c1",
+      campaignName: "C1",
+      sceneId: "sc1",
+      difficulty: "skip",
+      participants: [p1, p2],
+    });
+    session.phase = "night";
+
+    // Without Alarm: p1 has disadvantage, p2 normal
+    expect(resolveNightPerceptionModifiers(p1, session.spells)).toEqual({
+      advantage: false,
+      disadvantage: true,
+    });
+    expect(resolveNightPerceptionModifiers(p2, session.spells)).toEqual({
+      advantage: false,
+      disadvantage: false,
+    });
+
+    // With Alarm: p1 disadvantage cancels with Alarm advantage -> normal; p2 gains advantage
+    session = togglePresetSpell(session, "alarm", "Wizard", false);
+    const reqs = buildNightPerceptionParticipants(session, ["a1", "a2"]);
+    expect(reqs[0].advantage).toBe(false);
+    expect(reqs[0].disadvantage).toBe(false);
+    expect(reqs[1].advantage).toBe(true);
+    expect(reqs[1].disadvantage).toBe(false);
+
+    const nightEvent = {
+      id: "ne-1",
+      kind: "false-alert" as const,
+      dc: 10,
+      blind: true,
+      timestamp: 1000,
+      results: [{ participantId: "a1", actorId: "a1", name: "VigiaFalhou", total: 8, passed: false }],
+      overallPassed: false,
+    };
+    session = recordNightEvent(session, nightEvent);
+
+    const nightCard = buildNightEventCardHtml(nightEvent, session);
+    expect(nightCard).toContain(UI_TEXT.chatFalseAlertFailure);
+
+    const summaryCard = buildCampSummaryCardHtml(session, true);
+    expect(summaryCard).toContain(UI_TEXT.chatSummaryTitle);
+    expect(summaryCard).toContain("Dados de Inspiração preservados");
+  });
+
+  it("AC-048 & AC-049: Supports Undo/Overrides/Participant Edits and F5/Crash Partial-Roll Resumption @spec:AC-048 @spec:AC-049", async () => {
+    const p1 = createCampParticipant({
+      actorId: "a1",
+      actorUuid: "Actor.a1",
+      tokenId: "t1",
+      name: "P1",
+      img: "a.png",
+    });
+    const p2 = createCampParticipant({
+      actorId: "a2",
+      actorUuid: "Actor.a2",
+      tokenId: "t2",
+      name: "P2",
+      img: "b.png",
+    });
+
+    let session = createCampSession({
+      id: "s-undo",
+      campaignId: "c1",
+      campaignName: "C1",
+      sceneId: "sc1",
+      difficulty: "10",
+      participants: [p1],
+    });
+
+    // Cancel ready before roll
+    session = applyPlayerActionToSession(session, {
+      type: "setMakingCampReady",
+      participantId: "a1",
+      ready: true,
+    });
+    session = applyPlayerActionToSession(session, {
+      type: "setMakingCampReady",
+      participantId: "a1",
+      ready: false,
+    });
+    expect(session.participants[0].makingCamp.ready).toBe(false);
+
+    // Partial roll saved before crash -> only pending participants are queued on resume
+    session = addParticipantToSession(session, p2);
+    session = applyMakingCampResults(session, [
+      { actorUuid: "Actor.a1", tokenId: "t1", total: 14, passed: true },
+    ]);
+    const pendingAfterCrash = buildMakingCampRollParticipants(session);
+    expect(pendingAfterCrash).toHaveLength(1);
+    expect(pendingAfterCrash[0].actorUuid).toBe("Actor.a2");
+
+    // Manual toggle & reset + revert phase revoking awards
+    session.phase = "activities";
+    session.activityDc = 10;
+    session = applyPlayerActionToSession(session, {
+      type: "setActivityChoice",
+      participantId: "a1",
+      patch: { activityId: "relax-solitude", abilityOverride: "wis" },
+    });
+    session = applyActivityResultsAndResolveAwards(session, [
+      { actorUuid: "Actor.a1", tokenId: "t1", total: 8, passed: false },
+    ]).session;
+
+    const toggled = toggleParticipantOutcomeManually(session, "activities", "a1");
+    expect(toggled.awardsToGrant).toHaveLength(1);
+
+    const resetRes = resetParticipantRoll(toggled.session, "activities", "a1");
+    expect(resetRes.awardsToRevoke).toHaveLength(1);
+
+    const reverted = revertToPreviousPhase(toggled.session);
+    expect(reverted.session.phase).toBe("lookout");
+    expect(reverted.awardsToRevoke).toHaveLength(1);
+
+    const removed = removeParticipantFromSession(toggled.session, "a1");
+    expect(removed.awardsToRevoke).toHaveLength(1);
+
+    // Revoke item helper sets spent=1 and deletes active effect
+    const actor = makeActorMock("a1", "P1");
+    await revokeInspirationDie(actor, "normal");
+    expect(actor.effects).toHaveLength(0);
+  });
+
+  it("AC-050: Complies with Celestial Chronicle Design System contracts (P-011) and PT-BR/EN text rules (P-012) @spec:AC-050", () => {
+    const contract = COMPONENT_CONTRACTS["chat-feature-card"];
+    expect(contract.selectors).toContain(".et-camping-chat-card");
+
+    const audit = auditAgenticTokens();
+    expect(audit.passed).toBe(true);
+
+    const rootDir = path.resolve(__dirname, "..");
+    const campingCss = fs.readFileSync(
+      path.join(rootDir, "styles/design-system/camping.css"),
+      "utf-8"
+    );
+    expect(campingCss).not.toMatch(/#[0-9a-fA-F]{3,8}/);
+    expect(campingCss).toContain(".et-camp-players-btn");
+
+    const adapterTs = fs.readFileSync(
+      path.join(rootDir, "src/features/camping/adapter.ts"),
+      "utf-8"
+    );
+    expect(adapterTs).not.toMatch(/\bstyle\s*=\s*["']/);
+    expect(adapterTs).not.toMatch(/\b(EpicRolls5e|MonksTokenBar)\b/);
+
+    // PT-BR player copy preserving EN spell/skill/ability identifiers
+    expect(UI_TEXT.startCampButton).toBe("Iniciar Acampamento");
+    expect(UI_TEXT.nightPromptNeutralFlavor).toContain("WIS (Perception)");
+
+    // Idempotent DOM listener binding prevents exponential re-render freeze on rapid toggles
+    const listeners: Record<string, Array<(ev: any) => void>> = {};
+    const mockRoot: any = {
+      dataset: {},
+      addEventListener: vi.fn((type: string, fn: (ev: any) => void) => {
+        listeners[type] ??= [];
+        listeners[type].push(fn);
+      }),
+    };
+    const mgr = CampingManager.getInstance();
+    mgr.bindWindowEvents(mockRoot);
+    mgr.bindWindowEvents(mockRoot);
+    mgr.bindWindowEvents(mockRoot);
+    expect(listeners.change).toHaveLength(1);
+    expect(listeners.click).toHaveLength(1);
+    expect(listeners.input).toHaveLength(1);
+  });
+});

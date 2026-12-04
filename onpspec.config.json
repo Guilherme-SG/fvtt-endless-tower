@@ -14,6 +14,7 @@
     "src/features/celestial-chronicle/**",
     "src/features/combat-maneuvers/**",
     "src/features/roll-dispatcher/**",
+    "src/features/camping/**",
     "src/main.ts"
   ]
 }

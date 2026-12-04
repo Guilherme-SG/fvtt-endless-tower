@@ -5,9 +5,26 @@
   "domains": [],
   "clientRequest": "As rolagens de teste contestado atualmente estão usando necessariamente o epic rolls. Eu quero que use o sistema de rolagem que estiver configurado no midqol, isto porque eu tenho uma feature que permite alternar entre modos de rolagem e quero que todas as features de rolagem (exceto quando explicitamente mencionado) use o mesmo sistema, assim, não há conflitos de correção e expectativas erradas.",
   "review": {
-    "summary": "Revisao semantica dos contratos de combat-maneuvers (ADR-001 e AC-026), endless-tower-design-system (AC-007 toggle mtb/rer no critical-encounter) e constituicao P-001..P-013. A mudanca substitui o acoplamento exclusivo ao Epic Rolls 5e por despacho dinamico via midi-qol.ConfigSettings.playerRollSaves (mtb/rer/native), mantendo intactos os documentos historicos de combat-maneuvers conforme preservacao.md.",
-    "reviewer": "antigravity-execution-session-4009c53a",
+    "summary": "Sincronizacao semantica apos adicao de camping-system (ADR-003). Contratos anteriores de ADR-002 / P-013 e requestContestedSkillRoll permanecem intactos; roll-dispatcher foi estendido aditivamente com requestGroupCheckRoll e dnd5e.preRollSkill/preRollTool.",
+    "reviewer": "antigravity-execution-session-fa951ff7",
     "conflicts": [
+      {
+        "id": "impacto:camping-system",
+        "automatic": true,
+        "feature": "camping-system",
+        "summary": "A mudança interfere no domínio da feature camping-system.",
+        "files": [
+          "onpspec.config.json",
+          "src/features/roll-dispatcher/adapter.ts",
+          "src/features/roll-dispatcher/config.ts",
+          "src/features/roll-dispatcher/index.ts",
+          "src/features/roll-dispatcher/rules.ts",
+          "src/main.ts",
+          "tests/roll-dispatcher.test.ts"
+        ],
+        "domains": [],
+        "rule": ".spec/features/camping-system/prd.md"
+      },
       {
         "id": "impacto:combat-maneuvers",
         "automatic": true,
@@ -29,10 +46,16 @@
         "rule": ".spec/features/combat-maneuvers/adr.md"
       }
     ],
-    "fingerprint": "13cd32648ab2049f081949b61e25f250fa16a21457e4c840f98b85a64de104f8",
-    "ownFingerprint": "2356fec37de489e5789bb92f378243c650a67a24d27d382bd053ca842015e0b2",
-    "reviewedAt": "2026-12-03T21:16:54.418Z",
+    "fingerprint": "60a6b79f99d5e0160645b1e20389ba5f31b21c8e22fb9b2d142d4a48f3d44125",
+    "ownFingerprint": "580d3973f37078dc0b8c0e432b3ffdc29fb9a5b00e2d73e0f271891e40955507",
+    "reviewedAt": "2026-12-03T23:37:28.864Z",
     "documents": [
+      ".spec/features/camping-system/prd.md",
+      ".spec/features/camping-system/adr.md",
+      ".spec/features/camping-system/design.md",
+      ".spec/features/camping-system/spec.md",
+      ".spec/features/camping-system/tasks.md",
+      ".spec/features/camping-system/research.md",
       ".spec/features/combat-maneuvers/prd.md",
       ".spec/features/combat-maneuvers/adr.md",
       ".spec/features/combat-maneuvers/design.md",
@@ -135,6 +158,36 @@
       "ownFingerprint": "2356fec37de489e5789bb92f378243c650a67a24d27d382bd053ca842015e0b2",
       "conflictFingerprint": "a0055040e97e9bf244f00f441217fc3cb8237c27c4bfc891dd570e30ff996f24",
       "answeredAt": "2026-12-03T21:16:55.067Z"
+    },
+    {
+      "conflictId": "impacto:camping-system",
+      "choice": "prosseguir",
+      "answer": "Aprovado pelo cliente em 2026-12-03 via ask_question (estender roll-dispatcher e design-system e integrar camping-system em src/main.ts preservando contratos anteriores).",
+      "source": "ask_question em 2026-12-03",
+      "fingerprint": "60a6b79f99d5e0160645b1e20389ba5f31b21c8e22fb9b2d142d4a48f3d44125",
+      "ownFingerprint": "580d3973f37078dc0b8c0e432b3ffdc29fb9a5b00e2d73e0f271891e40955507",
+      "conflictFingerprint": "9ae27baa4aff1e0ecab63c84170cdf514559ee1f8024d1a869955cd7f10289bc",
+      "answeredAt": "2026-12-03T23:37:29.144Z"
+    },
+    {
+      "conflictId": "impacto:combat-maneuvers",
+      "choice": "prosseguir",
+      "answer": "Sobreposicao estritamente aditiva em src/main.ts (registro de registerCampingFeature e api.camping), sem alterar src/features/combat-maneuvers/ nem documentos historicos; aprovado pelo cliente junto com a criacao completa de camping-system.",
+      "source": "ask_question em 2026-12-03",
+      "fingerprint": "60a6b79f99d5e0160645b1e20389ba5f31b21c8e22fb9b2d142d4a48f3d44125",
+      "ownFingerprint": "580d3973f37078dc0b8c0e432b3ffdc29fb9a5b00e2d73e0f271891e40955507",
+      "conflictFingerprint": "5527afed9bbcd904df3429e52fa348d954deae0df61105938a846873046330fd",
+      "answeredAt": "2026-12-03T23:37:29.469Z"
+    },
+    {
+      "conflictId": "adr001-ac026-epic-rolls",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Preservar docs antigos, criar nova spec (--grande) + Princípio P-013 na Constituição",
+      "source": "ask_question Q1 em 2026-12-03",
+      "fingerprint": "60a6b79f99d5e0160645b1e20389ba5f31b21c8e22fb9b2d142d4a48f3d44125",
+      "ownFingerprint": "580d3973f37078dc0b8c0e432b3ffdc29fb9a5b00e2d73e0f271891e40955507",
+      "conflictFingerprint": "a0055040e97e9bf244f00f441217fc3cb8237c27c4bfc891dd570e30ff996f24",
+      "answeredAt": "2026-12-03T23:37:29.781Z"
     }
   ]
 }

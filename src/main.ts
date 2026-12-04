@@ -58,7 +58,10 @@ import {
   registerRollDispatcher,
   getActiveRollEngine,
   requestContestedSkillRoll,
+  requestGroupCheckRoll,
+  requestSingleCheckRoll,
 } from "./features/roll-dispatcher";
+import { registerCampingFeature, CampingManager } from "./features/camping";
 
 Hooks.once("init", () => {
   console.log(`${MODULE_TITLE} | Initializing TypeScript module`);
@@ -79,6 +82,7 @@ Hooks.once("init", () => {
   registerTemporalSynchronyFeature();
   registerDesignSystem();
   registerCombatManeuvers();
+  registerCampingFeature();
 });
 
 Hooks.once("ready", () => {
@@ -102,6 +106,9 @@ Hooks.once("ready", () => {
       toggleRollSystem: () => CriticalEncounterManager.getInstance().toggleRollSystem(),
       getActiveRollEngine,
       requestContestedSkillRoll,
+      requestGroupCheckRoll,
+      requestSingleCheckRoll,
+      camping: CampingManager.getInstance(),
       abracadoDestino: AbracadoDestinoManager.getInstance(),
       checkSolitude,
       ensureIsolationEffect,

@@ -10,10 +10,20 @@ import {
   extractEpicRollsContestedTotals,
   extractSkillRollTotal,
   requestContestedSkillRoll,
+  requestGroupCheckRoll,
+  requestSingleCheckRoll,
   attachRollDispatcherSocketListener,
+  attachRollDispatcherHooks,
+  registerAbilityOverride,
+  clearAbilityOverride,
+  groupParticipantsByCheck,
+  buildMonksGroupPayload,
+  buildEpicRollsGroupPayload,
   resetRollDispatcherState,
   SOCKET_ACTION_MTB_CONTESTED_REQUEST,
   SOCKET_ACTION_MTB_CONTESTED_RESULT,
+  SOCKET_ACTION_MTB_GROUP_REQUEST,
+  SOCKET_ACTION_MTB_GROUP_RESULT,
   type ContestedSkillRequest,
 } from "../src/features/roll-dispatcher";
 import { determineContestWinner } from "../src/features/combat-maneuvers";
@@ -320,5 +330,135 @@ describe("RollDispatcher — Unified Midi-QoL Roll Routing", () => {
 
     expect(content).toContain("requestContestedSkillRoll");
     expect(content).not.toMatch(/\b(EpicRolls5e|MonksTokenBar)\b/);
+  });
+
+  it("AC-043: Dispatches group/single checks across MTB, Epic Rolls, and native with alternate ability hook interception @spec:AC-043", async () => {
+    const hooksRegistry: Record<string, Array<(...args: any[]) => void>> = {};
+    (globalThis as any).Hooks = {
+      on: (name: string, fn: (...args: any[]) => void) => {
+        hooksRegistry[name] ??= [];
+        hooksRegistry[name].push(fn);
+      },
+      once: vi.fn(),
+    };
+
+    attachRollDispatcherHooks(true);
+    registerAbilityOverride("Actor.a1", "str");
+
+    const preRollConfig = {
+      subject: { uuid: "Actor.a1" },
+      skill: "sur",
+      ability: "wis",
+    };
+    for (const fn of hooksRegistry["dnd5e.preRollSkill"] ?? []) {
+      fn(preRollConfig);
+    }
+    expect(preRollConfig.ability).toBe("str");
+
+    clearAbilityOverride("Actor.a1");
+
+    // Batching heterogeneous checks
+    const batches = groupParticipantsByCheck([
+      { actorUuid: "Actor.a1", tokenId: "t1", rollType: "skill", key: "sur", abilityOverride: "str" },
+      { actorUuid: "Actor.a2", tokenId: "t2", rollType: "skill", key: "sur", abilityOverride: "wis" },
+      { actorUuid: "Actor.a3", tokenId: "t3", rollType: "ability", key: "wis" },
+    ]);
+    expect(batches).toHaveLength(2);
+    expect(batches[0]).toHaveLength(2);
+    expect(batches[1]).toHaveLength(1);
+
+    // 1. Monk's Token Bar group check (GM)
+    const mtbReqPayload = buildMonksGroupPayload(batches[0], {
+      participants: batches[0],
+      dc: 10,
+      showDc: true,
+      rollMode: "publicroll",
+      flavor: "Montagem",
+    });
+    expect(mtbReqPayload.options.request).toBe("skill:sur");
+    expect(mtbReqPayload.options.dc).toBe(10);
+
+    const requestRollMock = vi.fn((tokens, opts) => {
+      opts.callback({
+        tokenresults: [
+          { id: "t1", roll: { total: 14 } },
+          { id: "t2", roll: { total: 8 } },
+        ],
+      });
+      return Promise.resolve({ id: "msg-mtb" });
+    });
+
+    (globalThis as any).game = {
+      user: { id: "gm-1", isGM: true },
+      users: { activeGM: { id: "gm-1", isGM: true, active: true } },
+      modules: { get: (id: string) => (id === "midi-qol" ? { active: true } : null) },
+      settings: { get: () => ({ playerRollSaves: "mtb" }) },
+      MonksTokenBar: { requestRoll: requestRollMock, requestContestedRoll: vi.fn() },
+      socket: { emit: vi.fn(), on: vi.fn() },
+    };
+
+    const mtbOutcome = await requestGroupCheckRoll({
+      participants: batches[0],
+      dc: 10,
+      showDc: true,
+      rollMode: "publicroll",
+    });
+    expect(mtbOutcome.engine).toBe("mtb");
+    expect(mtbOutcome.results).toEqual([
+      { actorUuid: "Actor.a1", tokenId: "t1", total: 14, passed: true },
+      { actorUuid: "Actor.a2", tokenId: "t2", total: 8, passed: false },
+    ]);
+
+    // 2. Epic Rolls group check
+    const epicGroupPayload = buildEpicRollsGroupPayload(batches[1], {
+      participants: batches[1],
+      dc: 10,
+      showDc: false,
+      rollMode: "blindroll",
+    });
+    expect(epicGroupPayload.type).toBe("check.wis");
+    expect(epicGroupPayload.options.blindRoll).toBe(true);
+
+    (globalThis as any).game.settings = { get: () => ({ playerRollSaves: "rer" }) };
+    (globalThis as any).ui = {
+      notifications: { warn: vi.fn() },
+      EpicRolls5e: {
+        requestRoll: vi.fn().mockResolvedValue({
+          cancelled: false,
+          results: [{ actor: { uuid: "Actor.a3" }, value: 16 }],
+        }),
+      },
+    };
+    const rerOutcome = await requestSingleCheckRoll(batches[1][0], {
+      dc: 10,
+      rollMode: "publicroll",
+    });
+    expect(rerOutcome.engine).toBe("rer");
+    expect(rerOutcome.result).toEqual({
+      actorUuid: "Actor.a3",
+      tokenId: "t3",
+      total: 16,
+      passed: true,
+    });
+
+    // 3. Native fallback with abilityOverride and tool checks
+    (globalThis as any).game.settings = { get: () => ({ playerRollSaves: "chat" }) };
+    const nativeActor = {
+      rollSkill: vi.fn().mockResolvedValue([{ total: 15 }]),
+    };
+    const nativeOutcome = await requestGroupCheckRoll(
+      {
+        participants: [batches[0][0]],
+        dc: 12,
+        rollMode: "publicroll",
+      },
+      { "Actor.a1": nativeActor }
+    );
+    expect(nativeOutcome.engine).toBe("native");
+    expect(nativeActor.rollSkill).toHaveBeenCalledWith(
+      expect.objectContaining({ skill: "sur", ability: "str" }),
+      { configure: false },
+      { rollMode: "publicroll" }
+    );
   });
 });
