@@ -40,7 +40,7 @@ Public module API at `game.modules.get('endless-tower').api`:
 - **Multi-Scene Isolation**: Persist combat flags on the `Combat` document (`combat.setFlag`), resolve combat via `token.combatant?.combat` (never `game.combat`), and filter broadcasts by `game.user.viewedScene`.
 - **Whisper Messages**: Ownership check uses `ownership[id] === 3` (OWNER level).
 - **Media Assets (`@principle:P-009`)**: Convert static splash arts and backgrounds to `.webp` (`cwebp -q 90`).
-- **Lore Sync (`vendor/canon`)**: Always run `npm run canon:sync` before designing or implementing any new feature (and via `npm run build` / `npm run dev`) so `vendor/canon/` reflects the latest canon lore.
+- **Lore Sync & Canon Alignment (`vendor/canon`, `@principle:P-014`)**: Treat `vendor/canon/` as a read-only canonical backend. For every diegetic task (game mechanics, blessings, effects, tables, quotes, narrative `UI_TEXT`, thematic audio/VFX), run `npm run canon:sync` and consult `vendor/canon/` (`canon/` + `ferramentas/` by default; `campanhas/` only when scoped to a campaign). Keep `gm_truth` strictly in technical design, code comments, and `.spec/` docs — never in Foundry UI text (even settings or GM whispers unless requested). If lore is missing, pause diegetic work and deliver a `Lore Gap Brief`; see `.agents/rules/canon-alignment.md`.
 
 ## Commit Workflow (HITL)
 
