@@ -102,12 +102,19 @@ describe("Endless Tower Constitution Principles", () => {
       const filePath = path.join(tablesDir, file);
       const data = JSON.parse(fs.readFileSync(filePath, "utf-8"));
       const variant = file.includes("sucesso-") ? "is-hit" : "is-fumble";
+      const expectedBadgePrefix = file.includes("sucesso-")
+        ? "✦ ACERTO CRÍTICO · "
+        : "✧ FALHA CRÍTICA · ";
 
+      expect(data.description ?? "").toBe("");
       expect(data.results.length).toBe(20);
 
       for (const entry of data.results) {
         expect(entry.name.trim().length).toBeGreaterThan(0);
         expect(entry.description).toContain(`<div class="et-critical-table-card ${variant}">`);
+        expect(entry.description).toContain(
+          `<div class="et-card-badge-row"><span class="et-card-badge">${expectedBadgePrefix}`
+        );
         expect(entry.description).not.toMatch(/<h3\b/i);
         expect(entry.description).toContain('<div class="et-card-mechanic">');
         expect(entry.description).not.toMatch(/\bstyle\s*=\s*["']/i);

@@ -6,6 +6,7 @@
   "scripts": {
     "build": "vite build",
     "dev": "vite build --watch",
+    "format:tables": "node scripts/format-critical-tables.mjs",
     "test": "vitest run"
   },
   "devDependencies": {

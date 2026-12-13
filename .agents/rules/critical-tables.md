@@ -7,12 +7,15 @@ globs: data/tables/**/*.json
 Each table is a FoundryVTT RollTable JSON (20 entries, ranges 1–20). All entry descriptions use the semantic **Celestial Chronicle Design System** HTML format (`is-hit` for `sucesso-*` tables, `is-fumble` for `falha-*` tables):
 
 ```html
-<div class="et-critical-table-card is-hit"><p class="et-card-lore">Optional flavor text</p><div class="et-card-mechanic"><p>Mechanical text with Foundry notation</p></div><div class="et-card-media"><img src="existing_gif" /></div></div>
+<div class="et-critical-table-card is-hit"><div class="et-card-badge-row"><span class="et-card-badge">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class="et-card-lore">Optional flavor text</p><div class="et-card-mechanic"><p>Mechanical text with Foundry notation</p></div><div class="et-card-media"><img src="existing_gif" /></div></div>
 ```
 
 **Rules when editing/adding entries:**
+- After editing or re-exporting any RollTable from Foundry, run `npm run format:tables` (and `npm run format:tables -- --check` in CI) to normalize HTML safely without altering texts or GIFs.
+- Keep top-level `table.description` empty (`""`) so the chat card doesn't duplicate the RollTable title/flavor.
 - Always use this semantic HTML structure without any inline `style=` attributes or hardcoded hex colors.
 - `name` field in each entry MUST contain the title — never duplicate it with `<h3>` or `<header>` inside `description`.
+- Every entry starts with `<div class="et-card-badge-row"><span class="et-card-badge">...</span></div>` matching the table variant (`✦ ACERTO CRÍTICO · ...` or `✧ FALHA CRÍTICA · ...`).
 - `<p class="et-card-lore">` is optional — omit it when an entry only has mechanical text (no separate flavor text).
 - Mechanical rules (including `<p>`, `<ul>`, `<table>`, inline rolls) live inside `<div class="et-card-mechanic">...</div>`.
 - Preserve any existing `<img>` tags (GIFs, including `src` and optional `alt`) inside `<div class="et-card-media">...</div>` at the end of descriptions (omit `.et-card-media` when an entry has no GIF).
