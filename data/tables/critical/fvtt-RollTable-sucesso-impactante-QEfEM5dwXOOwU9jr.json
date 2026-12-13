@@ -26,7 +26,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">O golpe atinge o estômago do alvo com força devastadora.</p><div class=\"et-card-mechanic\"><p>O alvo fica <strong>enjoado</strong> até o fim do seu próximo turno. Essa condição pode ser encerrado com <em>Lesser Restoration</em>.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/mSbKLlx8UwsAAAAC/scooby-doo-sick.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">O golpe atinge o estômago do alvo com força devastadora.</p><div class=\"et-card-mechanic\"><p>O alvo fica <strong>Enjoado</strong> até o fim do próximo turno dele (qualquer cura mágica ou <em>Lesser Restoration</em> encerra).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/mSbKLlx8UwsAAAAC/scooby-doo-sick.gif\" /></div></div>",
       "name": "No Estômago!",
       "documentUuid": null
     },
@@ -52,8 +52,8 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">O som de ossos partindo ecoa pelo campo de batalha.</p><div class=\"et-card-mechanic\"><p>O alvo sofre <strong>-1 em testes de Força</strong> até o fim do combate. No final de cada turno do alvo, [[/save con dc=15]] para encerrar. Essa condição também pode ser encerrada ao receber cura de 5+ pontos de vida de uma única fonte.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/Yas3qUEGgb4AAAAC/albi-back-breaker-mk11.gif\" /></div></div>",
-      "name": "Costelas Quebradas",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">A força bruta do golpe arremessa o adversário para trás com um estrondo seco.</p><div class=\"et-card-mechanic\"><p>O alvo é empurrado <strong>10 ft</strong> para longe de você. Se colidir com uma parede, obstáculo rígido ou outra criatura, sofre <strong>+[[/r 1d6]]</strong> de dano de impacto adicional e cai &amp;Reference[prone] (se colidir com outra criatura, ela também sofre <strong>[[/r 1d6]]</strong> de dano de impacto).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/Yas3qUEGgb4AAAAC/albi-back-breaker-mk11.gif\" /></div></div>",
+      "name": "Impacto Esmagador",
       "documentUuid": null
     },
     {
@@ -78,7 +78,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">Um golpe pesado atinge a cabeça do alvo, turvando sua visão.</p><div class=\"et-card-mechanic\"><p>O alvo fica <strong>atordoado</strong> até o fim do seu próximo turno.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/rvPiroUVSPYAAAAd/muppets-muppet-show.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">Um golpe pesado atinge a cabeça do alvo, turvando sua visão.</p><div class=\"et-card-mechanic\"><p>O alvo deve realizar uma [[/save con dc=15]] (CD 13 + PB). Em uma <strong>falha</strong>, fica &amp;Reference[stunned] até o fim do próximo turno dele; em um <strong>sucesso</strong>, fica <strong>Lento</strong> até o fim do próximo turno dele.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/rvPiroUVSPYAAAAd/muppets-muppet-show.gif\" /></div></div>",
       "name": "Pancada na Cabeça",
       "documentUuid": null
     },
@@ -98,13 +98,13 @@
         "systemId": null,
         "systemVersion": null,
         "createdTime": null,
-        "modifiedTime": 1797036477017,
+        "modifiedTime": 1790552220244,
         "lastModifiedBy": "Xlx5XgXv68kjaoEi",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">Os ossos do alvom estala de forma dolorosa, enfraquecendo-o.</p><div class=\"et-card-mechanic\"><p>O alvo fica <strong>vulnerável</strong> a dano de impacto e recebe +1 de dano extra de impacto até o fim do combate. No final de cada turno do alvo, [[/save con dc=15]] para encerrar. Essa condição também pode ser encerrada ao receber cura de 5+ pontos de vida de uma única fonte.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/yIo9ekc-ZCcAAAAd/golf-swing.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">Os ossos do alvo estalam de forma dolorosa, enfraquecendo-o.</p><div class=\"et-card-mechanic\"><p>O alvo deve realizar uma [[/save con dc=15]] (CD 13 + PB). Em uma <strong>falha</strong>, fica <strong>vulnerável a dano de impacto</strong> até o fim do próximo turno dele (ou até receber <strong>5 ou mais pontos de vida de cura</strong> de uma única fonte); em um <strong>sucesso</strong>, o próximo ataque de impacto contra ele causa <strong>+[[/r 2d6]]</strong> de dano adicional.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/yIo9ekc-ZCcAAAAd/golf-swing.gif\" /></div></div>",
       "name": "Ossos Fragilizados",
       "documentUuid": null
     },
@@ -124,13 +124,13 @@
         "systemId": null,
         "systemVersion": null,
         "createdTime": null,
-        "modifiedTime": 1797036467173,
+        "modifiedTime": 1790614929537,
         "lastModifiedBy": "Xlx5XgXv68kjaoEi",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">O impacto joga o alvo no chão com força.</p><div class=\"et-card-mechanic\"><p>O alvo fica <strong>caído</strong> e sofre <strong>1d6 de dano de impacto</strong> adicional.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/BHlBRf2XRLUAAAAd/daemons-of-the-shadow-realm-yuru.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">O impacto joga o alvo no chão com força.</p><div class=\"et-card-mechanic\"><p>O alvo cai &amp;Reference[prone] e sofre <strong>+[[/r 1d6]]</strong> de dano de impacto adicional.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/BHlBRf2XRLUAAAAd/daemons-of-the-shadow-realm-yuru.gif\" /></div></div>",
       "name": "Beijando o Chão",
       "documentUuid": null
     },
@@ -156,7 +156,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">O zumbido nos ouvidos do alvo é ensurdecedor.</p><div class=\"et-card-mechanic\"><p>O alvo fica <strong>&amp;Reference[deafened]</strong> até o fim do combate. No final de cada turno do alvo, [[/save con dc=15]] para encerrar.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/WPFvje134ooAAAAC/loud-noisy.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">O zumbido nos ouvidos do alvo é ensurdecedor.</p><div class=\"et-card-mechanic\"><p>O alvo fica <strong>&amp;Reference[deafened]</strong> até o fim do combate, ou até gastar uma <strong>Ação Bônus</strong> (ou receber qualquer cura mágica) para se recompor.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/WPFvje134ooAAAAC/loud-noisy.gif\" /></div></div>",
       "name": "Ouvindo Sinos",
       "documentUuid": null
     },
@@ -176,13 +176,13 @@
         "systemId": null,
         "systemVersion": null,
         "createdTime": null,
-        "modifiedTime": 1797033283459,
+        "modifiedTime": 1790616451211,
         "lastModifiedBy": "Xlx5XgXv68kjaoEi",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">O joelho do alvo cede sob o impacto, travando a articulação.</p><div class=\"et-card-mechanic\"><p>O deslocamento do alvo é reduzido em <strong>10ft</strong> até o fim do combate. No final de cada turno do alvo, [[/save con dc=15]] para encerrar. Essa condição também pode ser encerrada ao receber cura de 5+ pontos de vida de uma única fonte.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/D9CIBGo2Ui8AAAAC/knee-kick-destruction.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">O joelho do alvo cede sob o impacto, travando a articulação.</p><div class=\"et-card-mechanic\"><p>O deslocamento do alvo é reduzido em <strong>10 ft</strong> (ficando com no mínimo <strong>5 ft</strong> de deslocamento) até o fim do combate ou até receber <strong>5 ou mais pontos de vida de cura</strong> de uma única fonte.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/tElasHTqayYAAAAC/chazz-someone-stole-my-knees.gif\" /></div></div>",
       "name": "Joelho Quebrado",
       "documentUuid": null
     },
@@ -208,7 +208,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">O golpe é irritante que o alvo só consegue pensar em descontar você.</p><div class=\"et-card-mechanic\"><p>O alvo fica <strong>com raiva </strong>de você: até o fim do seu próximo turno, ele só pode usar suas ações e reações para realizar hostis contra <strong>você</strong>. No final de cada turno do alvo, [[/save wis dc=15]] para encerrar mais cedo.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/NEYl9_MvR0UAAAAC/taurus-charging.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">O golpe é tão irritante que o alvo só consegue pensar em descontar em você.</p><div class=\"et-card-mechanic\"><p>O alvo deve realizar uma [[/save wis dc=15]] (CD 13 + PB). Em uma <strong>falha</strong>, até o fim do próximo turno dele o alvo só pode usar suas ações e reações hostis contra <strong>você</strong>; em um <strong>sucesso</strong>, sofre desvantagem em ataques contra qualquer criatura que não seja você até o fim do próximo turno dele.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/NEYl9_MvR0UAAAAC/taurus-charging.gif\" /></div></div>",
       "name": "Touro Raivoso",
       "documentUuid": null
     },
@@ -254,14 +254,14 @@
         "systemId": null,
         "systemVersion": null,
         "createdTime": null,
-        "modifiedTime": 1797037052395,
+        "modifiedTime": 1790635264669,
         "lastModifiedBy": "Xlx5XgXv68kjaoEi",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">Uma prática odontológica duvidosa aplicada a um \"paciente\" desavisado, causando modificações na face. Ao menos ele saiu… Sorrindo?</p><div class=\"et-card-mechanic\"><p>O alvo recebe uma penalidade de -1 em <strong>Testes de Habilidade de Carisma. </strong>Essa condição pode ser encerrada ao receber cura de 5+ pontos de vida de uma única fonte, ou pela magia <em>Greater Restoration</em>.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/Wun9IAUu8uEAAAAC/tom-and-jerry-tom.gif\" /></div></div>",
-      "name": "Avaliação Odontológica Gratuita",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">Uma dor sobrenatural corta a essência do alvo.</p><div class=\"et-card-mechanic\"><p>O alvo deve realizar uma [[/save wis dc=15]] (CD 13 + PB). Em uma <strong>falha</strong>, até o fim do próximo turno dele, o alvo <strong>não pode conjurar magias de 1º círculo ou superior</strong> (apenas truques) <strong>nem realizar Ações Bônus</strong>; em um <strong>sucesso</strong>, perde sua <strong>Reação</strong> e tem desvantagem em testes de Concentração até o início do próximo turno dele.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/3GnJRI85jS8AAAAC/bugs-bunny-anvil.gif\" /></div></div>",
+      "name": "Essa Doeu na Alma!",
       "documentUuid": null
     },
     {
@@ -286,7 +286,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">O osso do alvo se parte com um estalo cru.</p><div class=\"et-card-mechanic\"><p>O alvo <strong>solta o item</strong> que estiver segurando e sofre <strong>-1 em testes e jogadas de ataque com Força</strong> até o fim do combate. No final de cada turno do alvo, [[/save con dc=15]] para encerrar. Pode ser encerrado com <em>Lesser Restoration</em>.</p></div><div class=\"et-card-media\"><img src=\"https://media.tenor.com/eMGUQ4Z1eCgAAAAi/tired-damn.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">O osso do alvo se parte com um estalo cru.</p><div class=\"et-card-mechanic\"><p>O alvo deve realizar uma [[/save str dc=15]] (CD 13 + PB). Em uma <strong>falha</strong>, ele <strong>solta o item</strong> que estiver segurando (cai a <strong>5 ft</strong>) e tem desvantagem em testes de Força até o fim do próximo turno dele; em um <strong>sucesso</strong>, mantém o item, mas sofre desvantagem no próximo ataque com ele.</p></div><div class=\"et-card-media\"><img src=\"https://media.tenor.com/eMGUQ4Z1eCgAAAAi/tired-damn.gif\" /></div></div>",
       "name": "Braço Esmagado"
     },
     {
@@ -311,7 +311,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">Uma pancada terrível atinge a cabeça do alvo, comprometendo suas funções cognitivas.</p><div class=\"et-card-mechanic\"><p>O alvo sofre <strong>desvantagem</strong> em jogadas de ataque com feitiços e testes de resistência de <strong>Destreza, Inteligência e Sabedoria</strong> até o fim do combate. No final de cada turno do alvo, [[/save con dc=15]] para encerrar. Pode ser encerrado com <em>Greater Restoration</em> ou cura de 5+ PV.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/PXk0bpnz7kkAAAAC/wait-a-minute-baymax.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">Uma pancada terrível atinge a cabeça do alvo, comprometendo suas funções cognitivas.</p><div class=\"et-card-mechanic\"><p>O alvo deve realizar uma [[/save con dc=15]] (CD 13 + PB). Em uma <strong>falha</strong>, sofre <strong>desvantagem</strong> em jogadas de ataque com feitiços e em salvaguardas de <strong>Destreza, Inteligência e Sabedoria</strong> até o fim do combate, ou até receber <strong>8 ou mais pontos de vida de cura</strong> de uma única fonte (ou <em>Greater Restoration</em>); em um <strong>sucesso</strong>, sofre desvantagem apenas na próxima salvaguarda.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/PXk0bpnz7kkAAAAC/wait-a-minute-baymax.gif\" /></div></div>",
       "name": "Lesão Cerebral"
     },
     {
@@ -336,7 +336,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">O golpe esvazia os pulmões do alvo.</p><div class=\"et-card-mechanic\"><p>O alvo precisa fazer [[/save con dc=15]] no <strong>início de cada turno</strong> ou não pode realizar <strong>ação bônus ou reação</strong> até o próximo turno. Dura até o fim do combate. Pode ser encerrado com <em>Lesser Restoration</em>.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/p16UWvoiHHUAAAAd/teleportation-number-five.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">O golpe esvazia os pulmões do alvo.</p><div class=\"et-card-mechanic\"><p>Até o fim do próximo turno do alvo, ele não pode realizar <strong>Ação Bônus</strong> nem <strong>Reações</strong>.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/p16UWvoiHHUAAAAd/teleportation-number-five.gif\" /></div></div>",
       "name": "Falta de Ar",
       "documentUuid": null
     },
@@ -362,8 +362,8 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">O impacto causa uma desorientação profunda no alvo.</p><div class=\"et-card-mechanic\"><p>O alvo sofre <strong>-1 em testes de habilidade</strong> até o fim do combate. No final de cada turno do alvo, [[/save int dc=15]] para encerrar. Pode ser encerrado com <em>Lesser Restoration</em>.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/dXZniYoGoQoAAAAC/nervous-nervous-anime.gif\" /></div></div>",
-      "name": "Tontura",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">O impacto sacode o equilíbrio do alvo, deixando seus movimentos pesados e previsíveis.</p><div class=\"et-card-mechanic\"><p>O alvo fica <strong>Lento</strong> até o fim do próximo turno dele.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/dXZniYoGoQoAAAAC/nervous-nervous-anime.gif\" /></div></div>",
+      "name": "Desorientado",
       "documentUuid": null
     },
     {
@@ -388,7 +388,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">A força do golpe é avassaladora.</p><div class=\"et-card-mechanic\"><p><strong>Dobre a quantidade de dados de dano</strong> deste ataque.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/oEfsxiF4RGcAAAAC/monster-book.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">A força do golpe é avassaladora.</p><div class=\"et-card-mechanic\"><p>Adicione os <strong>dados de dano base da arma mais uma vez</strong> a este ataque (totalizando 3x os dados base da arma no crítico, sem quadruplicar dados extras como <em>Destruição Divina</em> ou <em>Ataque Furtivo</em>).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/oEfsxiF4RGcAAAAC/monster-book.gif\" /></div></div>",
       "name": "Golpe Brutal"
     },
     {
@@ -413,7 +413,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">O golpe atinge uma articulação vital.</p><div class=\"et-card-mechanic\"><p>Você causa <strong>+1d6 de dano de impacto</strong> adicional e o alvo deve fazer [[/save con dc=15]] ou perde sua <strong>reação</strong>.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/WQfjVtMqIcQAAAAC/evil-grin-evil.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">O golpe atinge uma articulação vital.</p><div class=\"et-card-mechanic\"><p>Você causa <strong>+[[/r 1d6]] de dano de impacto</strong> adicional e o alvo deve fazer uma [[/save con dc=15]] (CD 13 + PB) ou perde sua <strong>Reação</strong> até o início do próximo turno dele.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/WQfjVtMqIcQAAAAC/evil-grin-evil.gif\" /></div></div>",
       "name": "Quebra!"
     },
     {
@@ -463,8 +463,8 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">O impacto amassa a proteção do alvo.</p><div class=\"et-card-mechanic\"><p>A CA do alvo é reduzida em <strong>1</strong> até o fim do combate. No final de cada turno do alvo, [[/save con dc=15]] para encerrar.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/SNK7q18oN-MAAAAd/ao-t-attack-on-titan.gif\" /></div></div>",
-      "name": "Armadura Amassada"
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">O impacto amassa a proteção e entorta a postura defensiva do alvo.</p><div class=\"et-card-mechanic\"><p>O alvo sofre <strong>-2 na CA</strong> até gastar uma <strong>Ação Bônus</strong> para reajustar sua armadura/guarda (ou até o fim do combate).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/SNK7q18oN-MAAAAd/ao-t-attack-on-titan.gif\" /></div></div>",
+      "name": "Placa Amassada"
     },
     {
       "type": "text",
@@ -488,7 +488,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">O seu golpe inspira um aliado próximo.</p><div class=\"et-card-mechanic\"><p>Um aliado à sua escolha em até <strong>9m</strong> que viu sua ação tem <strong>uma condição</strong> removida (escolha qual).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/LIIwq-bqfFkAAAAd/hajime-no-ippo-anime.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">O seu golpe inspira um aliado próximo.</p><div class=\"et-card-mechanic\"><p>Um aliado à sua escolha em até <strong>30 ft</strong> que viu sua ação tem <strong>uma condição</strong> removida (escolha qual).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/LIIwq-bqfFkAAAAd/hajime-no-ippo-anime.gif\" /></div></div>",
       "name": "Porrada Motivadora"
     },
     {
@@ -513,7 +513,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">O crânio do alvo racha sob o impacto.</p><div class=\"et-card-mechanic\"><p>O alvo sofre <strong>2d8 de dano de impacto</strong> adicional e fica <strong>atordoado</strong> até o fim do seu próximo turno.</p></div><div class=\"et-card-media\"><img src=\"https://j.gifs.com/XQMp7l.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · IMPACTANTE</span></div><p class=\"et-card-lore\">O crânio do alvo racha sob o impacto.</p><div class=\"et-card-mechanic\"><p>O alvo sofre <strong>+[[/r 2d8]] de dano de impacto</strong> adicional e deve realizar uma [[/save con dc=15]] (CD 13 + PB). Em uma <strong>falha</strong>, fica &amp;Reference[stunned] até o fim do próximo turno dele; em um <strong>sucesso</strong>, cai &amp;Reference[prone] e perde sua <strong>Reação</strong>.</p></div><div class=\"et-card-media\"><img src=\"https://j.gifs.com/XQMp7l.gif\" /></div></div>",
       "name": "Crânio Esmagado",
       "documentUuid": null
     }

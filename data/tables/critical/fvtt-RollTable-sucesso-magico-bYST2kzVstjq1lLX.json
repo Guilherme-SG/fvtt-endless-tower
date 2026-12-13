@@ -65,7 +65,7 @@
       "_id": "GFdoyuqI9S1lxKIh",
       "name": "Erupção Elemental",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">O feitiço explode em uma erupção de energia elemental ao atingir o alvo.</p><div class=\"et-card-mechanic\"><p>Criaturas em 3m do alvo (exceto o conjurador e o alvo) recebem 1d8 do tipo de dano do feitiço. [[/save dex dc=15]] para metade.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">O feitiço explode em uma erupção de energia elemental ao atingir o alvo.</p><div class=\"et-card-mechanic\"><p>Criaturas em <strong>10 ft</strong> do alvo (exceto o conjurador e o alvo) recebem [[/r 1d8]] do tipo de dano do feitiço. [[/save dex dc=15]] (CD 13 + PB) para metade.</p></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -90,7 +90,7 @@
       "_id": "PPquaTmGGOn4hzhw",
       "name": "Corrente de Relâmpagos Arcana",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">A magia se transforma em uma corrente de energia arcoana que salta entre alvos.</p><div class=\"et-card-mechanic\"><p>O feitiço encadeia até 3 alvos adicionais dentro de 6m de cada alvo anterior. O conjurador escolhe os alvos. O primeiro encadeamento é automático (crítico). Encadeamentos subsequentes: [[/save dex dc=15]] ou recebem o dano completo. Cada salto reduz os dados de dano em 1 (mínimo 1 dado). Cada criatura só pode ser atingida uma vez.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">A magia se transforma em uma corrente de energia arcana que salta entre alvos.</p><div class=\"et-card-mechanic\"><p>O feitiço encadeia até 3 alvos adicionais dentro de <strong>20 ft</strong> de cada alvo anterior. O conjurador escolhe os alvos. O primeiro encadeamento é automático (crítico). Encadeamentos subsequentes: [[/save dex dc=15]] (CD 13 + PB) ou recebem o dano completo. Cada salto reduz os dados de dano em 1 (mínimo 1 dado). Cada criatura só pode ser atingida uma vez.</p></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -115,7 +115,7 @@
       "_id": "niD6oHBe8DGfj6da",
       "name": "Bolsão de Mana",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">Uma aura de energia pura emana do conjurador, fortalecendo seus aliados.</p><div class=\"et-card-mechanic\"><p>Criaturas não hostis em 10 pés do conjurador ganham +1 na CA. Duração: até o início do próximo turno do conjurador.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">Uma aura de energia pura emana do conjurador, fortalecendo seus aliados.</p><div class=\"et-card-mechanic\"><p>Criaturas não hostis em <strong>10 ft</strong> do conjurador ganham +1 na CA. Duração: até o início do próximo turno do conjurador.</p></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -165,7 +165,7 @@
       "_id": "QiDQ4wEJWc4iCExX",
       "name": "Vínculo Arcano",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">Um fio invisível de energia arcana conecta o conjurador ao alvo.</p><div class=\"et-card-mechanic\"><p>O alvo fica vinculado ao conjurador. Até o fim da cena, quando o conjurador sofre dano, o alvo sofre 1d4 de dano de força.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">Um fio invisível de energia arcana conecta o conjurador ao alvo.</p><div class=\"et-card-mechanic\"><p>O alvo deve realizar uma [[/save cha dc=15]] (CD 13 + PB). Em uma <strong>falha</strong>, fica vinculado ao conjurador até o fim do combate: uma vez por turno, quando o conjurador sofre dano, o alvo sofre <strong>[[/r 1d4]]</strong> de dano de força; em um <strong>sucesso</strong>, o vínculo dura apenas até o fim do próximo turno do conjurador.</p></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -190,7 +190,7 @@
       "_id": "m7lIfYS3O85DBW3W",
       "name": "Rastreio Arcano",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">Um rastreador arcano brilhante se fixa no alvo, revelando sua posição.</p><div class=\"et-card-mechanic\"><p>O alvo é marcado por um rastreador arcano. O conjurador sempre sabe a posição do alvo. O alvo não consegue se beneficiar de não ser visto contra o conjurador.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">Um rastreador arcano brilhante se fixa no alvo, revelando sua posição.</p><div class=\"et-card-mechanic\"><p>Até o fim do combate, o alvo fica marcado por um rastreador arcano. O conjurador sempre sabe a posição do alvo, e o alvo não consegue se beneficiar de não ser visto contra o conjurador.</p></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -215,7 +215,7 @@
       "_id": "rZQyiLRmOIk2z9Vu",
       "name": "Golpe do Aliado",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">O conjurador canaliza energia em um aliado próximo, potencializando seu ataque.</p><div class=\"et-card-mechanic\"><p>O conjurador escolhe um aliado em alcance do feitiço. Até o fim do próximo turno do conjurador, esse aliado adiciona +2d6 de dano de impacto aos ataques e empurra alvos 10 pés.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">O conjurador canaliza energia em um aliado próximo, potencializando seu ataque.</p><div class=\"et-card-mechanic\"><p>O conjurador escolhe um aliado dentro do alcance do feitiço. Até o fim do próximo turno do conjurador, <strong>uma vez por turno</strong>, quando esse aliado acertar um ataque, ele adiciona <strong>+[[/r 2d6]]</strong> de dano de impacto e empurra o alvo <strong>10 ft</strong>.</p></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -240,7 +240,7 @@
       "_id": "3EpqBq3fYdfIk3nJ",
       "name": "Supressão Arcana",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">O alvo é saturado de energia mágica pura, sobrecarregando seu corpo.</p><div class=\"et-card-mechanic\"><p>No início do turno do alvo, [[/save con dc=15]]: falha = 1d4 de dano de força. Sucesso = o efeito termina.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">O alvo é saturado de energia mágica pura, sobrecarregando seu corpo.</p><div class=\"et-card-mechanic\"><p>No início do turno do alvo, [[/save con dc=15]] (CD 13 + PB): falha = [[/r 1d4]] de dano de força. Sucesso = o efeito termina.</p></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -290,7 +290,7 @@
       "_id": "yMIerd89EMJdehTh",
       "name": "Envenenamento Arcano",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">O excesso de magia se transforma em veneno mágico no sangue do alvo.</p><div class=\"et-card-mechanic\"><p>[[/save con dc=15]]: falha = o alvo fica envenenado por 1d4 rodadas. O alvo pode repetir o teste ao fim de cada turno para encerrar o efeito antecipadamente.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">O excesso de magia se transforma em veneno mágico no sangue do alvo.</p><div class=\"et-card-mechanic\"><p>[[/save con dc=15]] (CD 13 + PB): falha = o alvo fica &amp;Reference[poisoned] por [[/r 1d4]] rodadas. O alvo pode repetir o teste ao fim de cada turno para encerrar o efeito antecipadamente.</p></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -340,7 +340,7 @@
       "_id": "9xslNkRU6J7tmRZ4",
       "name": "Nevoeiro de Poder",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">O conjurador se envolve em uma nuvem de energia arcana, tornando-se impossível de ver.</p><div class=\"et-card-mechanic\"><p>O conjurador fica invisível até o fim do próximo turno ou até atacar.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">O conjurador se envolve em uma nuvem de energia arcana, tornando-se impossível de ver.</p><div class=\"et-card-mechanic\"><p>O conjurador fica &amp;Reference[invisible] até o fim do próximo turno ou até atacar.</p></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -365,7 +365,7 @@
       "_id": "00HPm7SOGFO39q0C",
       "name": "Campo Magnético Arcano",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">Uma força magnética arcana puxa criaturas em direção ao alvo.</p><div class=\"et-card-mechanic\"><p>Criaturas em 6m do alvo devem fazer [[/check str dc=15]] ou serem puxadas 3m em direção ao alvo. O conjurador é imune a este efeito.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">Uma força magnética arcana puxa criaturas em direção ao alvo.</p><div class=\"et-card-mechanic\"><p>Criaturas em <strong>20 ft</strong> do alvo devem fazer uma [[/save str dc=15]] (CD 13 + PB) ou serão puxadas <strong>10 ft</strong> em direção ao alvo. O conjurador é imune a este efeito.</p></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -390,7 +390,7 @@
       "_id": "mjd5XxCNICJZ2VSi",
       "name": "Benção do Mana",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">A energia do crítico reverbera, restaurando parte do poder mágico do conjurador.</p><div class=\"et-card-mechanic\"><p>O conjurador recupera 1d4 níveis de espaço de magia (dividido como desejar, máximo 3º ciclo).</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">A energia do crítico reverbera, restaurando parte do poder mágico do conjurador.</p><div class=\"et-card-mechanic\"><p>O conjurador recebe <strong>[[/r 1d4]] níveis de espaço de magia temporários</strong> (divididos como desejar, máximo 3º círculo), disponíveis apenas <strong>até o fim do combate</strong>.</p></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -415,7 +415,7 @@
       "_id": "cqepVnGGdU234SP3",
       "name": "Visão do Futuro",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">O conjurador vislumbra os momentos vindouros, prevendo os movimentos dos inimigos.</p><div class=\"et-card-mechanic\"><p>Ataques contra o conjurador têm desvantagem. O conjurador faz [[/save dex dc=15]] com vantagem. Duração: até o fim do próximo turno do conjurador.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">O conjurador vislumbra os momentos vindouros, prevendo os movimentos dos inimigos.</p><div class=\"et-card-mechanic\"><p>Ataques contra o conjurador têm desvantagem e o conjurador tem <strong>vantagem em salvaguardas de Destreza</strong> até o fim do seu próximo turno.</p></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -440,7 +440,7 @@
       "_id": "wVrXiSpWlX9BE6eB",
       "name": "Fúria Arcana",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">Toda a energia arcana se concentra em um único feitiço devastador.</p><div class=\"et-card-mechanic\"><p>O próximo feitiço do conjurador neste turno causa dano máximo (sem rolagem de dados). Duração: até o fim do próximo turno do conjurador.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">Toda a energia arcana se concentra em um único feitiço devastador.</p><div class=\"et-card-mechanic\"><p>O próximo feitiço que o conjurador lançar até o fim do seu próximo turno causa <strong>dano máximo</strong> (sem rolagem de dados).</p></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -465,7 +465,7 @@
       "_id": "0hmieKM8gbNKYw6X",
       "name": "Bebida Arcana",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">Uma onda de energia bêbada... digo, arcana, atinge o alvo.</p><div class=\"et-card-mechanic\"><p>O alvo fica mágicamente embriagado. Ele tem desvantagem em ataques, testes de habilidade e [[/save wis dc=15]]. Ele fala em discurso embolado. Duração: 1 minuto ou até o alvo passar em [[/save con dc=15]] ao fim de cada turno.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">Uma onda de energia bêbada... digo, arcana, atinge o alvo.</p><div class=\"et-card-mechanic\"><p>O alvo deve realizar uma [[/save con dc=15]] (CD 13 + PB). Em uma <strong>falha</strong>, fica magicamente embriagado por 1 minuto (sofre desvantagem em ataques, testes de habilidade e salvaguardas de Sabedoria, falando em discurso embolado; pode repetir a [[/save con dc=15]] (CD 13 + PB) ao fim de cada turno para encerrar); em um <strong>sucesso</strong>, sofre os efeitos apenas até o fim do próximo turno dele.</p></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -490,7 +490,7 @@
       "_id": "GD66jlablfozQJtB",
       "name": "Feitiço em Cascata",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">O feitiço se manifesta em uma cascata de energia que salta de alvo em alvo.</p><div class=\"et-card-mechanic\"><p>O feitiço encadeia para alvos escolhidos pelo conjurador, dentro do alcance, originando-se do alvo anterior. Se o novo ataque também for crítico, ele encadeia novamente. A margem de crítico aumenta com cada encadeamento (nível 5 = comece em 18, depois 19, depois 20). Continua até não haver mais alvos disponíveis ou o conjurador escolher parar. Cada criatura só pode ser atingida uma vez na cascata.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">O feitiço se manifesta em uma cascata de energia que salta de alvo em alvo.</p><div class=\"et-card-mechanic\"><p>O feitiço encadeia para outro alvo escolhido pelo conjurador dentro do alcance, originando-se do alvo anterior. Se o novo ataque também for crítico, ele encadeia novamente. A <strong>margem de crítico expande em 1 a cada encadeamento</strong> (19+ no 1º salto, 18+ no 2º, 17+ no 3º, e assim por diante). Continua até falhar em obter um crítico, não haver mais alvos disponíveis ou o conjurador escolher parar. Cada criatura só pode ser atingida uma vez na cascata.</p></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
