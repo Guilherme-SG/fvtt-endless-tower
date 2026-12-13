@@ -26,7 +26,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><div class=\"et-card-mechanic\"><p><strong>Dilema Heroico:</strong></p><p><strong>Se a arma for mágica e estiver ativa:</strong> ela sofre <em>Sobrecarga</em> e perde todas as propriedades e bônus mágicos (agindo como uma arma mundana) até ser reativada. Você pode reativá-la automaticamente usando uma <strong>Ação Padrão</strong>, ou tentar reativá-la com uma <strong>Ação Bônus</strong> sendo bem-sucedido em um [[/check arc dc=15]] ou [[/check rel dc=15]] com CD baseada na raridade do item: Comum (CD 10), Incomum (CD 12), Rara (CD 15), Muito Rara (CD 18) ou Lendária/Artefato (CD 20).</p><p><strong>Se a arma for mundana (ou uma arma mágica já sobrecarregada):</strong> ela racha gravemente! Escolha imediatamente: <strong>guardá-la/largá-la</strong> (ela fica inutilizável até ser reparada por um ferreiro ou pela magia <em>Mending</em> fora de combate) <strong>ou forçá-la</strong> para realizar mais 1 último ataque normal, após o qual ela se despedaça permanentemente.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/rzxkutYHamUAAAAd/shoot-fail.gif\" alt=\"Arco quebrando\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><p class=\"et-card-lore\">A estrutura da arma range de forma ameaçadora no momento do disparo, vibrando como se estivesse prestes a ceder.</p><div class=\"et-card-mechanic\"><p><strong>Dilema Heroico:</strong></p><p><strong>Se a arma for mágica e estiver ativa:</strong> ela sofre <em>Sobrecarga</em> e perde todas as propriedades e bônus mágicos (agindo como uma arma mundana) até ser reativada. Você pode reativá-la automaticamente usando uma <strong>Ação Padrão</strong>, ou tentar reativá-la com uma <strong>Ação Bônus</strong> sendo bem-sucedido em um [[/check arc dc=15]] ou [[/check rel dc=15]] com CD baseada na raridade do item: Comum (CD 10), Incomum (CD 12), Rara (CD 15), Muito Rara (CD 18) ou Lendária/Artefato (CD 20).</p><p><strong>Se a arma for mundana (ou uma arma mágica já sobrecarregada):</strong> ela racha gravemente! Escolha imediatamente: <strong>guardá-la/largá-la</strong> (ela fica inutilizável até ser reparada por um ferreiro ou pela magia <em>Mending</em> fora de combate) <strong>ou forçá-la</strong> para realizar mais 1 último ataque normal, após o qual ela se despedaça permanentemente.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/rzxkutYHamUAAAAd/shoot-fail.gif\" alt=\"Arco quebrando\" /></div></div>",
       "name": "COMO USA ISSO!?",
       "documentUuid": null
     },
@@ -52,7 +52,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><div class=\"et-card-mechanic\"><p>Algo sai errado com a sua arma e você recebe [[/r 1d6]] pontos de dano do tipo da arma usada.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/dPOCnwS9NVcAAAAd/bow-and.gif\" alt=\"Arma explodindo na cara\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><p class=\"et-card-lore\">O disparo sai pela culatra — a corda estala de volta ou o recuo atinge você em cheio.</p><div class=\"et-card-mechanic\"><p>Algo sai errado com a sua arma e você recebe [[/r 1d6]] pontos de dano do tipo da arma usada.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/dPOCnwS9NVcAAAAd/bow-and.gif\" alt=\"Arma explodindo na cara\" /></div></div>",
       "name": "Pela Culatra",
       "documentUuid": null
     },
@@ -78,7 +78,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><div class=\"et-card-mechanic\"><p>Seu disparo desvia na direção do aliado mais próximo de você. Faça uma <strong>nova rolagem de ataque</strong> contra a CA dele; em um acerto, o ataque causa apenas o dano básico da arma (sem habilidades extras como Ataque Furtivo ou <em>Sharpshooter</em>).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/l4rizQX48iYAAAAd/cod.gif\" alt=\"Acertando amigo por acidente\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><p class=\"et-card-lore\">Sua mira escorrega no último segundo e o projétil parte perigosamente na direção de um companheiro.</p><div class=\"et-card-mechanic\"><p>Seu disparo desvia na direção do aliado mais próximo de você. Faça uma <strong>nova rolagem de ataque</strong> contra a CA dele; em um acerto, o ataque causa apenas o dano básico da arma (sem habilidades extras como Ataque Furtivo ou <em>Sharpshooter</em>).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/l4rizQX48iYAAAAd/cod.gif\" alt=\"Acertando amigo por acidente\" /></div></div>",
       "name": "Fogo Amigo",
       "documentUuid": null
     },
@@ -104,7 +104,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><div class=\"et-card-mechanic\"><p>Você acerta em si mesmo bem onde dói, ficando &amp;Reference[restrained] até o início do seu próximo turno e <strong>Lento</strong> até receber <strong>5 ou mais pontos de vida de cura</strong> de uma única fonte ou até o fim do combate.</p></div><div class=\"et-card-media\"><img src=\"https://media.tenor.com/apFoRHiNgRAAAAAC/me-rn-crying-sobbing-me-rn.gif\" alt=\"Atirando no próprio pé\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><p class=\"et-card-lore\">Um descuido doloroso faz o disparo ou a arma atingir você mesmo no pior ponto possível.</p><div class=\"et-card-mechanic\"><p>Você acerta em si mesmo bem onde dói, ficando &amp;Reference[restrained] até o início do seu próximo turno e <strong>Lento</strong> até receber <strong>5 ou mais pontos de vida de cura</strong> de uma única fonte ou até o fim do combate.</p></div><div class=\"et-card-media\"><img src=\"https://media.tenor.com/apFoRHiNgRAAAAAC/me-rn-crying-sobbing-me-rn.gif\" alt=\"Atirando no próprio pé\" /></div></div>",
       "name": "Bem Onde Dói",
       "documentUuid": null
     },
@@ -234,7 +234,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><div class=\"et-card-mechanic\"><p>Seu disparo ricocheteia nos pés do aliado mais próximo de você. Ele deve passar em uma [[/save dex dc=15]] (CD 13 + PB) ou fica &amp;Reference[restrained] até o início do próximo turno dele (ou até receber qualquer cura mágica).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/1fRk3RtHlEoAAAAd/we-are-number-one-robbie-rotten.gif\" alt=\"Preso no chão por flecha\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><p class=\"et-card-lore\">O disparo sai baixo demais e passa raspando pelos pés de um aliado próximo, prendendo-o no lugar.</p><div class=\"et-card-mechanic\"><p>Seu disparo ricocheteia nos pés do aliado mais próximo de você. Ele deve passar em uma [[/save dex dc=15]] (CD 13 + PB) ou fica &amp;Reference[restrained] até o início do próximo turno dele (ou até receber qualquer cura mágica).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/1fRk3RtHlEoAAAAd/we-are-number-one-robbie-rotten.gif\" alt=\"Preso no chão por flecha\" /></div></div>",
       "name": "Preso no Chão",
       "documentUuid": null
     },
@@ -260,7 +260,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><div class=\"et-card-mechanic\"><p>Você deve passar em um [[/check acr dc=15]] (CD 13 + PB), ou ficará &amp;Reference[prone] e seu turno encerra imediatamente.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/irM8uiNlaUMAAAAC/penguin-slide.gif\" alt=\"Escorregando desajeitado\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><p class=\"et-card-lore\">Seu pé de apoio desliza no chão no instante exato em que você solta o disparo.</p><div class=\"et-card-mechanic\"><p>Você deve passar em um [[/check acr dc=15]] (CD 13 + PB), ou ficará &amp;Reference[prone] e seu turno encerra imediatamente.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/irM8uiNlaUMAAAAC/penguin-slide.gif\" alt=\"Escorregando desajeitado\" /></div></div>",
       "name": "Escorregão",
       "documentUuid": null
     },
@@ -286,7 +286,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><div class=\"et-card-mechanic\"><p>A pressão cai e agora está complicado de enxergar. Você fica &amp;Reference[blinded] até o início do seu próximo turno.</p></div><div class=\"et-card-media\"><img src=\"https://media.tenor.com/E8cSQd7OHcEAAAAC/flashbang-guy-screaming.gif\" alt=\"Pessoa sem enxergar nada\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><p class=\"et-card-lore\">A tensão do combate faz sua pressão cair de repente e sua visão escurece em manchas turvas.</p><div class=\"et-card-mechanic\"><p>Você fica &amp;Reference[blinded] até o início do seu próximo turno.</p></div><div class=\"et-card-media\"><img src=\"https://media.tenor.com/E8cSQd7OHcEAAAAC/flashbang-guy-screaming.gif\" alt=\"Pessoa sem enxergar nada\" /></div></div>",
       "name": "Não Vejo Nada",
       "documentUuid": null
     },
@@ -338,7 +338,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><div class=\"et-card-mechanic\"><p>Seu ataque é tão vergonhoso que suas rolagens de ataque, habilidade e salvaguarda tem desvantagem até o final do seu próximo turno.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/ymfFrutucloAAAAd/shame-theoffice.gif\" alt=\"Reação de pura vergonha\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><p class=\"et-card-lore\">O disparo sai tão torto e constrangedor que sua confiança desaba no meio da batalha.</p><div class=\"et-card-mechanic\"><p>Seu ataque é tão vergonhoso que suas rolagens de ataque, habilidade e salvaguarda tem desvantagem até o final do seu próximo turno.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/ymfFrutucloAAAAd/shame-theoffice.gif\" alt=\"Reação de pura vergonha\" /></div></div>",
       "name": "Que Vergonha",
       "documentUuid": null
     },
@@ -468,7 +468,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><p class=\"et-card-lore\">Você se corta ao manusear a arma.</p><div class=\"et-card-mechanic\"><p>Você se corta ao manusear a arma: perde <strong>1 ponto de vida</strong> e sofre <strong>1 acúmulo de Sangramento</strong> (sangramento comum, sem bônus mágico da arma).</p></div><div class=\"et-card-media\"><img src=\"https://media.tenor.com/Ie7GdLFDincAAAAC/blood-on-my-hands-first-kill.gif\" alt=\"Corte na mão sangrando\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><p class=\"et-card-lore\">Um movimento brusco com a arma ou a munição abre um corte fundo na sua mão.</p><div class=\"et-card-mechanic\"><p>Você perde <strong>1 ponto de vida</strong> e sofre <strong>1 acúmulo de Sangramento</strong> (sangramento comum, sem bônus mágico da arma).</p></div><div class=\"et-card-media\"><img src=\"https://media.tenor.com/Ie7GdLFDincAAAAC/blood-on-my-hands-first-kill.gif\" alt=\"Corte na mão sangrando\" /></div></div>",
       "name": "Sangue!",
       "documentUuid": null
     },

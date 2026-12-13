@@ -208,7 +208,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · CORTANTE</span></div><p class=\"et-card-lore\">O corte purifica o ar imediatamente a sua volta e canaliza vigor para você.</p><div class=\"et-card-mechanic\"><p>Você ganha <strong>2d4+2 pontos de vida temporários</strong>.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/WieOeCMdmSEAAAAC/demon-slayer-kimetsu-no-yaiba.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · CORTANTE</span></div><p class=\"et-card-lore\">A precisão impecável do golpe enche seu peito de adrenalina e firmeza renovada.</p><div class=\"et-card-mechanic\"><p>Você ganha <strong>2d4+2 pontos de vida temporários</strong>.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/WieOeCMdmSEAAAAC/demon-slayer-kimetsu-no-yaiba.gif\" /></div></div>",
       "name": "Corte Revigorante",
       "documentUuid": null
     },
