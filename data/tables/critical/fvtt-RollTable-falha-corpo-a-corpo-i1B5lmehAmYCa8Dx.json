@@ -26,7 +26,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><p class=\"et-card-lore\">O impacto ecoa de forma estranha — como vidro rachando. Sua arma treme nas suas mãos antes de se despedaçar em pedaços inúteis.</p><div class=\"et-card-mechanic\"><p>Se sua arma for mágica, rerole a tabela. Do contrário, ela quebra e fica inutilizável.</p></div><div class=\"et-card-media\"><img src=\"https://media.tenor.com/bVPu4H2y91QAAAAd/mob-psycho-100-mob-psycho.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><p class=\"et-card-lore\">O impacto ecoa de forma estranha — como vidro rachando. Sua arma treme nas suas mãos antes de se despedaçar em pedaços inúteis.</p><div class=\"et-card-mechanic\"><p><strong>Dilema Heroico:</strong></p><p><strong>Se a arma for mágica e estiver ativa:</strong> ela sofre <em>Sobrecarga</em> e perde todas as propriedades e bônus mágicos (agindo como uma arma mundana) até ser reativada. Você pode reativá-la automaticamente usando uma <strong>Ação Padrão</strong>, ou tentar reativá-la com uma <strong>Ação Bônus</strong> sendo bem-sucedido em um [[/check arc dc=15]] ou [[/check rel dc=15]] com CD baseada na raridade do item: Comum (CD 10), Incomum (CD 12), Rara (CD 15), Muito Rara (CD 18) ou Lendária/Artefato (CD 20).</p><p><strong>Se a arma for mundana (ou uma arma mágica já sobrecarregada):</strong> ela racha gravemente! Escolha imediatamente: <strong>guardá-la/largá-la</strong> (ela fica inutilizável até ser reparada por um ferreiro ou pela magia <em>Mending</em> fora de combate) <strong>ou forçá-la</strong> para realizar mais 1 último ataque normal, após o qual ela se despedaça permanentemente.</p></div><div class=\"et-card-media\"><img src=\"https://media.tenor.com/bVPu4H2y91QAAAAd/mob-psycho-100-mob-psycho.gif\" /></div></div>",
       "name": "De Vidro",
       "documentUuid": null
     },
@@ -78,7 +78,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><p class=\"et-card-lore\">Sua empunhadura falha no meio do golpe. A arma voa das suas mãos com um silvo agudo enquanto você assiste horrorizado.</p><div class=\"et-card-mechanic\"><p>Você joga sua arma longe [[/r 1d6]] espaços à escolha do mestre.</p></div><div class=\"et-card-media\"><img src=\"https://media.tenor.com/0cSovr_7gxQAAAAd/heman-sword-throw.gif\" alt=\"Arremessando a arma sem querer\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><p class=\"et-card-lore\">Sua empunhadura falha no meio do golpe. A arma voa das suas mãos com um silvo agudo enquanto você assiste horrorizado.</p><div class=\"et-card-mechanic\"><p>Você joga sua arma longe [[/r 1d6]] espaços (<strong>5 a 30 ft</strong>) à escolha do Mestre.</p></div><div class=\"et-card-media\"><img src=\"https://media.tenor.com/0cSovr_7gxQAAAAd/heman-sword-throw.gif\" alt=\"Arremessando a arma sem querer\" /></div></div>",
       "name": "Ops!",
       "documentUuid": null
     },
@@ -104,7 +104,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><p class=\"et-card-lore\">Seu corpo se move antes da sua mente. Você avança demais, o peso da arma puxa você para frente, e seus pés não acompanham.</p><div class=\"et-card-mechanic\"><p>Você deve passar em um [[/check acr dc=15]], ou ficará caído e seu turno encerra.</p></div><div class=\"et-card-media\"><img src=\"https://media.tenor.com/GehhWwj3_dUAAAAd/fall-down-viralhog.gif\" alt=\"Escorregando desajeitado\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><p class=\"et-card-lore\">Seu corpo se move antes da sua mente. Você avança demais, o peso da arma puxa você para frente, e seus pés não acompanham.</p><div class=\"et-card-mechanic\"><p>Você deve passar em um [[/check acr dc=15]] (CD 13 + PB), ou ficará &amp;Reference[prone] e seu turno encerra.</p></div><div class=\"et-card-media\"><img src=\"https://media.tenor.com/GehhWwj3_dUAAAAd/fall-down-viralhog.gif\" alt=\"Escorregando desajeitado\" /></div></div>",
       "name": "Movimento Incomum",
       "documentUuid": null
     },
@@ -182,7 +182,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><p class=\"et-card-lore\">Sua lâmina morde fundo em algo duro — osso, pedra, armadura encantada — e não sai. O som de metal riscando ressoa pela sala.</p><div class=\"et-card-mechanic\"><p>Sua arma fica presa no alvo ou na superfície. Com uma [[/check ath dc=15]] como ação bônus, você a liberta. Enquanto estiver presa, seus ataques com essa arma têm desvantagem, só podem ser realizados contra o que prende a arma, e ela não pode ser usadas para realizar ataques de oportunidade.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/-isYOhxFRkgAAAAd/spada-nella-roccia-sword-in-the-stone.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><p class=\"et-card-lore\">Sua lâmina morde fundo em algo duro — osso, pedra, armadura encantada — e não sai. O som de metal riscando ressoa pela sala.</p><div class=\"et-card-mechanic\"><p>Sua arma fica presa no alvo ou na superfície. Com uma [[/check ath dc=15]] (CD 13 + PB) como <strong>Ação Bônus</strong>, você a liberta. Enquanto estiver presa, seus ataques com essa arma têm desvantagem, só podem ser realizados contra o que prende a arma, e ela não pode ser usada para realizar ataques de oportunidade.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/-isYOhxFRkgAAAAd/spada-nella-roccia-sword-in-the-stone.gif\" /></div></div>",
       "name": "Lâmina Presa",
       "documentUuid": null
     },
@@ -208,7 +208,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><p class=\"et-card-lore\">Seu braço balança sem direção e atinge o primeiro ser que estiver por perto — hostil ou não. A confusão do combate faz você confundir aliado com inimigo.</p><div class=\"et-card-mechanic\"><p>Uma criatura não hostil adjacente deve realizar um [[/save str dc=15]] ou empurrado ou derrubado.</p></div><div class=\"et-card-media\"><img src=\"https://media.tenor.com/_7HQC5Pde0MAAAAC/bh187-bruce-almighty.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><p class=\"et-card-lore\">Seu braço balança sem direção e atinge o primeiro ser que estiver por perto — hostil ou não. A confusão do combate faz você confundir aliado com inimigo.</p><div class=\"et-card-mechanic\"><p>Uma criatura não hostil adjacente deve realizar uma [[/save str dc=15]] (CD 13 + PB) ou é empurrada <strong>5 ft</strong> ou derrubada (&amp;Reference[prone]).</p></div><div class=\"et-card-media\"><img src=\"https://media.tenor.com/_7HQC5Pde0MAAAAC/bh187-bruce-almighty.gif\" /></div></div>",
       "name": "Sai da Frente!",
       "documentUuid": null
     },
@@ -234,7 +234,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><p class=\"et-card-lore\">Algo na sua barriga revira no pior momento possível. O gosto de bile sobe pela garganta enquanto você cambaleia.</p><div class=\"et-card-mechanic\"><p>Você fica enjoado até o fim do seu próximo turno. No início do próximo turno, você pode realizar um [[/save con dc=15]], encerrando a condição em um sucesso.</p></div><div class=\"et-card-media\"><img src=\"https://media.tenor.com/jw0QFna6uGwAAAAC/cat.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><p class=\"et-card-lore\">Algo na sua barriga revira no pior momento possível. O gosto de bile sobe pela garganta enquanto você cambaleia.</p><div class=\"et-card-mechanic\"><p>Você fica <strong>Enjoado</strong> até o fim do seu próximo turno. No início do próximo turno, você pode realizar uma [[/save con dc=15]] (CD 13 + PB), encerrando a condição em um sucesso.</p></div><div class=\"et-card-media\"><img src=\"https://media.tenor.com/jw0QFna6uGwAAAAC/cat.gif\" /></div></div>",
       "name": "A Comida Não Caiu Bem",
       "documentUuid": null
     },
@@ -260,7 +260,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><p class=\"et-card-lore\">Um músculo da sua coxa trava violentamente no meio do passo. Você cambaleia, a perna recusa a obedecer, e o chão chega mais rápido do que esperava.</p><div class=\"et-card-mechanic\"><p>Você fica lento até o fim do seu próximo turno ou até receber cura mágica. Além disso, você deve passar em uma [[/save con dc=15]] ou ficará &amp;Reference[prone].</p></div><div class=\"et-card-media\"><img src=\"https://media.tenor.com/ZxyH-fSYeHQAAAAd/kafka-training.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><p class=\"et-card-lore\">Um músculo da sua coxa trava violentamente no meio do passo. Você cambaleia, a perna recusa a obedecer, e o chão chega mais rápido do que esperava.</p><div class=\"et-card-mechanic\"><p>Você fica <strong>Lento</strong> até o fim do seu próximo turno ou até receber qualquer cura mágica. Além disso, você deve passar em uma [[/save con dc=15]] (CD 13 + PB) ou ficará &amp;Reference[prone].</p></div><div class=\"et-card-media\"><img src=\"https://media.tenor.com/ZxyH-fSYeHQAAAAd/kafka-training.gif\" /></div></div>",
       "name": "Cãibra na Perna",
       "documentUuid": null
     },
@@ -286,7 +286,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><p class=\"et-card-lore\">O mau uso da sua arma abre um ferimento e convida o sangue a se retirar do seu corpo.</p><div class=\"et-card-mechanic\"><p>Você perde 1 ponto de vida e fica sangrando.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/A1yBRepBOlcAAAAC/don-hertzfeldt-bleeding.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><p class=\"et-card-lore\">O mau uso da sua arma abre um ferimento e convida o sangue a se retirar do seu corpo.</p><div class=\"et-card-mechanic\"><p>Você perde <strong>1 ponto de vida</strong> e sofre <strong>1 acúmulo de Sangramento</strong> (sangramento comum, sem bônus mágico da arma).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/A1yBRepBOlcAAAAC/don-hertzfeldt-bleeding.gif\" /></div></div>",
       "name": "Ferida se Abre",
       "documentUuid": null
     },
@@ -312,7 +312,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><p class=\"et-card-lore\">Sua postura após o golpe deixa todas as suas costas expostas. Você praticamente escreve \"me acerte\" nas suas costas.</p><div class=\"et-card-mechanic\"><p>Por 1 rodada, o próximo ataque que você sofrer será um crítico com qualquer rolagem de ataque maior que 14.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/M9we8WunIkEAAAAd/winding-up-garen.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><p class=\"et-card-lore\">Sua postura após o golpe deixa todas as suas costas expostas. Você praticamente escreve \"me acerte\" nas suas costas.</p><div class=\"et-card-mechanic\"><p>Por 1 rodada, o próximo ataque que você sofrer será um acerto crítico com qualquer rolagem natural de <strong>15 ou maior</strong>.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/M9we8WunIkEAAAAd/winding-up-garen.gif\" /></div></div>",
       "name": "Pronto Para Tomar Smite",
       "documentUuid": null
     },
@@ -364,7 +364,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><p class=\"et-card-lore\">O medo toma conta de você de repente — instintivo, animal, avassalador. Seu corpo recusa lutar. Suas pernas tremem, sua visão escurece nos cantos.</p><div class=\"et-card-mechanic\"><p>Se você é imune a fReference[frightened], rerole a tabela. Do contrário, você fica &amp;Reference[frightened] pelo alvo até o fim do combate. No final de cada um dos seus turnos, faça [[/save wis dc=15]]. Em sucesso, a condição encerra.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/vkDNI_dfy14AAAAd/speed-ishowspeed.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><p class=\"et-card-lore\">O medo toma conta de você de repente — instintivo, animal, avassalador. Seu corpo recusa lutar. Suas pernas tremem, sua visão escurece nos cantos.</p><div class=\"et-card-mechanic\"><p>Se você é imune a &amp;Reference[frightened], rerole a tabela. Caso contrário, faça uma [[/save wis dc=15]] (CD 13 + PB): em uma <strong>falha</strong>, você fica &amp;Reference[frightened] pelo alvo até o fim do combate (podendo repetir a salvaguarda no fim de cada turno para encerrar); em um <strong>sucesso</strong>, fica &amp;Reference[frightened] apenas até o fim do seu próximo turno.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/vkDNI_dfy14AAAAd/speed-ishowspeed.gif\" /></div></div>",
       "name": "Medo de Morrer",
       "documentUuid": null
     },
@@ -416,7 +416,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><p class=\"et-card-lore\">Suas mãos ficam traiçoeiras no meio do golpe. A empunhadura escorrega, e por um instante você não sabe se está atacando ou fazendo malabarismo.</p><div class=\"et-card-mechanic\"><p>Até o final do seu próximo turno, seus ataques com essa arma têm desvantagem. Com uma [[/check dex dc=15]] como ação bônus no início do seu próximo turno, você readapta a empunhadura e remove a penalidade.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/YpzTzz5H3igAAAAC/nakanohito-genome-jikkyouchuu-the-ones-within.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><p class=\"et-card-lore\">Suas mãos ficam traiçoeiras no meio do golpe. A empunhadura escorrega, e por um instante você não sabe se está atacando ou fazendo malabarismo.</p><div class=\"et-card-mechanic\"><p>Até o final do seu próximo turno, seus ataques com essa arma têm desvantagem. Com um [[/check dex dc=15]] (CD 13 + PB) como <strong>Ação Bônus</strong> no início do seu próximo turno, você readapta a empunhadura e remove a penalidade.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/YpzTzz5H3igAAAAC/nakanohito-genome-jikkyouchuu-the-ones-within.gif\" /></div></div>",
       "name": "Mão Escorregadia",
       "documentUuid": null
     },
@@ -468,7 +468,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><p class=\"et-card-lore\">Sua mente trava como um motor sem óleo. Os comandos simples — atacar, defender, fugir — se tornam mistérios insondáveis. Você para no meio da ação, bocca aberta, sem saber o próximo passo.</p><div class=\"et-card-mechanic\"><p>Você fica &amp;Reference[incapacitated] e tem sua posição revelada até o início do seu próximo turno.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/wWmjeJgcFr4AAAAd/nervous-anime.gif\" alt=\"Atordoado e confuso\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><p class=\"et-card-lore\">Sua mente trava como um motor sem óleo. Os comandos simples — atacar, defender, fugir — se tornam mistérios insondáveis. Você para no meio da ação, boca aberta, sem saber o próximo passo.</p><div class=\"et-card-mechanic\"><p>Realize uma [[/save wis dc=15]] (CD 13 + PB). Em uma <strong>falha</strong>, você fica &amp;Reference[incapacitated] e tem sua posição revelada até o início do seu próximo turno; em um <strong>sucesso</strong>, perde suas Reações e tem sua posição revelada até o início do seu próximo turno.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/wWmjeJgcFr4AAAAd/nervous-anime.gif\" alt=\"Atordoado e confuso\" /></div></div>",
       "name": "O Que Fazer?",
       "documentUuid": null
     },
