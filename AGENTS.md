@@ -11,11 +11,13 @@ FoundryVTT module (v13, D&D 5e) with homebrew blessings, combat sounds, critical
 - `docs/LANDING_PAGE.md` — Guide and settings reference for the in-game Landing Page scene (`src/features/landing-scene.ts`).
 - `docs/CELESTIAL_CHRONICLE.md` — Guide and settings reference for the Celestial Chronicle system (Pause mode & Scene Transitions).
 - `docs/FOUNDRY_REST_API.md` — PowerShell `curl.exe` quirks and request examples for the Foundry REST API module.
+- `vendor/canon/` — Official Endless Tower lore submodule (`master` branch).
 
 ## Scripts & Public API
 
-- `npm run dev` — Vite watch build (`vite build --watch`).
-- `npm run build` — Production bundle (`vite build` -> `dist/endless-tower.js`).
+- `npm run canon:sync` — Sync `vendor/canon` submodule to the latest remote `master` commit (`git submodule update --remote vendor/canon`).
+- `npm run dev` — Sync canon lore and run Vite watch build (`npm run canon:sync && vite build --watch`).
+- `npm run build` — Sync canon lore and generate production bundle (`npm run canon:sync && vite build` -> `dist/endless-tower.js`).
 - `npm test` — Run unit and architectural guardrail tests (`vitest run`).
 
 Public module API at `game.modules.get('endless-tower').api`:
@@ -38,6 +40,7 @@ Public module API at `game.modules.get('endless-tower').api`:
 - **Multi-Scene Isolation**: Persist combat flags on the `Combat` document (`combat.setFlag`), resolve combat via `token.combatant?.combat` (never `game.combat`), and filter broadcasts by `game.user.viewedScene`.
 - **Whisper Messages**: Ownership check uses `ownership[id] === 3` (OWNER level).
 - **Media Assets (`@principle:P-009`)**: Convert static splash arts and backgrounds to `.webp` (`cwebp -q 90`).
+- **Lore Sync (`vendor/canon`)**: Always run `npm run canon:sync` before designing or implementing any new feature (and via `npm run build` / `npm run dev`) so `vendor/canon/` reflects the latest canon lore.
 
 ## Commit Workflow (HITL)
 
