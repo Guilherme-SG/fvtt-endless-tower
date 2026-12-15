@@ -6,15 +6,23 @@ import {
   mapFoundryRollModeToMonks,
   buildMonksContestedPayload,
   buildEpicRollsContestedPayload,
+  buildMonksSingleCheckPayload,
+  buildEpicRollsSingleCheckPayload,
   extractMonksContestedTotals,
   extractEpicRollsContestedTotals,
+  extractMonksSingleTotal,
+  extractEpicRollsSingleTotal,
   extractSkillRollTotal,
   requestContestedSkillRoll,
+  requestSingleCheck,
   attachRollDispatcherSocketListener,
   resetRollDispatcherState,
   SOCKET_ACTION_MTB_CONTESTED_REQUEST,
   SOCKET_ACTION_MTB_CONTESTED_RESULT,
+  SOCKET_ACTION_MTB_SINGLE_REQUEST,
+  SOCKET_ACTION_MTB_SINGLE_RESULT,
   type ContestedSkillRequest,
+  type SingleCheckRequest,
 } from "../src/features/roll-dispatcher";
 import { determineContestWinner } from "../src/features/combat-maneuvers";
 import { MODULE_ID } from "../src/constants";
@@ -320,5 +328,125 @@ describe("RollDispatcher — Unified Midi-QoL Roll Routing", () => {
 
     expect(content).toContain("requestContestedSkillRoll");
     expect(content).not.toMatch(/\b(EpicRolls5e|MonksTokenBar)\b/);
+  });
+
+  it("AC-043: Dispatches single ability/skill checks through mtb, rer, and native engines @spec:AC-043", async () => {
+    const singleReq: SingleCheckRequest = {
+      actorUuid: "Actor.creator001",
+      tokenId: "tok-creator001",
+      kind: "ability",
+      key: "int",
+      dc: 16,
+      disadvantage: true,
+      rollMode: "publicroll",
+      flavor: "Desafio Mental",
+    };
+
+    const mtbPayload = buildMonksSingleCheckPayload(singleReq);
+    expect(mtbPayload.tokens).toEqual([
+      { id: "tok-creator001", advantage: false, disadvantage: true },
+    ]);
+    expect(mtbPayload.options).toEqual(
+      expect.objectContaining({
+        request: [{ type: "ability", key: "int" }],
+        dc: 16,
+        showdc: true,
+        silent: true,
+        fastForward: false,
+        rollMode: "roll",
+      })
+    );
+    expect(
+      extractMonksSingleTotal([{ id: "tok-creator001", roll: { total: 17 } }], "tok-creator001")
+    ).toBe(17);
+
+    const rerPayload = buildEpicRollsSingleCheckPayload(singleReq);
+    expect(rerPayload.type).toBe("ability.int");
+    expect(rerPayload.options.DC).toBe(16);
+    expect(rerPayload.options.showDC).toBe(true);
+    expect(
+      extractEpicRollsSingleTotal(
+        [{ actor: { uuid: "Actor.creator001" }, value: 19 }],
+        "Actor.creator001"
+      )
+    ).toBe(19);
+
+    // 1. Direct GM path via Monk's Token Bar
+    const requestRollMock = vi.fn().mockImplementation((_tokens, opts) => {
+      opts.callback({ tokenresults: [{ id: "tok-creator001", roll: { total: 18 } }] });
+      return Promise.resolve({ id: "msg-mtb-single" });
+    });
+    (globalThis as any).game = {
+      user: { id: "gm-1", isGM: true },
+      users: { activeGM: { id: "gm-1", isGM: true } },
+      modules: { get: (id: string) => (id === "midi-qol" ? { active: true } : null) },
+      settings: { get: () => ({ playerRollSaves: "mtb" }) },
+      MonksTokenBar: { requestRoll: requestRollMock },
+    };
+    (globalThis as any).ui = { notifications: { warn: vi.fn() } };
+
+    const mockActor = {
+      rollAbilityCheck: vi.fn().mockResolvedValue([{ total: 14 }]),
+      rollSkill: vi.fn().mockResolvedValue([{ total: 15 }]),
+    };
+
+    const mtbOutcome = await requestSingleCheck(singleReq, mockActor);
+    expect(mtbOutcome).toEqual({ total: 18, engine: "mtb" });
+
+    // 2. Player -> GM socket relay for MTB single check
+    const socketListeners: Array<(payload: any) => Promise<void> | void> = [];
+    const gmUser = { id: "gm-1", isGM: true, active: true };
+    const playerUser = { id: "player-1", isGM: false, active: true };
+    const mockSocket = {
+      on: vi.fn((_event: string, cb: any) => socketListeners.push(cb)),
+      emit: vi.fn((_event: string, payload: any) => {
+        if (payload.action === SOCKET_ACTION_MTB_SINGLE_REQUEST) {
+          const prevUser = (globalThis as any).game.user;
+          (globalThis as any).game.user = gmUser;
+          Promise.all(socketListeners.map((fn) => fn(payload))).finally(() => {
+            (globalThis as any).game.user = prevUser;
+          });
+        } else if (payload.action === SOCKET_ACTION_MTB_SINGLE_RESULT) {
+          for (const fn of socketListeners) fn(payload);
+        }
+      }),
+    };
+    (globalThis as any).foundry = { utils: { randomID: () => "single-req-01" } };
+    (globalThis as any).game.user = playerUser;
+    (globalThis as any).game.socket = mockSocket;
+    attachRollDispatcherSocketListener(true);
+
+    const socketOutcome = await requestSingleCheck(singleReq, mockActor);
+    expect(socketOutcome).toEqual({ total: 18, engine: "mtb" });
+
+    // 3. Epic Rolls 5e path (including cancel)
+    const epicRequestRoll = vi.fn().mockResolvedValueOnce({
+      cancelled: false,
+      results: [{ actor: { uuid: "Actor.creator001" }, value: 21 }],
+    });
+    (globalThis as any).game.user = gmUser;
+    (globalThis as any).game.settings = { get: () => ({ playerRollSaves: "rer" }) };
+    (globalThis as any).ui = {
+      notifications: { warn: vi.fn() },
+      EpicRolls5e: { requestRoll: epicRequestRoll },
+    };
+
+    const rerOutcome = await requestSingleCheck(singleReq, mockActor);
+    expect(rerOutcome).toEqual({ total: 21, engine: "rer" });
+
+    epicRequestRoll.mockResolvedValueOnce({ cancelled: true, results: [] });
+    const cancelled = await requestSingleCheck(singleReq, mockActor);
+    expect(cancelled).toEqual({ total: 0, engine: "rer", cancelled: true });
+
+    // 4. Native fallback for ability & skill
+    (globalThis as any).game.modules = { get: () => ({ active: false }) };
+    const nativeAbility = await requestSingleCheck(singleReq, mockActor);
+    expect(nativeAbility).toEqual({ total: 14, engine: "native" });
+
+    const nativeSkill = await requestSingleCheck(
+      { ...singleReq, kind: "skill", key: "inv" },
+      mockActor
+    );
+    expect(nativeSkill).toEqual({ total: 15, engine: "native" });
   });
 });

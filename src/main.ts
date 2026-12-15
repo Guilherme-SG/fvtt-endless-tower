@@ -58,7 +58,14 @@ import {
   registerRollDispatcher,
   getActiveRollEngine,
   requestContestedSkillRoll,
+  requestSingleCheck,
 } from "./features/roll-dispatcher";
+import {
+  registerKnowledgeRevoltFeature,
+  ensureKnowledgeRevoltAssets,
+  summonKnowledgeRevolt,
+  dismissKnowledgeRevolt,
+} from "./features/knowledge-revolt";
 
 Hooks.once("init", () => {
   console.log(`${MODULE_TITLE} | Initializing TypeScript module`);
@@ -79,6 +86,7 @@ Hooks.once("init", () => {
   registerTemporalSynchronyFeature();
   registerDesignSystem();
   registerCombatManeuvers();
+  registerKnowledgeRevoltFeature();
 });
 
 Hooks.once("ready", () => {
@@ -102,6 +110,10 @@ Hooks.once("ready", () => {
       toggleRollSystem: () => CriticalEncounterManager.getInstance().toggleRollSystem(),
       getActiveRollEngine,
       requestContestedSkillRoll,
+      requestSingleCheck,
+      summonKnowledgeRevolt,
+      dismissKnowledgeRevolt,
+      ensureKnowledgeRevoltAssets,
       abracadoDestino: AbracadoDestinoManager.getInstance(),
       checkSolitude,
       ensureIsolationEffect,

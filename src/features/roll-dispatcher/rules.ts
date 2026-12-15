@@ -43,6 +43,62 @@ export interface ContestedRollOutcome {
   cancelled?: boolean;
 }
 
+export type SingleCheckKind = "ability" | "skill";
+
+export interface SingleCheckRequest {
+  actorUuid: string;
+  tokenId: string;
+  kind: SingleCheckKind;
+  key: string;
+  dc?: number;
+  advantage?: boolean;
+  disadvantage?: boolean;
+  rollMode: FoundryRollMode | string;
+  flavor?: string;
+}
+
+export interface SingleCheckOutcome {
+  total: number;
+  engine: ConfiguredRollEngine;
+  cancelled?: boolean;
+}
+
+export interface MonksSingleRollPayload {
+  tokens: Array<{
+    id: string;
+    advantage?: boolean;
+    disadvantage?: boolean;
+  }>;
+  options: {
+    request: Array<{ type: SingleCheckKind; key: string }>;
+    dc?: number;
+    showdc: boolean;
+    silent: true;
+    fastForward: false;
+    rollMode: MonksRollMode;
+    flavor?: string;
+  };
+}
+
+export interface EpicRollsSinglePayload {
+  actors: string[];
+  type: string;
+  options: {
+    formula: string;
+    DC: number;
+    showDC: boolean;
+    blindRoll: boolean;
+    autoColor: boolean;
+    showRollResults: boolean;
+    noMessage: boolean;
+    rollSettings: Array<{
+      uuid: string;
+      advantage?: boolean;
+      disadvantage?: boolean;
+    }>;
+  };
+}
+
 export interface MonksContestedEntryRequest {
   token: string;
   request: string;
@@ -264,4 +320,83 @@ export function extractSkillRollTotal(rollResult: any): number {
   const firstRoll = Array.isArray(rollResult) ? rollResult[0] : rollResult;
   const total = Number(firstRoll?.total);
   return Number.isNaN(total) ? 0 : total;
+}
+
+/**
+ * Builds the parameter bundle expected by MonksTokenBar.requestRoll for a single ability or skill check.
+ */
+export function buildMonksSingleCheckPayload(req: SingleCheckRequest): MonksSingleRollPayload {
+  const hasDc = typeof req.dc === "number" && Number.isFinite(req.dc) && req.dc > 0;
+  return {
+    tokens: [
+      {
+        id: req.tokenId,
+        advantage: Boolean(req.advantage),
+        disadvantage: Boolean(req.disadvantage),
+      },
+    ],
+    options: {
+      request: [{ type: req.kind, key: req.key }],
+      ...(hasDc ? { dc: req.dc } : {}),
+      showdc: hasDc,
+      silent: true,
+      fastForward: false,
+      rollMode: mapFoundryRollModeToMonks(req.rollMode),
+      flavor: req.flavor,
+    },
+  };
+}
+
+/**
+ * Builds the parameter payload expected by EpicRolls5e.requestRoll for a single ability or skill check.
+ */
+export function buildEpicRollsSingleCheckPayload(req: SingleCheckRequest): EpicRollsSinglePayload {
+  const hasDc = typeof req.dc === "number" && Number.isFinite(req.dc) && req.dc > 0;
+  return {
+    actors: [req.actorUuid],
+    type: `${req.kind}.${req.key}`,
+    options: {
+      formula: "",
+      DC: hasDc ? Number(req.dc) : 0,
+      showDC: hasDc,
+      blindRoll: isBlindOrPrivateRollMode(req.rollMode),
+      autoColor: true,
+      showRollResults: true,
+      noMessage: false,
+      rollSettings: [
+        {
+          uuid: req.actorUuid,
+          advantage: req.advantage,
+          disadvantage: req.disadvantage,
+        },
+      ],
+    },
+  };
+}
+
+/**
+ * Extracts a single token's numeric total from a Monk's Token Bar callback tokenresults array.
+ */
+export function extractMonksSingleTotal(
+  tokenResults: any[] | null | undefined,
+  tokenId: string
+): number | null {
+  if (!Array.isArray(tokenResults) || tokenResults.length === 0) return null;
+  const entry = tokenResults.find((item) => matchesMonksTokenEntry(item, tokenId)) ?? tokenResults[0];
+  const total = entry?.roll?.total;
+  return typeof total === "number" && !Number.isNaN(total) ? total : null;
+}
+
+/**
+ * Extracts a single actor's numeric total from an Epic Rolls 5e results array.
+ */
+export function extractEpicRollsSingleTotal(
+  results: any[] | null | undefined,
+  actorUuid: string
+): number | null {
+  if (!Array.isArray(results) || results.length === 0) return null;
+  const match = results.find((r: any) => r?.actor?.uuid === actorUuid) ?? results[0];
+  if (!match) return null;
+  const total = Number(match.value ?? match.roll?.total);
+  return Number.isNaN(total) ? null : total;
 }

@@ -5,9 +5,20 @@
   "domains": [],
   "clientRequest": "Lets implement a generic feature to do disarm/shove/grapple automation. The 3 actions are manovers that all creatures can do and are based on Athletics vs Athletics or Acrobatics. The workflow must be: - Attacker select a target - Attacker uses the feature - Owner of attacker and attacked get prompt to roll check (The attacked chooses what they'll roll, Allows all kind of visibility, Can use other modules already provided)",
   "review": {
-    "summary": "Sincronizacao semantica apos introducao de midi-roll-system-unification (ADR-002) e P-013. Documentos historicos de combat-maneuvers permanecem preservados (preservacao.md); a substituicao do acoplamento exclusivo ao Epic Rolls 5e por despacho dinamico via Midi-QoL esta formalizada em .spec/features/midi-roll-system-unification/adr.md e aprovada pelo cliente.",
-    "reviewer": "antigravity-execution-session-4009c53a",
+    "summary": "Sincronizacao semantica apos adicao aditiva de knowledge-revolt (ADR-003). Documentos historicos de combat-maneuvers permanecem preservados intactos; o compartilhamento de src/main.ts e estritamente aditivo e aprovado pelo cliente.",
+    "reviewer": "antigravity-session-4a2a77c4",
     "conflicts": [
+      {
+        "id": "impacto:knowledge-revolt",
+        "automatic": true,
+        "feature": "knowledge-revolt",
+        "summary": "A mudança interfere no domínio da feature knowledge-revolt.",
+        "files": [
+          "src/main.ts"
+        ],
+        "domains": [],
+        "rule": ".spec/features/knowledge-revolt/prd.md"
+      },
       {
         "id": "impacto:midi-roll-system-unification",
         "automatic": true,
@@ -24,9 +35,9 @@
         "rule": ".spec/features/midi-roll-system-unification/prd.md"
       }
     ],
-    "fingerprint": "1a35ce982d5d84ac462add8d9dcfe6519a4768d3a1fa9afb8d92ad887f6331d1",
-    "ownFingerprint": "b2d2ddca7271596f4b59ed6c4b9c54d3a98458e2a5a1a24c56b44d21ff384969",
-    "reviewedAt": "2026-12-03T21:16:55.361Z",
+    "fingerprint": "78abe4116ee57b2445f9180c3f7e455e84d63204676e7930b2544cbdd18cb486",
+    "ownFingerprint": "e816a971eb7bb5fe8c7a40349015b0ef58bd6e4b713e069cedd635e58ed166c7",
+    "reviewedAt": "2026-12-14T20:41:27.364Z",
     "documents": [
       ".spec/features/combat-maneuvers/prd.md",
       ".spec/features/combat-maneuvers/adr.md",
@@ -40,6 +51,12 @@
       ".spec/features/endless-tower-design-system/spec.md",
       ".spec/features/endless-tower-design-system/tasks.md",
       ".spec/features/endless-tower-design-system/research.md",
+      ".spec/features/knowledge-revolt/prd.md",
+      ".spec/features/knowledge-revolt/adr.md",
+      ".spec/features/knowledge-revolt/design.md",
+      ".spec/features/knowledge-revolt/spec.md",
+      ".spec/features/knowledge-revolt/tasks.md",
+      ".spec/features/knowledge-revolt/research.md",
       ".spec/features/midi-roll-system-unification/prd.md",
       ".spec/features/midi-roll-system-unification/adr.md",
       ".spec/features/midi-roll-system-unification/design.md",
@@ -80,6 +97,26 @@
       "ownFingerprint": "b2d2ddca7271596f4b59ed6c4b9c54d3a98458e2a5a1a24c56b44d21ff384969",
       "conflictFingerprint": "9c33174abc17f69c0e95f4edd1b480f5b4e88002017a833fb2aea21aa27fffb4",
       "answeredAt": "2026-12-03T21:16:55.668Z"
+    },
+    {
+      "conflictId": "impacto:knowledge-revolt",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Prosseguir com todas as extensões aditivas preservando 100% os contratos e documentos anteriores (roll-dispatcher, design-system e main.ts).",
+      "source": "ask_question em 2026-12-14",
+      "fingerprint": "78abe4116ee57b2445f9180c3f7e455e84d63204676e7930b2544cbdd18cb486",
+      "ownFingerprint": "e816a971eb7bb5fe8c7a40349015b0ef58bd6e4b713e069cedd635e58ed166c7",
+      "conflictFingerprint": "3e297470e8b8202ecb16acd1c490d23ed7d1a4696f7981de85c10f91019d91b0",
+      "answeredAt": "2026-12-14T20:41:27.602Z"
+    },
+    {
+      "conflictId": "impacto:midi-roll-system-unification",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Preservar docs antigos, criar nova spec (--grande) + Princípio P-013 na Constituição; (Recommended) Manter diálogo de escolha do defensor (Atletismo vs Acrobacia) e enviar card contestado pronto no chat (silent: true)",
+      "source": "ask_question Q1 & Q2 em 2026-12-03",
+      "fingerprint": "78abe4116ee57b2445f9180c3f7e455e84d63204676e7930b2544cbdd18cb486",
+      "ownFingerprint": "e816a971eb7bb5fe8c7a40349015b0ef58bd6e4b713e069cedd635e58ed166c7",
+      "conflictFingerprint": "9c33174abc17f69c0e95f4edd1b480f5b4e88002017a833fb2aea21aa27fffb4",
+      "answeredAt": "2026-12-14T20:41:27.813Z"
     }
   ]
 }

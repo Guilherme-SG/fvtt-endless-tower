@@ -5,6 +5,8 @@ export {
   getActiveRollEngine,
   requestContestedSkillRoll,
   executeNativeContestedSkillRoll,
+  requestSingleCheck,
+  executeNativeSingleCheck,
   type ContestedRollActors,
 } from "./adapter";
 export {
@@ -13,8 +15,12 @@ export {
   isBlindOrPrivateRollMode,
   buildMonksContestedPayload,
   buildEpicRollsContestedPayload,
+  buildMonksSingleCheckPayload,
+  buildEpicRollsSingleCheckPayload,
   extractMonksContestedTotals,
   extractEpicRollsContestedTotals,
+  extractMonksSingleTotal,
+  extractEpicRollsSingleTotal,
   extractSkillRollTotal,
   type ConfiguredRollEngine,
   type FoundryRollMode,
@@ -23,9 +29,14 @@ export {
   type ResolvedRollEngine,
   type ContestedSkillRequest,
   type ContestedRollOutcome,
+  type SingleCheckKind,
+  type SingleCheckRequest,
+  type SingleCheckOutcome,
   type MonksContestedEntryRequest,
   type MonksContestedPayload,
+  type MonksSingleRollPayload,
   type EpicRollsContestedPayload,
+  type EpicRollsSinglePayload,
 } from "./rules";
 export {
   MIDI_QOL_MODULE_ID,
@@ -34,6 +45,8 @@ export {
   EPIC_ROLLS_MODULE_ID,
   SOCKET_ACTION_MTB_CONTESTED_REQUEST,
   SOCKET_ACTION_MTB_CONTESTED_RESULT,
+  SOCKET_ACTION_MTB_SINGLE_REQUEST,
+  SOCKET_ACTION_MTB_SINGLE_RESULT,
   CONTESTED_ROLL_TIMEOUT_MS,
   UI_TEXT,
 } from "./config";

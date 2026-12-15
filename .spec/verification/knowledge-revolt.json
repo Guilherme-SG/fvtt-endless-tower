@@ -1,0 +1,81 @@
+{
+  "feature": "knowledge-revolt",
+  "timestamp": "2026-12-14T20:42:11.319Z",
+  "gitRev": "2a064ce",
+  "command": "npx vitest run --reporter=json --outputFile=.spec/verification/raw.json",
+  "reporter": "vitest-json",
+  "exitCode": 0,
+  "testsParsed": 84,
+  "results": {
+    "AC-038": {
+      "status": "pass",
+      "testName": "Knowledge Revolt (Revolta do Conhecimento) AC-038: Computes Profile A scaled stats (INT offense, WIS defense, Tiny hover 30ft) @spec:AC-038 AC-038: Computes Profile A scaled stats (INT offense, WIS defense, Tiny hover 30ft) @spec:AC-038",
+      "method": "vitest-json"
+    },
+    "AC-039": {
+      "status": "pass",
+      "testName": "Knowledge Revolt (Revolta do Conhecimento) AC-039: Builds D&D 5e v5 actor payload and 3 items (1 Force attack + 2 zero-damage tactical features) @spec:AC-039 AC-039: Builds D&D 5e v5 actor payload and 3 items (1 Force attack + 2 zero-damage tactical features) @spec:AC-039",
+      "method": "vitest-json"
+    },
+    "AC-040": {
+      "status": "pass",
+      "testName": "Knowledge Revolt (Revolta do Conhecimento) AC-040: Finds nearest unoccupied grid cell and places initiative immediately after creator @spec:AC-040 AC-040: Finds nearest unoccupied grid cell and places initiative immediately after creator @spec:AC-040",
+      "method": "vitest-json"
+    },
+    "AC-041": {
+      "status": "pass",
+      "testName": "Knowledge Revolt (Revolta do Conhecimento) AC-041: Enforces Revealing Whispers strictly once per round globally and evaluates dismissal triggers @spec:AC-041 AC-041: Enforces Revealing Whispers strictly once per round globally and evaluates dismissal triggers @spec:AC-041",
+      "method": "vitest-json"
+    },
+    "AC-042": {
+      "status": "pass",
+      "testName": "Knowledge Revolt (Revolta do Conhecimento) AC-042: Idempotently provisions template actor & macro, spawns unlinked scaled token, applies INT disadvantage, and cleans up @spec:AC-042 AC-042: Idempotently provisions template actor & macro, spawns unlinked scaled token, applies INT disadvantage, and cleans up @spec:AC-042",
+      "method": "vitest-json"
+    },
+    "AC-043": {
+      "status": "pass",
+      "testName": "RollDispatcher — Unified Midi-QoL Roll Routing AC-043: Dispatches single ability/skill checks through mtb, rer, and native engines @spec:AC-043 AC-043: Dispatches single ability/skill checks through mtb, rer, and native engines @spec:AC-043",
+      "method": "vitest-json"
+    },
+    "AC-044": {
+      "status": "pass",
+      "testName": "Knowledge Revolt (Revolta do Conhecimento) AC-044: Resolves Mental Challenge dismissal and Study Grappled ally advantage vs enemy GM intel whisper @spec:AC-044 AC-044: Resolves Mental Challenge dismissal and Study Grappled ally advantage vs enemy GM intel whisper @spec:AC-044",
+      "method": "vitest-json"
+    },
+    "AC-045": {
+      "status": "pass",
+      "testName": "Knowledge Revolt (Revolta do Conhecimento) AC-045: Satisfies P-003, P-011, P-013 and P-014 contracts for knowledge-revolt card and files @spec:AC-045 AC-045: Satisfies P-003, P-011, P-013 and P-014 contracts for knowledge-revolt card and files @spec:AC-045",
+      "method": "vitest-json"
+    }
+  },
+  "principles": {
+    "P-003": {
+      "status": "pass",
+      "testName": "Endless Tower Constitution Principles @principle:P-003 enforces Vertical Slices and pure decoupled rules across all features @principle:P-003 enforces Vertical Slices and pure decoupled rules across all features"
+    },
+    "P-004": {
+      "status": "pass",
+      "testName": "Endless Tower Constitution Principles @principle:P-004 visual particle controller provides stop and cleanup listeners @principle:P-004 visual particle controller provides stop and cleanup listeners"
+    },
+    "P-005": {
+      "status": "pass",
+      "testName": "Endless Tower Constitution Principles @principle:P-005 cinematic announcements use edge-to-edge ribbon layout @principle:P-005 cinematic announcements use edge-to-edge ribbon layout"
+    },
+    "P-006": {
+      "status": "pass",
+      "testName": "Endless Tower Constitution Principles @principle:P-006 critical tables follow standardized Design System HTML format and balanced DCs @principle:P-006 critical tables follow standardized Design System HTML format and balanced DCs"
+    },
+    "P-011": {
+      "status": "pass",
+      "testName": "Endless Tower Constitution Principles @principle:P-011 Agentic Design System enforces DTCG sync, WCAG 2.1 contrast, 60-30-10 rule, and anti-nesting contracts @principle:P-011 Agentic Design System enforces DTCG sync, WCAG 2.1 contrast, 60-30-10 rule, and anti-nesting contracts"
+    },
+    "P-013": {
+      "status": "pass",
+      "testName": "Endless Tower Constitution Principles @principle:P-013 restricts direct EpicRolls5e and MonksTokenBar calls to src/features/roll-dispatcher @principle:P-013 restricts direct EpicRolls5e and MonksTokenBar calls to src/features/roll-dispatcher"
+    },
+    "P-014": {
+      "status": "pass",
+      "testName": "Endless Tower Constitution Principles @principle:P-014 enforces canon alignment rule and blocks gm_truth spoiler leaks in player-facing content @principle:P-014 enforces canon alignment rule and blocks gm_truth spoiler leaks in player-facing content"
+    }
+  }
+}

@@ -173,6 +173,7 @@ describe("Endless Tower Constitution Principles", () => {
         ".et-maneuver-card",
         ".et-temporal-chat-card",
         ".et-critical-table-card",
+        ".et-knowledge-revolt-card",
       ])
     );
 

@@ -1368,3 +1368,71 @@ body.et-celestial-active .chat-message:not(.cm-msg) .epic-rolls-chat-recap .epic
   color: inherit !important;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9) !important;
 }
+
+/* --- Knowledge Revolt Chat Card & Table Summon Trigger (P-011 Anti-Box-in-Box) --- */
+.et-knowledge-revolt-card {
+  background: transparent;
+  border: none;
+  padding: 0.5rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.et-knowledge-revolt-card .et-kr-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.et-knowledge-revolt-card .et-kr-title {
+  font-family: var(--et-font-cinematic);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--et-gold-bright);
+}
+
+.et-knowledge-revolt-card .et-kr-subtitle {
+  font-size: 0.78rem;
+  color: var(--et-ivory-muted);
+}
+
+.et-knowledge-revolt-card .et-kr-stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.et-knowledge-revolt-card .et-kr-stat-pill {
+  font-size: 0.75rem;
+  color: var(--et-ivory);
+  background: var(--et-obsidian-well);
+  border: 1px solid var(--et-glass-border-subtle);
+  border-radius: var(--et-radius-xs);
+  padding: 0.15rem 0.45rem;
+}
+
+.et-knowledge-revolt-card .et-kr-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+}
+
+.et-knowledge-revolt-card .et-kr-btn,
+.et-kr-table-summon-row .et-kr-summon-btn {
+  width: 100%;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.et-kr-table-summon-row {
+  margin-top: 0.5rem;
+}
+
+.et-kr-intel-list {
+  margin: 0.35rem 0 0 0;
+  padding-left: 1.1rem;
+  color: var(--et-ivory);
+}

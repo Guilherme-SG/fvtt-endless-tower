@@ -11,12 +11,25 @@
   ],
   "clientRequest": "Let make the design system for this project. The foundry vtt world Endless Tower will have a unified UX/UI under the same system. With this system, all other chats and features will have visual coherence. The desired look is the one we created and called it as celestial chronical. The UI: menu, chat, card, popup, banner, forms, button, fonts, free text, visual/sound effect, everything.",
   "review": {
-    "summary": "Sincronizacao semantica apos adicao de midi-roll-system-unification e P-013. O alternador de rolagens mtb/rer em critical-encounter (AC-007) permanece intacto e passa a governar tambem as disputas contestadas atraves do roll-dispatcher.",
-    "reviewer": "antigravity-execution-session-4009c53a",
-    "conflicts": [],
-    "fingerprint": "91d6c8bc0b20d03968ca8e6b547888bd86f8216834f4379e626edb24c9d5db56",
-    "ownFingerprint": "ae9b72fce5ed25d87e3fcba9cbeb017bce34d0211cf9c8825a35139e185b34b5",
-    "reviewedAt": "2026-12-03T21:16:55.946Z",
+    "summary": "Sincronizacao semantica apos adicao aditiva do contrato .et-knowledge-revolt-card em agentic-tokens.ts e styles/design-system/chat.css (P-011). Todos os tokens W3C DTCG e contratos anteriores permanecem intactos.",
+    "reviewer": "antigravity-session-4a2a77c4",
+    "conflicts": [
+      {
+        "id": "impacto:knowledge-revolt",
+        "automatic": true,
+        "feature": "knowledge-revolt",
+        "summary": "A mudança interfere no domínio da feature knowledge-revolt.",
+        "files": [
+          "src/features/design-system/agentic-tokens.ts",
+          "styles/design-system/chat.css"
+        ],
+        "domains": [],
+        "rule": ".spec/features/knowledge-revolt/prd.md"
+      }
+    ],
+    "fingerprint": "e4f64d682e4b9f87e42128d6e5085bd2c94f6c25a2fd38d4bbb8aeba981b286c",
+    "ownFingerprint": "cf1a11a838c05076f9f6d7ba33ce508c2a600f38371f4410b805716d2c27f847",
+    "reviewedAt": "2026-12-14T20:41:28.036Z",
     "documents": [
       ".spec/features/combat-maneuvers/prd.md",
       ".spec/features/combat-maneuvers/adr.md",
@@ -30,6 +43,12 @@
       ".spec/features/endless-tower-design-system/spec.md",
       ".spec/features/endless-tower-design-system/tasks.md",
       ".spec/features/endless-tower-design-system/research.md",
+      ".spec/features/knowledge-revolt/prd.md",
+      ".spec/features/knowledge-revolt/adr.md",
+      ".spec/features/knowledge-revolt/design.md",
+      ".spec/features/knowledge-revolt/spec.md",
+      ".spec/features/knowledge-revolt/tasks.md",
+      ".spec/features/knowledge-revolt/research.md",
       ".spec/features/midi-roll-system-unification/prd.md",
       ".spec/features/midi-roll-system-unification/adr.md",
       ".spec/features/midi-roll-system-unification/design.md",
@@ -40,5 +59,16 @@
       "onpspec.config.json"
     ]
   },
-  "decisions": []
+  "decisions": [
+    {
+      "conflictId": "impacto:knowledge-revolt",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Prosseguir com todas as extensões aditivas preservando 100% os contratos e documentos anteriores (roll-dispatcher, design-system e main.ts).",
+      "source": "ask_question em 2026-12-14",
+      "fingerprint": "e4f64d682e4b9f87e42128d6e5085bd2c94f6c25a2fd38d4bbb8aeba981b286c",
+      "ownFingerprint": "cf1a11a838c05076f9f6d7ba33ce508c2a600f38371f4410b805716d2c27f847",
+      "conflictFingerprint": "1bebdc76de2c8ca134a3090b73c6ad4b46bc5ea216a306c2e01210412b7662f5",
+      "answeredAt": "2026-12-14T20:41:28.323Z"
+    }
+  ]
 }

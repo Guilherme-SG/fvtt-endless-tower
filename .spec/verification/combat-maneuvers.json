@@ -1,11 +1,11 @@
 {
   "feature": "combat-maneuvers",
-  "timestamp": "2026-12-03T21:17:28.320Z",
-  "gitRev": "7b2c7bf",
+  "timestamp": "2026-12-14T20:42:03.872Z",
+  "gitRev": "2a064ce",
   "command": "npx vitest run --reporter=json --outputFile=.spec/verification/raw.json",
   "reporter": "vitest-json",
   "exitCode": 0,
-  "testsParsed": 75,
+  "testsParsed": 84,
   "results": {
     "AC-021": {
       "status": "pass",
@@ -82,6 +82,10 @@
     "P-013": {
       "status": "pass",
       "testName": "Endless Tower Constitution Principles @principle:P-013 restricts direct EpicRolls5e and MonksTokenBar calls to src/features/roll-dispatcher @principle:P-013 restricts direct EpicRolls5e and MonksTokenBar calls to src/features/roll-dispatcher"
+    },
+    "P-014": {
+      "status": "pass",
+      "testName": "Endless Tower Constitution Principles @principle:P-014 enforces canon alignment rule and blocks gm_truth spoiler leaks in player-facing content @principle:P-014 enforces canon alignment rule and blocks gm_truth spoiler leaks in player-facing content"
     }
   }
 }
