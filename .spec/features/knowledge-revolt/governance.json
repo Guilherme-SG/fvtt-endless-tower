@@ -49,9 +49,9 @@
         "rule": ".spec/features/midi-roll-system-unification/prd.md"
       }
     ],
-    "fingerprint": "5011d5d3a061eaf2daab793f0259e524a7c23fdb54076f149a3e73d4c88a3007",
-    "ownFingerprint": "5cc4afd7be33dd99ef5deab5bbb0ef0a590ed1924a9d41b48f7b5afc5214714a",
-    "reviewedAt": "2026-12-14T20:41:29.310Z",
+    "fingerprint": "497341963ba9943aef2026f9ecd1f75dbea0d657f9ebf042824acba1e59d9810",
+    "ownFingerprint": "52a2be4d110c69fe71fc905bfc50f102d2ec23772eea11f67aaab1bff906df10",
+    "reviewedAt": "2026-12-15T18:25:17.892Z",
     "documents": [
       ".spec/features/combat-maneuvers/prd.md",
       ".spec/features/combat-maneuvers/adr.md",
@@ -141,6 +141,36 @@
       "ownFingerprint": "5cc4afd7be33dd99ef5deab5bbb0ef0a590ed1924a9d41b48f7b5afc5214714a",
       "conflictFingerprint": "d44c06291a6ef097b6f03748a88e7e4f698cca8c4937a30f5d3269be8b51aafa",
       "answeredAt": "2026-12-14T20:41:30.024Z"
+    },
+    {
+      "conflictId": "impacto:combat-maneuvers",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Prosseguir com todas as extensões aditivas preservando 100% os contratos e documentos anteriores (roll-dispatcher, design-system e main.ts).",
+      "source": "ask_question em 2026-12-14",
+      "fingerprint": "497341963ba9943aef2026f9ecd1f75dbea0d657f9ebf042824acba1e59d9810",
+      "ownFingerprint": "52a2be4d110c69fe71fc905bfc50f102d2ec23772eea11f67aaab1bff906df10",
+      "conflictFingerprint": "c2071d7c43ad4d498de01b9d573fc40da947c95d1f7c7552d14256c278f8c2e3",
+      "answeredAt": "2026-12-15T18:25:18.217Z"
+    },
+    {
+      "conflictId": "impacto:endless-tower-design-system",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Prosseguir com todas as extensões aditivas preservando 100% os contratos e documentos anteriores (roll-dispatcher, design-system e main.ts).",
+      "source": "ask_question em 2026-12-14",
+      "fingerprint": "497341963ba9943aef2026f9ecd1f75dbea0d657f9ebf042824acba1e59d9810",
+      "ownFingerprint": "52a2be4d110c69fe71fc905bfc50f102d2ec23772eea11f67aaab1bff906df10",
+      "conflictFingerprint": "93f1c72ce7debf3de63c01384b2aebc7ce728e1d92533e01acbcd3948a1a9c08",
+      "answeredAt": "2026-12-15T18:25:18.493Z"
+    },
+    {
+      "conflictId": "impacto:midi-roll-system-unification",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Prosseguir com todas as extensões aditivas preservando 100% os contratos e documentos anteriores (roll-dispatcher, design-system e main.ts).",
+      "source": "ask_question em 2026-12-14",
+      "fingerprint": "497341963ba9943aef2026f9ecd1f75dbea0d657f9ebf042824acba1e59d9810",
+      "ownFingerprint": "52a2be4d110c69fe71fc905bfc50f102d2ec23772eea11f67aaab1bff906df10",
+      "conflictFingerprint": "d44c06291a6ef097b6f03748a88e7e4f698cca8c4937a30f5d3269be8b51aafa",
+      "answeredAt": "2026-12-15T18:25:18.713Z"
     }
   ]
 }

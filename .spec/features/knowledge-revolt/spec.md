@@ -23,11 +23,11 @@ para que a criatura seja um incômodo tático proporcional e sempre mais fraco q
 - **Quando** o motor de regras puras calcula as estatísticas do constructo (`computeKnowledgeRevoltStats`),
 - **Então** produz nome `"Fragmento Revolto de <Criador>"`, tamanho `"tiny"` (escala `0.5`), deslocamento voo `30` ft com `hover: true` e terrestre `0`, atributos `FOR 4`, `DES 12`, `CON 10`, `INT = máx(8, INT criador)`, `SAB = máx(8, SAB criador)`, `CAR 6`, `CA = 11 + máx(0, mod SAB)`, `PV = máx(8, Nível * 3 + máx(0, mod SAB) * 3)`, proficiência em salvaguarda de `SAB`, ataque `Chicote de Glifos` (`msak`, alcance `15` ft, bônus `máx(2, PB + mod INT)`, dano `(1 + floor(PB / 2))d6 + máx(0, mod INT)` de `force`), CD da reação `8 + PB + máx(0, mod INT)` e CD do desafio mental/estudo `13 + PB`.
 
-#### AC-039 — Construção dos itens D&D 5e v5 com ataque único e 2 features táticas sem dano
+#### AC-039 — Construção dos itens D&D 5e v5 com ataque único, 2 features táticas sem dano e 3 ações de controle na ficha
 
 - **Dado** o bloco calculado de `Fragmento Revolto de <Criador>`,
 - **Quando** o sistema gera a atualização do ator e seus itens embutidos (`buildKnowledgeRevoltActorUpdate` e `buildKnowledgeRevoltItems`),
-- **Então** o ator recebe imunidade a dano `poison` e às condições `poisoned`, `exhaustion`, `petrified`, `paralyzed`, `charmed`, `frightened` (mantendo suscetibilidade a `grappled` e `restrained`), e exatamente 3 itens prontos para Midi-QoL/D&D 5e v5: (1) ação **Chicote de Glifos** (único ataque de dano de Força, 4,5m), (2) passiva **Sussurros Reveladores** (`+1d4` **uma única vez por rodada no total**, apenas no primeiro ataque de qualquer inimigo a até 9m contra o criador enquanto não agarrado/incapacitado) e (3) reação **Repreensão do Instrutor** (sem dano, gatilho em qualquer magia incluindo truques a até 9m, salvaguarda de Sabedoria contra CD escalada por INT para não perder Reações até o início do próximo turno).
+- **Então** o ator recebe imunidade a dano `poison` e às condições `poisoned`, `exhaustion`, `petrified`, `paralyzed`, `charmed`, `frightened` (mantendo suscetibilidade a `grappled` e `restrained`), e 6 itens embutidos prontos para Midi-QoL/D&D 5e v5: (1) ação **Chicote de Glifos** (único ataque de dano de Força, 4,5m), (2) passiva **Sussurros Reveladores** (`+1d4` **uma única vez por rodada no total**), (3) reação **Repreensão do Instrutor** (sem dano, gatilho em qualquer magia incluindo truques a até 9m, salvaguarda de Sabedoria), e os 3 itens de controle acionáveis na ficha (**Desafio Mental**, **Estudar Agarrado** e **Dissipar Fragmento**).
 
 ---
 
@@ -82,6 +82,12 @@ para que a resolução mecânica e narrativa seja fluida e consistente com o res
 - **Dado** um constructo ativo com seu card de chat interativo,
 - **Quando** o criador vence o **Desafio Mental** (`total >= 13 + PB`), ou um agarrador vence o **Estudo Agarrado** (`total >= 13 + PB` com o constructo sob condição `grappled`),
 - **Então** o sucesso no Desafio Mental dissipa o constructo e remove a desvantagem em INT do criador; o sucesso no Estudo Agarrado notifica o Mestre para revelar 1 fragmento de memória/segredo e aplica o bônus tático leve (aliado concede efeito temporário de Vantagem no próximo Desafio Mental do criador, anulando a desvantagem em INT; inimigo recebe em sussurro ao Mestre um resumo tático real do criador contendo espaços de magia, resistências e maior/menor salvaguarda).
+
+#### AC-046 — Card de invocação secreto para o GM e ações de controle persistentes na ficha da criatura
+
+- **Dado** a invocação de um `Fragmento Revolto de <Criador>` durante uma sessão de RPG com muitas mensagens de chat,
+- **Quando** o constructo é invocado e o GM interage diretamente com os itens de controle na ficha do constructo (**Desafio Mental**, **Estudar Agarrado** e **Dissipar Fragmento**),
+- **Então** o card inicial `.et-knowledge-revolt-card` é enviado estritamente como sussurro secreto para os GMs (`whisper: getWhisperRecipients("GM")`), e clicar em qualquer uma das 3 features de controle na ficha intercepta o uso do item e executa a respectiva ação (`handleMentalChallenge`, `handleStudyGrappled` ou `dismissKnowledgeRevolt`) com a mesma fidelidade dos botões do chat.
 
 ---
 

@@ -3,6 +3,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { MODULE_ID } from "../src/constants";
 import {
+  KNOWLEDGE_REVOLT_CONTROL_ITEM_FLAG,
   KNOWLEDGE_REVOLT_INSTANCE_FLAG,
   KNOWLEDGE_REVOLT_INT_DISADV_FLAG,
   KNOWLEDGE_REVOLT_MACRO_FLAG,
@@ -18,7 +19,9 @@ import {
   computeSummonInitiative,
   dismissKnowledgeRevolt,
   ensureKnowledgeRevoltAssets,
+  executeKnowledgeRevoltControlItem,
   findNearestUnoccupiedGridPosition,
+  getKnowledgeRevoltControlAction,
   handleIncomingAttackForWhispers,
   handleMentalChallenge,
   handleStudyGrappled,
@@ -143,9 +146,9 @@ describe("Knowledge Revolt (Revolta do Conhecimento)", () => {
     expect(actorUpdate["system.traits.ci.value"]).not.toContain("restrained");
 
     const items = buildKnowledgeRevoltItems(stats);
-    expect(items).toHaveLength(3);
+    expect(items).toHaveLength(6);
 
-    const [whip, whispers, rebuke] = items;
+    const [whip, whispers, rebuke, ctrlChallenge, ctrlStudy, ctrlDismiss] = items;
     expect(whip.name).toBe(UI_TEXT.attackItemName);
     expect(whip.system.range.value).toBe(15);
     const whipAct = whip.system.activities.etKrGlyphWhip001;
@@ -168,6 +171,12 @@ describe("Knowledge Revolt (Revolta do Conhecimento)", () => {
     expect(rebukeAct.save.ability).toEqual(["wis"]);
     expect(rebukeAct.save.dc.formula).toBe(String(stats.reactionDc));
     expect(rebukeAct.damage.parts).toEqual([]);
+
+    expect(ctrlChallenge.flags[MODULE_ID][KNOWLEDGE_REVOLT_CONTROL_ITEM_FLAG]).toBe(
+      "mental-challenge"
+    );
+    expect(ctrlStudy.flags[MODULE_ID][KNOWLEDGE_REVOLT_CONTROL_ITEM_FLAG]).toBe("study-grappled");
+    expect(ctrlDismiss.flags[MODULE_ID][KNOWLEDGE_REVOLT_CONTROL_ITEM_FLAG]).toBe("dismiss");
   });
 
   it("AC-040: Finds nearest unoccupied grid cell and places initiative immediately after creator @spec:AC-040", () => {
@@ -340,7 +349,10 @@ describe("Knowledge Revolt (Revolta do Conhecimento)", () => {
       user: { id: "gm-1", isGM: true },
       users: { activeGM: { id: "gm-1", isGM: true } },
     };
-    (globalThis as any).ChatMessage = { create: vi.fn().mockResolvedValue({}) };
+    (globalThis as any).ChatMessage = {
+      create: vi.fn().mockResolvedValue({}),
+      getWhisperRecipients: vi.fn(() => [{ id: "gm-1" }]),
+    };
     (globalThis as any).Roll = class {
       total = 3;
       async evaluate() {
@@ -486,7 +498,10 @@ describe("Knowledge Revolt (Revolta do Conhecimento)", () => {
         return macro;
       }),
     };
-    (globalThis as any).ChatMessage = { create: vi.fn().mockResolvedValue({}) };
+    (globalThis as any).ChatMessage = {
+      create: vi.fn().mockResolvedValue({}),
+      getWhisperRecipients: vi.fn(() => [{ id: "gm-1" }]),
+    };
     (globalThis as any).ui = { notifications: { info: vi.fn(), warn: vi.fn(), error: vi.fn() } };
     (globalThis as any).foundry = { utils: { randomID: () => "kr-inst-001" } };
     (globalThis as any).canvas = { scene: mockScene, grid: { size: 100, distance: 5 }, tokens: { controlled: [] } };
@@ -738,5 +753,164 @@ describe("Knowledge Revolt (Revolta do Conhecimento)", () => {
     expect(adapterContent).toContain("requestSingleCheck");
     expect(adapterContent).not.toMatch(/\b(EpicRolls5e|MonksTokenBar)\b/);
     expect(adapterContent).not.toMatch(/\bgame\.combat\b/);
+  });
+
+  it("AC-046: Sends summon card as GM-only whisper and executes all 3 control features from the creature sheet @spec:AC-046", async () => {
+    const creatorEffects = makeMockEffectsCollection();
+    const creatorActor = {
+      id: "creator-1",
+      uuid: "Actor.creator-1",
+      name: "Vaelen",
+      isOwner: true,
+      hasPlayerOwner: true,
+      effects: creatorEffects,
+      system: {
+        details: { level: 5 },
+        attributes: { prof: 3, hp: { value: 30, max: 30 } },
+        abilities: { int: { value: 18 }, wis: { value: 12 } },
+      },
+      rollAbilityCheck: vi.fn().mockResolvedValue([{ total: 10 }]),
+      createEmbeddedDocuments: vi.fn(async (_type: string, docs: any[]) => {
+        const created = docs.map((d, idx) => ({
+          ...d,
+          id: `eff-${creatorEffects.contents.length + idx + 1}`,
+          getFlag: (mod: string, key: string) => d.flags?.[mod]?.[key],
+        }));
+        created.forEach((c) => creatorEffects.push(c));
+        return created;
+      }),
+      deleteEmbeddedDocuments: vi.fn(async (_type: string, ids: string[]) => {
+        creatorEffects.removeByIds(ids);
+        return ids;
+      }),
+    };
+
+    const templateActor = {
+      id: "tmpl-1",
+      name: UI_TEXT.templateActorName,
+      img: "icons/sundries/books/book-embossed-bound-brown.webp",
+      getFlag: (mod: string, key: string) =>
+        mod === MODULE_ID && key === KNOWLEDGE_REVOLT_TEMPLATE_FLAG,
+    };
+    const existingMacro = {
+      id: "macro-1",
+      name: UI_TEXT.macroName,
+      getFlag: (mod: string, key: string) =>
+        mod === MODULE_ID && key === KNOWLEDGE_REVOLT_MACRO_FLAG,
+    };
+
+    const embeddedItems: any[] = [];
+    const sceneTokens: any[] = [
+      { id: "tok-creator", x: 100, y: 100, width: 1, height: 1, disposition: 1, actor: creatorActor },
+    ];
+
+    const mockScene: any = {
+      id: "scene-1",
+      grid: { size: 100, distance: 5 },
+      tokens: {
+        contents: sceneTokens,
+        get: (id: string) => sceneTokens.find((t) => t.id === id) ?? null,
+      },
+      createEmbeddedDocuments: vi.fn(async (_type: string, docs: any[]) => {
+        const created = docs.map((d) => {
+          const tokenDoc: any = {
+            ...d,
+            id: "tok-kr-sheet",
+            parent: mockScene,
+            getFlag: (mod: string, key: string) => d.flags?.[mod]?.[key],
+            actor: {
+              id: "synth-kr-sheet",
+              statuses: new Set(["grappled"]),
+              items: { contents: embeddedItems },
+              update: vi.fn().mockResolvedValue({}),
+              deleteEmbeddedDocuments: vi.fn(),
+              createEmbeddedDocuments: vi.fn(async (_t: string, items: any[]) => {
+                for (const item of items) {
+                  embeddedItems.push({
+                    ...item,
+                    actor: tokenDoc.actor,
+                    getFlag: (mod: string, key: string) => item.flags?.[mod]?.[key],
+                  });
+                }
+                return embeddedItems;
+              }),
+            },
+          };
+          tokenDoc.actor.token = tokenDoc;
+          sceneTokens.push(tokenDoc);
+          return tokenDoc;
+        });
+        return created;
+      }),
+      deleteEmbeddedDocuments: vi.fn().mockResolvedValue(["tok-kr-sheet"]),
+    };
+
+    const chatCalls: any[] = [];
+    (globalThis as any).ChatMessage = {
+      create: vi.fn(async (payload: any) => {
+        chatCalls.push(payload);
+        return payload;
+      }),
+      getWhisperRecipients: vi.fn(() => [{ id: "gm-1" }]),
+    };
+    (globalThis as any).ui = { notifications: { info: vi.fn(), warn: vi.fn(), error: vi.fn() } };
+    (globalThis as any).foundry = { utils: { randomID: () => "kr-sheet-001" } };
+    (globalThis as any).canvas = { scene: mockScene, grid: { size: 100, distance: 5 }, tokens: { controlled: [] } };
+    (globalThis as any).game = {
+      user: { id: "gm-1", isGM: true, targets: new Set() },
+      users: { activeGM: { id: "gm-1", isGM: true }, contents: [{ id: "gm-1", isGM: true }] },
+      modules: { get: () => ({ active: false }) },
+      settings: { get: () => "publicroll" },
+      actors: {
+        contents: [creatorActor, templateActor],
+        get: (id: string) => (id === "creator-1" ? creatorActor : null),
+      },
+      macros: { contents: [existingMacro] },
+      scenes: { contents: [mockScene], get: () => mockScene },
+    };
+
+    await summonKnowledgeRevolt({ creatorToken: sceneTokens[0], scene: mockScene, interactive: false });
+
+    // 1. Summon card is whispered strictly to GMs
+    expect(chatCalls.length).toBeGreaterThanOrEqual(1);
+    expect(chatCalls[0].content).toContain("et-knowledge-revolt-card");
+    expect(chatCalls[0].whisper).toEqual([{ id: "gm-1" }]);
+
+    // 2. All 3 control items exist on the creature sheet and are recognized
+    const challengeItem = embeddedItems.find(
+      (i) => getKnowledgeRevoltControlAction(i) === "mental-challenge"
+    );
+    const studyItem = embeddedItems.find(
+      (i) => getKnowledgeRevoltControlAction(i) === "study-grappled"
+    );
+    const dismissItem = embeddedItems.find((i) => getKnowledgeRevoltControlAction(i) === "dismiss");
+    expect(challengeItem).toBeDefined();
+    expect(studyItem).toBeDefined();
+    expect(dismissItem).toBeDefined();
+
+    // 3. Clicking Mental Challenge on sheet triggers INT check
+    expect(await executeKnowledgeRevoltControlItem(challengeItem)).toBe(true);
+    expect(creatorActor.rollAbilityCheck).toHaveBeenCalledTimes(1);
+
+    // 4. Clicking Study Grappled on sheet triggers Investigation check for the grappler
+    const allyToken = {
+      id: "tok-ally",
+      disposition: 1,
+      actor: {
+        id: "ally-1",
+        uuid: "Actor.ally-1",
+        name: "Bram",
+        isOwner: true,
+        hasPlayerOwner: true,
+        rollSkill: vi.fn().mockResolvedValue([{ total: 18 }]),
+      },
+    };
+    expect(await executeKnowledgeRevoltControlItem(studyItem, allyToken)).toBe(true);
+    expect(allyToken.actor.rollSkill).toHaveBeenCalledTimes(1);
+
+    // 5. Clicking Dismiss on sheet dismisses the construct and cleans up creator effects
+    expect(await executeKnowledgeRevoltControlItem(dismissItem)).toBe(true);
+    expect(mockScene.deleteEmbeddedDocuments).toHaveBeenCalledWith("Token", ["tok-kr-sheet"]);
+    expect(creatorEffects.contents).toHaveLength(0);
   });
 });

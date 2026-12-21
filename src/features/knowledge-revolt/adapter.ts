@@ -9,6 +9,7 @@ import {
   DEFAULT_STUDY_ADV_ICON,
   DEFAULT_SUMMON_SOUND,
   DEFAULT_TEMPLATE_ACTOR_IMG,
+  KNOWLEDGE_REVOLT_CONTROL_ITEM_FLAG,
   KNOWLEDGE_REVOLT_INSTANCE_FLAG,
   KNOWLEDGE_REVOLT_INT_DISADV_FLAG,
   KNOWLEDGE_REVOLT_MACRO_COMMAND,
@@ -35,6 +36,7 @@ import {
   type CreatorSnapshot,
   type CreatorTacticalIntelInput,
   type DismissalReason,
+  type KnowledgeRevoltControlAction,
   type KnowledgeRevoltStats,
   type OccupiedTokenRect,
 } from "./rules";
@@ -71,7 +73,35 @@ export interface KnowledgeRevoltReference {
 }
 
 const dismissedInstances = new Set<string>();
+const recentControlExecutions = new Map<string, number>();
+const CONTROL_DEBOUNCE_MS = 400;
 let clickListenerRegistered = false;
+
+function getGmWhisperRecipients(): any[] {
+  if (typeof (ChatMessage as any)?.getWhisperRecipients === "function") {
+    return (ChatMessage as any).getWhisperRecipients("GM");
+  }
+  const users = (game.users as any)?.contents ?? [];
+  return users.filter((u: any) => Boolean(u?.isGM)).map((u: any) => u.id);
+}
+
+/**
+ * Resolves the Knowledge Revolt control action type from an embedded item's flag or identifier.
+ */
+export function getKnowledgeRevoltControlAction(item: any): KnowledgeRevoltControlAction | null {
+  if (!item) return null;
+  const flag =
+    item.getFlag?.(MODULE_ID, KNOWLEDGE_REVOLT_CONTROL_ITEM_FLAG) ??
+    item.flags?.[MODULE_ID]?.[KNOWLEDGE_REVOLT_CONTROL_ITEM_FLAG];
+  if (flag === "mental-challenge" || flag === "study-grappled" || flag === "dismiss") {
+    return flag;
+  }
+  const identifier = item.system?.identifier;
+  if (identifier === "knowledge-revolt-mental-challenge") return "mental-challenge";
+  if (identifier === "knowledge-revolt-study-grappled") return "study-grappled";
+  if (identifier === "knowledge-revolt-dismiss") return "dismiss";
+  return null;
+}
 
 function generateId(): string {
   return (
@@ -695,6 +725,7 @@ export async function summonKnowledgeRevolt(
     await ChatMessage.create({
       content: buildKnowledgeRevoltCardHtml(stats, instanceId, scene.id ?? "", tokenDoc.id ?? ""),
       speaker: { alias: UI_TEXT.speakerAlias },
+      whisper: getGmWhisperRecipients(),
     });
   }
 
@@ -833,6 +864,61 @@ export async function handleMentalChallenge(
   return { success, total: outcome.total };
 }
 
+async function promptStudierTokenSelection(
+  scene: any,
+  constructTokenId: string
+): Promise<any | null> {
+  const candidates = getSceneTokens(scene).filter(
+    (t: any) => t?.id !== constructTokenId && t?.actor && !getInstanceMetaFromToken(t)
+  );
+  if (candidates.length === 0) return null;
+  if (typeof (globalThis as any).Dialog === "undefined") {
+    return candidates[0];
+  }
+
+  const optionsHtml = candidates
+    .map((t: any) => `<option value="${t.id}">${t.name || t.actor?.name || t.id}</option>`)
+    .join("");
+
+  return new Promise<any | null>((resolve) => {
+    let settled = false;
+    const finish = (val: any | null) => {
+      if (settled) return;
+      settled = true;
+      resolve(val);
+    };
+
+    new (globalThis as any).Dialog({
+      title: UI_TEXT.dialogSelectStudierTitle,
+      content: `
+        <form class="et-dialog">
+          <div class="form-group">
+            <label>${UI_TEXT.dialogSelectStudierLabel}</label>
+            <select name="studierTokenId" class="et-select">${optionsHtml}</select>
+          </div>
+        </form>
+      `,
+      buttons: {
+        study: {
+          label: UI_TEXT.dialogStudyConfirmBtn,
+          callback: (html: any) => {
+            const root: HTMLElement = html instanceof HTMLElement ? html : html?.[0];
+            const select = root?.querySelector<HTMLSelectElement>('select[name="studierTokenId"]');
+            const tokenId = select?.value;
+            finish(candidates.find((t: any) => t.id === tokenId) ?? candidates[0]);
+          },
+        },
+        cancel: {
+          label: UI_TEXT.dialogCancelBtn,
+          callback: () => finish(null),
+        },
+      },
+      default: "study",
+      close: () => finish(null),
+    }).render(true);
+  });
+}
+
 /**
  * Handles the Bonus Action Investigation check (CD 13 + PB) when studying a grappled construct.
  */
@@ -853,7 +939,19 @@ export async function handleStudyGrappled(
   }
 
   const controlled = (canvas as any)?.tokens?.controlled ?? [];
-  const rawStudier = explicitStudierToken ?? controlled[0] ?? null;
+  const nonConstructControlled = controlled.find(
+    (t: any) => (t?.document?.id ?? t?.id) !== found.tokenDoc?.id
+  );
+  const targets = (game.user as any)?.targets ? Array.from((game.user as any).targets) : [];
+  const nonConstructTarget: any = targets.find(
+    (t: any) => (t?.document?.id ?? t?.id) !== found.tokenDoc?.id
+  );
+
+  let rawStudier = explicitStudierToken ?? nonConstructControlled ?? nonConstructTarget ?? null;
+  if (!rawStudier && (game.user as any)?.isGM) {
+    rawStudier = await promptStudierTokenSelection(found.scene, found.tokenDoc?.id ?? "");
+  }
+
   const studierDoc = rawStudier?.document ?? rawStudier;
   const studierActor = studierDoc?.actor ?? null;
 
@@ -924,17 +1022,13 @@ export async function handleStudyGrappled(
         const intelHtml = creatorActor
           ? buildCreatorTacticalIntelSummary(extractCreatorTacticalIntel(creatorActor))
           : "";
-        const gmRecipients =
-          typeof (ChatMessage as any).getWhisperRecipients === "function"
-            ? (ChatMessage as any).getWhisperRecipients("GM")
-            : [];
         await ChatMessage.create({
           content: `<div class="et-knowledge-revolt-card"><p>${UI_TEXT.studyEnemyIntelWhisperHeader(
             studierActor.name,
             found.meta.stats.creatorName
           )}</p>${intelHtml}</div>`,
           speaker: { alias: UI_TEXT.speakerAlias },
-          whisper: gmRecipients,
+          whisper: getGmWhisperRecipients(),
         });
       }
     }
@@ -1165,10 +1259,62 @@ function registerSettings(): void {
 }
 
 /**
- * Resets internal dismissal cache (intended for automated tests).
+ * Executes a construct control feature clicked directly from the creature's NPC sheet or HUD.
+ */
+export async function executeKnowledgeRevoltControlItem(
+  item: any,
+  explicitStudierToken?: any
+): Promise<boolean> {
+  const action = getKnowledgeRevoltControlAction(item);
+  if (!action) return false;
+
+  const tokenDoc = item?.actor?.token ?? null;
+  const meta = getInstanceMetaFromToken(tokenDoc);
+  if (!meta) {
+    (ui as any)?.notifications?.info(UI_TEXT.alreadyDismissedInfo);
+    return false;
+  }
+
+  const dedupeKey = `${meta.instanceId}:${action}`;
+  const now = Date.now();
+  const lastRun = recentControlExecutions.get(dedupeKey) ?? 0;
+  if (now - lastRun < CONTROL_DEBOUNCE_MS) {
+    return true;
+  }
+  recentControlExecutions.set(dedupeKey, now);
+
+  const ref: KnowledgeRevoltReference = {
+    instanceId: meta.instanceId,
+    sceneId: tokenDoc?.parent?.id ?? (canvas as any)?.scene?.id,
+    tokenId: tokenDoc?.id,
+    creatorActorId: meta.creatorActorId,
+  };
+
+  if (action === "mental-challenge") {
+    await handleMentalChallenge(ref);
+    return true;
+  }
+  if (action === "study-grappled") {
+    await handleStudyGrappled(ref, explicitStudierToken);
+    return true;
+  }
+  if (action === "dismiss") {
+    if (!(game.user as any)?.isGM) {
+      (ui as any)?.notifications?.warn(UI_TEXT.gmOnlyWarn);
+      return false;
+    }
+    await dismissKnowledgeRevolt(ref, "manual");
+    return true;
+  }
+  return false;
+}
+
+/**
+ * Resets internal dismissal and debounce caches (intended for automated tests).
  */
 export function resetKnowledgeRevoltState(): void {
   dismissedInstances.clear();
+  recentControlExecutions.clear();
 }
 
 /**
@@ -1183,6 +1329,27 @@ export function registerKnowledgeRevoltFeature(): void {
   Hooks.once("ready", async () => {
     if (isPrimaryActiveGm()) {
       await ensureKnowledgeRevoltAssets();
+    }
+  });
+
+  (Hooks as any).on("dnd5e.preUseItem", (item: any) => {
+    if (getKnowledgeRevoltControlAction(item)) {
+      void executeKnowledgeRevoltControlItem(item);
+      return false;
+    }
+  });
+
+  (Hooks as any).on("dnd5e.preUseActivity", (activity: any) => {
+    if (getKnowledgeRevoltControlAction(activity?.item)) {
+      void executeKnowledgeRevoltControlItem(activity.item);
+      return false;
+    }
+  });
+
+  (Hooks as any).on("midi-qol.preItemRoll", (workflow: any) => {
+    if (getKnowledgeRevoltControlAction(workflow?.item)) {
+      void executeKnowledgeRevoltControlItem(workflow.item);
+      return false;
     }
   });
 

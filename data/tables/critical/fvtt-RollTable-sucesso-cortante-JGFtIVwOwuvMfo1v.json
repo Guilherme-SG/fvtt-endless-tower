@@ -104,7 +104,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · CORTANTE</span></div><p class=\"et-card-lore\">A lâmina abre o abdômen do alvo, causando pânico.</p><div class=\"et-card-mechanic\"><p>O alvo sofre <strong>1 acúmulo de Sangramento</strong> e deve realizar uma [[/save wis dc=15]] (CD 13 + PB). Em uma <strong>falha</strong>, fica <strong>&amp;Reference[frightened] por você</strong> enquanto o sangramento causado por este efeito durar (podendo repetir a salvaguarda no fim de cada turno para encerrar o medo); em um <strong>sucesso</strong>, fica &amp;Reference[frightened] apenas até o fim do próximo turno dele. Enquanto estiver amedrontado por este efeito, seu <strong>deslocamento torna-se 0</strong> (ele fica paralisado de pavor e não consegue se mover).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/mBdB1HtR_oAAAAAd/kony2012-psychicpebbles.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · CORTANTE</span></div><p class=\"et-card-lore\">A lâmina abre o abdômen do alvo, causando pânico.</p><div class=\"et-card-mechanic\"><p>O alvo sofre <strong>1 acúmulo de Sangramento</strong> e deve realizar uma [[/save wis]] (CD 13 + PB). Em uma <strong>falha</strong>, fica <strong>&amp;Reference[frightened] por você</strong> enquanto o sangramento causado por este efeito durar (podendo repetir a salvaguarda no fim de cada turno para encerrar o medo); em um <strong>sucesso</strong>, fica &amp;Reference[frightened] apenas até o fim do próximo turno dele. Enquanto estiver amedrontado por este efeito, seu <strong>deslocamento torna-se 0</strong> (ele fica paralisado de pavor e não consegue se mover).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/mBdB1HtR_oAAAAAd/kony2012-psychicpebbles.gif\" /></div></div>",
       "name": "Abrir o Bucho",
       "documentUuid": null
     },
@@ -130,7 +130,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · CORTANTE</span></div><p class=\"et-card-lore\">O sangue do alvo jorra, inspirando medo nos inimigos.</p><div class=\"et-card-mechanic\"><p>Inimigos em até <strong>30 ft</strong> de você devem fazer uma [[/save wis dc=15]] (CD 13 + PB). Quem falhar fica <strong>&amp;Reference[frightened] por você</strong> até o fim do combate (podendo repetir a salvaguarda no final de cada turno para encerrar a condição). Além disso, quem falhar por 5 ou mais recua involuntariamente <strong>5 ft</strong> para cada 5 pontos de diferença (<strong>este movimento não provoca ataques de oportunidade</strong>).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/ChFXIbaBugYAAAAC/stone-cold-steve-austin-bloody.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · CORTANTE</span></div><p class=\"et-card-lore\">O sangue do alvo jorra, inspirando medo nos inimigos.</p><div class=\"et-card-mechanic\"><p>Inimigos em até <strong>30 ft</strong> de você devem fazer uma [[/save wis]] (CD 13 + PB). Quem falhar fica <strong>&amp;Reference[frightened] por você</strong> até o fim do combate (podendo repetir a salvaguarda no final de cada turno para encerrar a condição). Além disso, quem falhar por 5 ou mais recua involuntariamente <strong>5 ft</strong> para cada 5 pontos de diferença (<strong>este movimento não provoca ataques de oportunidade</strong>).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/ChFXIbaBugYAAAAC/stone-cold-steve-austin-bloody.gif\" /></div></div>",
       "name": "Sujo de Sangue",
       "documentUuid": null
     },
@@ -182,7 +182,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · CORTANTE</span></div><p class=\"et-card-lore\">A lâmina corta profundamente no braço do alvo, incapacitando-o.</p><div class=\"et-card-mechanic\"><p>O alvo deve realizar uma [[/save con dc=15]] (CD 13 + PB). Em uma <strong>falha</strong>, ele <strong>solta o item</strong> que estiver segurando e não pode usar o braço afetado até receber <strong>5 ou mais pontos de vida de cura</strong> de uma única fonte ou até o fim do combate; em um <strong>sucesso</strong>, mantém o item, mas sofre desvantagem no próximo ataque com aquele braço.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/BTEi4nK9dMMAAAAd/big-daddy-head-nod.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · CORTANTE</span></div><p class=\"et-card-lore\">A lâmina corta profundamente no braço do alvo, incapacitando-o.</p><div class=\"et-card-mechanic\"><p>O alvo deve realizar uma [[/save con]] (CD 13 + PB). Em uma <strong>falha</strong>, ele <strong>solta o item</strong> que estiver segurando e não pode usar o braço afetado até receber <strong>5 ou mais pontos de vida de cura</strong> de uma única fonte ou até o fim do combate; em um <strong>sucesso</strong>, mantém o item, mas sofre desvantagem no próximo ataque com aquele braço.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/BTEi4nK9dMMAAAAd/big-daddy-head-nod.gif\" /></div></div>",
       "name": "Braço Dilacerado",
       "documentUuid": null
     },
@@ -202,13 +202,13 @@
         "systemId": null,
         "systemVersion": null,
         "createdTime": null,
-        "modifiedTime": 1790209135334,
+        "modifiedTime": 1797280665184,
         "lastModifiedBy": "Xlx5XgXv68kjaoEi",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · CORTANTE</span></div><p class=\"et-card-lore\">A precisão impecável do golpe enche seu peito de adrenalina e firmeza renovada.</p><div class=\"et-card-mechanic\"><p>Você ganha <strong>2d4+2 pontos de vida temporários</strong>.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/WieOeCMdmSEAAAAC/demon-slayer-kimetsu-no-yaiba.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · CORTANTE</span></div><p class=\"et-card-lore\">A precisão impecável do golpe enche seu peito de adrenalina e firmeza renovada.</p><div class=\"et-card-mechanic\"><p>Você ganha [[/heal formula=2d4+2 type=temphp average]]<strong> pontos de vida temporários</strong>.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/WieOeCMdmSEAAAAC/demon-slayer-kimetsu-no-yaiba.gif\" /></div></div>",
       "name": "Corte Revigorante",
       "documentUuid": null
     },
@@ -228,13 +228,13 @@
         "systemId": null,
         "systemVersion": null,
         "createdTime": null,
-        "modifiedTime": 1790213842358,
+        "modifiedTime": 1797281230639,
         "lastModifiedBy": "Xlx5XgXv68kjaoEi",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · CORTANTE</span></div><p class=\"et-card-lore\">A lâmina se entranha na carne do alvo, prendendo-o.</p><div class=\"et-card-mechanic\"><p>O alvo fica <strong>&amp;Reference[grappled]</strong> por você. Enquanto o alvo estiver agarrado desta forma, seus ataques contra ele usando esta arma têm vantagem.</p><p><strong data-path-to-node=\"7,1\" data-index-in-node=\"0\">Remoção e Complicação.</strong> O agarrão termina se você atacar outra criatura com esta arma, soltá-la, ou se o alvo escapar do agarrão. Qualquer ação que remova a arma à força (como o alvo escapar ou a arma ser arrancada) aciona a Complicação.</p><p><strong>Complicação.</strong> A remoção abrupta rasga a carne do alvo, causando [[/damage 1d4+1 type=slashing average]]. No final do próximo turno de quem provocou este efeito, se o agarrão não foi desfeito, ele se desfaz e a arma se solta naturalmente sem causar esse dano.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/wcI4HRz1DfYAAAAd/axe-throw-throwing-an-axe.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · CORTANTE</span></div><p class=\"et-card-lore\">A lâmina se entranha na carne do alvo, prendendo-o.</p><div class=\"et-card-mechanic\"><p>O alvo fica <strong>&amp;Reference[grappled]</strong> por você até o final do seu próximo turno. Enquanto o alvo estiver agarrado desta forma, seus ataques contra ele usando esta arma têm vantagem.</p><p><strong data-path-to-node=\"7,1\" data-index-in-node=\"0\">Remoção Forçada.</strong> O agarrão também termina imediatamente se você atacar outra criatura com esta arma, soltá-la, ou se o alvo escapar do agarrão. Qualquer uma dessas ações rasga a carne do alvo, causando [[/damage 1d4+1 type=slashing average]] de dano adicional.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/wcI4HRz1DfYAAAAd/axe-throw-throwing-an-axe.gif\" /></div></div>",
       "name": "Lâmina Presa",
       "documentUuid": null
     },
@@ -260,7 +260,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · CORTANTE</span></div><p class=\"et-card-lore\">A lâmina rasga o ar com uma precisão tão irreal que a inércia se recusa a parar, formando uma distorção contínua do que flui a partir do impacto.</p><div class=\"et-card-mechanic\"><p>Imediatamente após o acerto, a força do golpe cria uma linha de energia cortante de <strong>20 ft</strong> de comprimento por <strong>5 ft</strong> de largura, que origina de você e se estende na direção da criatura que você atacou. Cada criatura nessa área deve realizar uma <strong>[[/save dex dc=15]]</strong> (CD 13 + PB). Em uma falha, a criatura sofre <strong>[[/damage 2d4 type=slashing average]]</strong>, ou metade desse dano em um sucesso.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/HxTcbINqNvEAAAAd/xeis-bleach-brave-souls.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · CORTANTE</span></div><p class=\"et-card-lore\">A lâmina rasga o ar com uma precisão tão irreal que a inércia se recusa a parar, formando uma distorção contínua do que flui a partir do impacto.</p><div class=\"et-card-mechanic\"><p>Imediatamente após o acerto, a força do golpe cria uma linha de energia cortante de <strong>20 ft</strong> de comprimento por <strong>5 ft</strong> de largura, que origina de você e se estende na direção da criatura que você atacou. Cada criatura nessa área deve realizar uma <strong>[[/save dex]]</strong> (CD 13 + PB). Em uma falha, a criatura sofre <strong>[[/damage 2d4 type=slashing average]]</strong>, ou metade desse dano em um sucesso.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/HxTcbINqNvEAAAAd/xeis-bleach-brave-souls.gif\" /></div></div>",
       "name": "Onda de Choque",
       "documentUuid": null
     },
@@ -280,13 +280,13 @@
         "systemId": null,
         "systemVersion": null,
         "createdTime": null,
-        "modifiedTime": 1794321858674,
+        "modifiedTime": 1797281756818,
         "lastModifiedBy": "Xlx5XgXv68kjaoEi",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · CORTANTE</span></div><p class=\"et-card-lore\">O corte é tão limpo que abre oportunidade para um golpe seguinte.</p><div class=\"et-card-mechanic\"><p>Você pode fazer &amp;Reference[attack] <strong>adicional</strong> contra o mesmo alvo.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/39faFqZzr2UAAAAd/trunks.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · CORTANTE</span></div><p class=\"et-card-lore\">O corte é tão limpo que abre oportunidade para um golpe seguinte.</p><div class=\"et-card-mechanic\"><p><em>Você pode realizar <strong>um único ataque adicional</strong> com esta arma contra o mesmo alvo imediatamente (sem custo de ação), e em seguida continuar normalmente quaisquer ataques restantes do seu turno. Este ataque adicional não concede uma nova Ação de Ataque nem ativa Ataque Extra.</em></p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/39faFqZzr2UAAAAd/trunks.gif\" /></div></div>",
       "name": "Corte Limpo",
       "documentUuid": null
     },
@@ -390,7 +390,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · CORTANTE</span></div><p class=\"et-card-lore\">O corte enfraquece os músculos do alvo.</p><div class=\"et-card-mechanic\"><p>O alvo deve realizar uma [[/save con dc=15]] (CD 13 + PB). Em uma <strong>falha</strong>, todo dano que o alvo causar até o fim do próximo turno dele é <strong>reduzido pela metade</strong>; em um <strong>sucesso</strong>, o alvo perde sua <strong>Reação</strong> até o início do próximo turno dele.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/g1SwCH_A7FsAAAAC/pokemon-quagsire.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · CORTANTE</span></div><p class=\"et-card-lore\">O corte enfraquece os músculos do alvo.</p><div class=\"et-card-mechanic\"><p>O alvo deve realizar uma [[/save con]] (CD 13 + PB). Em uma <strong>falha</strong>, todo dano que o alvo causar até o fim do próximo turno dele é <strong>reduzido pela metade</strong>; em um <strong>sucesso</strong>, o alvo perde sua <strong>Reação</strong> até o início do próximo turno dele.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/g1SwCH_A7FsAAAAC/pokemon-quagsire.gif\" /></div></div>",
       "name": "Fraqueza Temporária",
       "documentUuid": null
     },
@@ -468,7 +468,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · CORTANTE</span></div><p class=\"et-card-lore\">A lâmina atinge a garganta do alvo com precisão cirúrgica.</p><div class=\"et-card-mechanic\"><p>O alvo deve realizar imediatamente uma [[/save con dc=15]] (CD 13 + PB). Em uma <strong>falha</strong>, fica &amp;Reference[incapacitated] até o início do próximo turno dele (uma criatura adjacente pode gastar uma Ação e passar em um [[/check med dc=15]] (CD 13 + PB) para encerrar antes); em um <strong>sucesso</strong>, perde sua <strong>Reação</strong> e sofre <strong>1 acúmulo de Sangramento</strong>.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/KP8X9cmTwRkAAAAC/kk.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · CORTANTE</span></div><p class=\"et-card-lore\">A lâmina atinge a garganta do alvo com precisão cirúrgica.</p><div class=\"et-card-mechanic\"><p>O alvo deve realizar imediatamente uma [[/save con]] (CD 13 + PB). Em uma <strong>falha</strong>, fica &amp;Reference[incapacitated] até o início do próximo turno dele (uma criatura adjacente pode gastar uma Ação e passar em um [[/check med]] (CD 13 + PB) para encerrar antes); em um <strong>sucesso</strong>, perde sua <strong>Reação</strong> e sofre <strong>1 acúmulo de Sangramento</strong>.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/KP8X9cmTwRkAAAAC/kk.gif\" /></div></div>",
       "name": "Corte na Garganta",
       "documentUuid": null
     },
@@ -534,8 +534,8 @@
     "systemVersion": "2.3.1",
     "coreVersion": "13.351",
     "createdTime": 1681434818871,
-    "modifiedTime": 1795045822752,
-    "lastModifiedBy": "Xlx5XgXv68kjaoEi",
+    "modifiedTime": 1797129740828,
+    "lastModifiedBy": "eXCLpvUrEqp7RAwl",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": {

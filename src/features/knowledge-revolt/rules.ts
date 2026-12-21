@@ -9,10 +9,17 @@ import {
   CONSTRUCT_DAMAGE_IMMUNITIES,
   CONSTRUCT_SCALING,
   DEFAULT_ATTACK_ICON,
+  DEFAULT_CHALLENGE_CONTROL_ICON,
+  DEFAULT_DISMISS_CONTROL_ICON,
   DEFAULT_REBUKE_ICON,
+  DEFAULT_STUDY_CONTROL_ICON,
   DEFAULT_WHISPERS_ICON,
+  KNOWLEDGE_REVOLT_CONTROL_ITEM_FLAG,
   UI_TEXT,
 } from "./config";
+import { MODULE_ID } from "../../constants";
+
+export type KnowledgeRevoltControlAction = "mental-challenge" | "study-grappled" | "dismiss";
 
 export interface CreatorSnapshot {
   actorId: string;
@@ -249,10 +256,9 @@ export function buildKnowledgeRevoltActorUpdate(stats: KnowledgeRevoltStats): Re
 }
 
 /**
- * Builds the 3 embedded D&D 5e v5 items for the construct:
- * 1) Chicote de Glifos (15ft melee spell attack dealing Force damage)
- * 2) Sussurros Reveladores (passive, +1d4 strictly once per round globally)
- * 3) Repreensao do Instrutor (zero-damage reaction on any spell within 30ft, WIS save)
+ * Builds the 6 embedded D&D 5e v5 items for the construct:
+ * - 3 combat features: Chicote de Glifos (15ft Force), Sussurros Reveladores (+1d4 1x/round), Repreensao do Instrutor (zero-damage reaction)
+ * - 3 GM sheet control features: Desafio Mental, Estudar Agarrado, Dissipar Fragmento
  */
 export function buildKnowledgeRevoltItems(stats: KnowledgeRevoltStats): Array<Record<string, any>> {
   const flatBonusStr = stats.damageFlatBonus > 0 ? String(stats.damageFlatBonus) : "";
@@ -384,6 +390,99 @@ export function buildKnowledgeRevoltItems(stats: KnowledgeRevoltStats): Array<Re
               parts: [],
             },
           },
+        },
+      },
+    },
+    {
+      name: UI_TEXT.controlChallengeItemName(stats.challengeDc),
+      type: "feat",
+      img: DEFAULT_CHALLENGE_CONTROL_ICON,
+      system: {
+        description: {
+          value: UI_TEXT.controlChallengeItemDescription(stats.challengeDc),
+        },
+        activation: {
+          type: "special",
+          value: 1,
+        },
+        identifier: "knowledge-revolt-mental-challenge",
+        activities: {
+          etKrCtrlChal0001: {
+            _id: "etKrCtrlChal0001",
+            type: "utility",
+            name: UI_TEXT.controlChallengeItemName(stats.challengeDc),
+            activation: {
+              type: "special",
+              value: 1,
+            },
+          },
+        },
+      },
+      flags: {
+        [MODULE_ID]: {
+          [KNOWLEDGE_REVOLT_CONTROL_ITEM_FLAG]: "mental-challenge" satisfies KnowledgeRevoltControlAction,
+        },
+      },
+    },
+    {
+      name: UI_TEXT.controlStudyItemName(stats.challengeDc),
+      type: "feat",
+      img: DEFAULT_STUDY_CONTROL_ICON,
+      system: {
+        description: {
+          value: UI_TEXT.controlStudyItemDescription(stats.challengeDc),
+        },
+        activation: {
+          type: "special",
+          value: 1,
+        },
+        identifier: "knowledge-revolt-study-grappled",
+        activities: {
+          etKrCtrlStud0001: {
+            _id: "etKrCtrlStud0001",
+            type: "utility",
+            name: UI_TEXT.controlStudyItemName(stats.challengeDc),
+            activation: {
+              type: "special",
+              value: 1,
+            },
+          },
+        },
+      },
+      flags: {
+        [MODULE_ID]: {
+          [KNOWLEDGE_REVOLT_CONTROL_ITEM_FLAG]: "study-grappled" satisfies KnowledgeRevoltControlAction,
+        },
+      },
+    },
+    {
+      name: UI_TEXT.controlDismissItemName,
+      type: "feat",
+      img: DEFAULT_DISMISS_CONTROL_ICON,
+      system: {
+        description: {
+          value: UI_TEXT.controlDismissItemDescription,
+        },
+        activation: {
+          type: "special",
+          value: 1,
+        },
+        identifier: "knowledge-revolt-dismiss",
+        activities: {
+          etKrCtrlDism0001: {
+            _id: "etKrCtrlDism0001",
+            type: "utility",
+            name: UI_TEXT.controlDismissItemName,
+            activation: {
+              type: "special",
+              value: 1,
+            },
+          },
+        },
+      },
+      flags: {
+        [MODULE_ID]: {
+          [KNOWLEDGE_REVOLT_CONTROL_ITEM_FLAG]: "dismiss" satisfies KnowledgeRevoltControlAction,
         },
       },
     },

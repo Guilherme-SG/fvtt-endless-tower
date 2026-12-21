@@ -27,9 +27,9 @@
         "rule": ".spec/features/knowledge-revolt/prd.md"
       }
     ],
-    "fingerprint": "e4f64d682e4b9f87e42128d6e5085bd2c94f6c25a2fd38d4bbb8aeba981b286c",
+    "fingerprint": "396321ae45edc5314a8ba501efbe142125c2fe7f7c7168d40a4a3c1b6ee03c62",
     "ownFingerprint": "cf1a11a838c05076f9f6d7ba33ce508c2a600f38371f4410b805716d2c27f847",
-    "reviewedAt": "2026-12-14T20:41:28.036Z",
+    "reviewedAt": "2026-12-15T18:25:16.664Z",
     "documents": [
       ".spec/features/combat-maneuvers/prd.md",
       ".spec/features/combat-maneuvers/adr.md",
@@ -69,6 +69,16 @@
       "ownFingerprint": "cf1a11a838c05076f9f6d7ba33ce508c2a600f38371f4410b805716d2c27f847",
       "conflictFingerprint": "1bebdc76de2c8ca134a3090b73c6ad4b46bc5ea216a306c2e01210412b7662f5",
       "answeredAt": "2026-12-14T20:41:28.323Z"
+    },
+    {
+      "conflictId": "impacto:knowledge-revolt",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Prosseguir com todas as extensões aditivas preservando 100% os contratos e documentos anteriores (roll-dispatcher, design-system e main.ts).",
+      "source": "ask_question em 2026-12-14",
+      "fingerprint": "396321ae45edc5314a8ba501efbe142125c2fe7f7c7168d40a4a3c1b6ee03c62",
+      "ownFingerprint": "cf1a11a838c05076f9f6d7ba33ce508c2a600f38371f4410b805716d2c27f847",
+      "conflictFingerprint": "1bebdc76de2c8ca134a3090b73c6ad4b46bc5ea216a306c2e01210412b7662f5",
+      "answeredAt": "2026-12-15T18:25:16.940Z"
     }
   ]
 }

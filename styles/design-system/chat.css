@@ -1423,7 +1423,15 @@ body.et-celestial-active .chat-message:not(.cm-msg) .epic-rolls-chat-recap .epic
 .et-knowledge-revolt-card .et-kr-btn,
 .et-kr-table-summon-row .et-kr-summon-btn {
   width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   justify-content: center;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.25;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  padding: 0.45rem 0.6rem;
   gap: 0.4rem;
 }
 

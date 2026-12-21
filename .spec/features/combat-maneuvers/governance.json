@@ -35,9 +35,9 @@
         "rule": ".spec/features/midi-roll-system-unification/prd.md"
       }
     ],
-    "fingerprint": "78abe4116ee57b2445f9180c3f7e455e84d63204676e7930b2544cbdd18cb486",
+    "fingerprint": "7508e004aba5e9cdd902730991a82b269a3d3c6562e60affbf606ebd64bb23fc",
     "ownFingerprint": "e816a971eb7bb5fe8c7a40349015b0ef58bd6e4b713e069cedd635e58ed166c7",
-    "reviewedAt": "2026-12-14T20:41:27.364Z",
+    "reviewedAt": "2026-12-15T18:25:15.933Z",
     "documents": [
       ".spec/features/combat-maneuvers/prd.md",
       ".spec/features/combat-maneuvers/adr.md",
@@ -117,6 +117,26 @@
       "ownFingerprint": "e816a971eb7bb5fe8c7a40349015b0ef58bd6e4b713e069cedd635e58ed166c7",
       "conflictFingerprint": "9c33174abc17f69c0e95f4edd1b480f5b4e88002017a833fb2aea21aa27fffb4",
       "answeredAt": "2026-12-14T20:41:27.813Z"
+    },
+    {
+      "conflictId": "impacto:knowledge-revolt",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Prosseguir com todas as extensões aditivas preservando 100% os contratos e documentos anteriores (roll-dispatcher, design-system e main.ts).",
+      "source": "ask_question em 2026-12-14",
+      "fingerprint": "7508e004aba5e9cdd902730991a82b269a3d3c6562e60affbf606ebd64bb23fc",
+      "ownFingerprint": "e816a971eb7bb5fe8c7a40349015b0ef58bd6e4b713e069cedd635e58ed166c7",
+      "conflictFingerprint": "3e297470e8b8202ecb16acd1c490d23ed7d1a4696f7981de85c10f91019d91b0",
+      "answeredAt": "2026-12-15T18:25:16.226Z"
+    },
+    {
+      "conflictId": "impacto:midi-roll-system-unification",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Preservar docs antigos, criar nova spec (--grande) + Princípio P-013 na Constituição; (Recommended) Manter diálogo de escolha do defensor (Atletismo vs Acrobacia) e enviar card contestado pronto no chat (silent: true)",
+      "source": "ask_question Q1 & Q2 em 2026-12-03",
+      "fingerprint": "7508e004aba5e9cdd902730991a82b269a3d3c6562e60affbf606ebd64bb23fc",
+      "ownFingerprint": "e816a971eb7bb5fe8c7a40349015b0ef58bd6e4b713e069cedd635e58ed166c7",
+      "conflictFingerprint": "9c33174abc17f69c0e95f4edd1b480f5b4e88002017a833fb2aea21aa27fffb4",
+      "answeredAt": "2026-12-15T18:25:16.447Z"
     }
   ]
 }

@@ -1,11 +1,11 @@
 {
   "feature": "knowledge-revolt",
-  "timestamp": "2026-12-14T20:42:11.319Z",
-  "gitRev": "2a064ce",
+  "timestamp": "2026-12-15T18:26:04.362Z",
+  "gitRev": "5147bc7",
   "command": "npx vitest run --reporter=json --outputFile=.spec/verification/raw.json",
   "reporter": "vitest-json",
   "exitCode": 0,
-  "testsParsed": 84,
+  "testsParsed": 85,
   "results": {
     "AC-038": {
       "status": "pass",
@@ -40,6 +40,11 @@
     "AC-044": {
       "status": "pass",
       "testName": "Knowledge Revolt (Revolta do Conhecimento) AC-044: Resolves Mental Challenge dismissal and Study Grappled ally advantage vs enemy GM intel whisper @spec:AC-044 AC-044: Resolves Mental Challenge dismissal and Study Grappled ally advantage vs enemy GM intel whisper @spec:AC-044",
+      "method": "vitest-json"
+    },
+    "AC-046": {
+      "status": "pass",
+      "testName": "Knowledge Revolt (Revolta do Conhecimento) AC-046: Sends summon card as GM-only whisper and executes all 3 control features from the creature sheet @spec:AC-046 AC-046: Sends summon card as GM-only whisper and executes all 3 control features from the creature sheet @spec:AC-046",
       "method": "vitest-json"
     },
     "AC-045": {

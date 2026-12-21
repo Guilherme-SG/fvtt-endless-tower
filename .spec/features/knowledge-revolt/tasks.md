@@ -39,3 +39,9 @@
 - Refs: US-036, US-037, US-038, US-039, US-040, AC-038, AC-039, AC-040, AC-041, AC-042, AC-043, AC-044, AC-045
 - Arquivos: dist/endless-tower.js
 - Notas: Executar `npm test`, `npm run build`, `onp-spec verify knowledge-revolt` e `onp-spec audit --ci` com exit code 0.
+
+## T-007 — Tornar card de invocação secreto para o GM e adicionar features de controle na ficha da criatura [concluida]
+
+- Refs: US-038, US-039, AC-039, AC-042, AC-046
+- Arquivos: src/features/knowledge-revolt/config.ts, src/features/knowledge-revolt/rules.ts, src/features/knowledge-revolt/adapter.ts, src/features/knowledge-revolt/index.ts, styles/design-system/chat.css, tests/knowledge-revolt.test.ts
+- Notas: Card inicial enviado com `whisper` para GM, 3 itens de controle acionáveis na ficha interceptados em `preUseItem`/`preUseActivity`/`preItemRoll` e ajuste de quebra de linha nos botões do card.

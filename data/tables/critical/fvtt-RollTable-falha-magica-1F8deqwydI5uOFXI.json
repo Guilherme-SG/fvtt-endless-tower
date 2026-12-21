@@ -92,7 +92,7 @@
       "_id": "UJRWap9zYHb2tC3Q",
       "name": "Army Caindo no Abismo",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · MÁGICA</span></div><p class=\"et-card-lore\">Sua magia se comporta de forma inesperada, transformando-se em um fenômeno sonoro de uma garota caindo em um abismo infinito, e sua voz ecoando de forma audível a 100 ft de distância a partir de você, até o fim do seu próximo turno.</p><div class=\"et-card-mechanic\"><p>Quando este fenômeno inicia, cada criatura que possa ouvir e que estiver se concentrando deve realizar uma [[/concentration con dc=15]] (CD 13 + PB). Uma criatura que entrar na área pela primeira vez em um turno ou terminar o turno nela também deve realizar a Salvaguarda.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/Q5rw_1t5MYwAAAAd/fall-kirby.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · MÁGICA</span></div><p class=\"et-card-lore\">Sua magia se comporta de forma inesperada, transformando-se em um fenômeno sonoro de uma garota caindo em um abismo infinito, e sua voz ecoando de forma audível a 100 ft de distância a partir de você, até o fim do seu próximo turno.</p><div class=\"et-card-mechanic\"><p>Quando este fenômeno inicia, cada criatura que possa ouvir e que estiver se concentrando deve realizar uma [[/concentration con]] (CD 13 + PB). Uma criatura que entrar na área pela primeira vez em um turno ou terminar o turno nela também deve realizar a Salvaguarda.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/Q5rw_1t5MYwAAAAd/fall-kirby.gif\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -118,7 +118,7 @@
       "_id": "kO2PIr8hFSa9X2l9",
       "name": "Micro-ruptura Ambiental",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · MÁGICA</span></div><p class=\"et-card-lore\">O recuo mal direcionado do feitiço trinca e estufa o chão sob seus pés com um estalo seco.</p><div class=\"et-card-mechanic\"><p>Os espaços ocupados por você e adjacentes tornam-se terreno difícil até o fim do combate.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/79wtgPm53XgAAAAC/crackedscreen-cracked.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · MÁGICA</span></div><p class=\"et-card-lore\">O recuo mal direcionado do feitiço trinca e estufa o chão sob seus pés com um estalo seco.</p><div class=\"et-card-mechanic\"><p>O terreno em sua posição atual e em todos os espaços a até 5 ft dela torna-se terreno difícil até o fim do combate.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/79wtgPm53XgAAAAC/crackedscreen-cracked.gif\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -129,8 +129,8 @@
         "systemId": "dnd5e",
         "systemVersion": "5.2.5",
         "createdTime": 1788028459224,
-        "modifiedTime": 1788233518301,
-        "lastModifiedBy": "Xlx5XgXv68kjaoEi"
+        "modifiedTime": 1797262708412,
+        "lastModifiedBy": "eXCLpvUrEqp7RAwl"
       },
       "documentUuid": null
     },
@@ -144,7 +144,7 @@
       "_id": "yDLvQpw0QwwpIxnL",
       "name": "Fenômenos Exóticos",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · MÁGICA</span></div><p class=\"et-card-lore\">Sua conjuração escorrega para o absurdo puro, associando-se a fenômenos bizarros que variam conforme a natureza do feitiço.</p><div class=\"et-card-mechanic\"><p>Pelas próximas 24 horas, suas magias produzem sons de cabra, assumem formas de chitas com asas de borboletas, possuem coloração iridescente e um cheiro de carro novo. Este efeito pode ser removido com <em>Remove Curse</em> ou <em>Dispel Magic</em>.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/1C6kspPG1-gAAAAC/good-morning.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · MÁGICA</span></div><p class=\"et-card-lore\">Sua conjuração escorrega para o absurdo puro, associando-se a fenômenos bizarros que variam conforme a natureza do feitiço.</p><div class=\"et-card-mechanic\"><p>Pelas próximas 24 horas, suas magias produzem sons de cabra, assumem formas de chitas com asas de borboletas, possuem coloração iridescente e um cheiro de carro novo, tornando-as completamente notórias até para os ignorantes da magia. Este efeito pode ser removido com <em>Remove Curse</em> ou <em>Dispel Magic</em>.</p></div><div class=\"et-card-media\"><img src=\"endless-tower/gifs/falha-critica-magica-fenomenos-exoticos.gif\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -155,8 +155,8 @@
         "systemId": "dnd5e",
         "systemVersion": "5.2.5",
         "createdTime": 1788028459424,
-        "modifiedTime": 1788233518301,
-        "lastModifiedBy": "Xlx5XgXv68kjaoEi"
+        "modifiedTime": 1797263246544,
+        "lastModifiedBy": "eXCLpvUrEqp7RAwl"
       },
       "documentUuid": null
     },
@@ -222,7 +222,7 @@
       "_id": "b5rfYRGZhN6Vrjkz",
       "name": "Bigornaaaaaaaaaaaaaaaaaaaa!!!!!",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · MÁGICA</span></div><p class=\"et-card-lore\">A conjuração sai totalmente de prumo e, com um estalo seco no ar, surge no alto uma bigorna comicamente gigante estampada com '10 toneladas', despencando sobre uma criatura aleatória visível dentro do alcance da magia original.</p><div class=\"et-card-mechanic\"><p>O alvo deve fazer uma [[/save dex dc=15]] (CD 13 + PB) ou sofrerá [[/r 3d10]] de dano de força. A bigorna demora muito para atingir o alvo, mas, inexplicavelmente, o alvo também demora para reagir. Após colidir com uma superfície ou com o alvo, a bigorna desaparece gradativamente.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/3GnJRI85jS8AAAAC/bugs-bunny-anvil.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · MÁGICA</span></div><p class=\"et-card-lore\">A conjuração sai totalmente de prumo e, com um estalo seco no ar, surge no alto uma bigorna comicamente gigante estampada com '10 toneladas', despencando sobre uma criatura aleatória visível dentro do alcance da magia original.</p><div class=\"et-card-mechanic\"><p>O alvo deve fazer uma [[/save dex]] (CD 13 + PB) ou sofrerá [[/r 3d10]] de dano de força. A bigorna demora muito para atingir o alvo, mas, inexplicavelmente, o alvo também demora para reagir. Após colidir com uma superfície ou com o alvo, a bigorna desaparece gradativamente.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/3GnJRI85jS8AAAAC/bugs-bunny-anvil.gif\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -248,7 +248,7 @@
       "_id": "VQUKVz7rGthpEvf4",
       "name": "Você Bebeu Detergente?",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · MÁGICA</span></div><p class=\"et-card-lore\">Um gosto súbito de detergente de coco toma sua boca, e bolhas de sabão começam a escapar sem parar a cada sílaba que você tenta pronunciar.</p><div class=\"et-card-mechanic\"><p>Por 1 minuto, você é incapaz de falar e, a cada tentativa, mais bolhas saem de sua boca. No final de cada um dos seus turnos, você pode realizar uma [[/save con dc=15]] (CD 13 + PB) para encerrar o efeito prematuramente. Este efeito também pode ser encerrado por magias como <em>Dispel Magic</em> ou <em>Remove Curse</em>. Pela duração do efeito, você pode usar o <em>Sopro de Bolhas</em> uma vez por turno; quando o fizer, a próxima Salvaguarda para encerrar o efeito é realizada com vantagem.</p><p><strong>Sopro de Bolhas.</strong> Com uma ação, você exala uma baforada de bolhas de sabão de coco em um cone de <strong>15 ft</strong>, tornando a área escorregadia e considerada terreno difícil até ser limpa ou dissipada.</p><p>Quando as bolhas surgem, cada objeto e criatura na área fica limpo e com um leve aroma de sabão de coco. Além disso, as criaturas na área devem realizar uma Salvaguarda de Destreza (CD 8 + seu modificador de Constituição + seu bônus de proficiência) ou cairão &amp;Reference[prone]. Uma criatura que entrar na área pela primeira vez em um turno ou terminar o turno nela também deve realizar a Salvaguarda ou cairá &amp;Reference[prone].</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/VsrbqD4tNVcAAAAC/clint-eastwood-bubbles.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · MÁGICA</span></div><p class=\"et-card-lore\">Um gosto súbito de detergente de coco toma sua boca, e bolhas de sabão começam a escapar sem parar a cada sílaba que você tenta pronunciar.</p><div class=\"et-card-mechanic\"><p>Por 1 minuto, você é incapaz de falar e, a cada tentativa, mais bolhas saem de sua boca. No final de cada um dos seus turnos, você pode realizar uma [[/save con]] (CD 13 + PB) para encerrar o efeito prematuramente. Este efeito também pode ser encerrado por magias como <em>Dispel Magic</em> ou <em>Remove Curse</em>. Pela duração do efeito, você pode usar o <em>Sopro de Bolhas</em> uma vez por turno; quando o fizer, a próxima Salvaguarda para encerrar o efeito é realizada com vantagem.</p><p><strong>Sopro de Bolhas.</strong> Com uma ação, você exala uma baforada de bolhas de sabão de coco em um cone de <strong>15 ft</strong>, tornando a área escorregadia e considerada terreno difícil até ser limpa ou dissipada.</p><p>Quando as bolhas surgem, cada objeto e criatura na área fica limpo e com um leve aroma de sabão de coco. Além disso, as criaturas na área devem realizar uma Salvaguarda de Destreza (CD 8 + seu modificador de Constituição + seu bônus de proficiência) ou cairão &amp;Reference[prone]. Uma criatura que entrar na área pela primeira vez em um turno ou terminar o turno nela também deve realizar a Salvaguarda ou cairá &amp;Reference[prone].</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/rlluc0ftQFsAAAAd/fugum-chew-fugum.gif\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -259,8 +259,8 @@
         "systemId": "dnd5e",
         "systemVersion": "5.2.5",
         "createdTime": 1788028460491,
-        "modifiedTime": 1788233518301,
-        "lastModifiedBy": "Xlx5XgXv68kjaoEi"
+        "modifiedTime": 1797265432243,
+        "lastModifiedBy": "eXCLpvUrEqp7RAwl"
       },
       "documentUuid": null
     },
@@ -352,7 +352,7 @@
       "_id": "u7GbjFkhcKOHJVxC",
       "name": "O Que Era Pra Fazer Mesmo?",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · MÁGICA</span></div><p class=\"et-card-lore\">O ritmo do encantamento se quebra no meio e um branco repentino apaga sua linha de raciocínio.</p><div class=\"et-card-mechanic\"><p>Realize uma [[/save wis dc=15]] (CD 13 + PB). Em uma <strong>falha</strong>, você fica &amp;Reference[incapacitated] e tem sua posição revelada até o início do seu próximo turno; em um <strong>sucesso</strong>, perde suas Reações e tem sua posição revelada até o início do seu próximo turno.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/dXZniYoGoQoAAAAC/nervous-nervous-anime.gif\" alt=\"Atordoado e confuso\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · MÁGICA</span></div><p class=\"et-card-lore\">O ritmo do encantamento se quebra no meio e um branco repentino apaga sua linha de raciocínio.</p><div class=\"et-card-mechanic\"><p>Realize uma [[/save wis]] (CD 13 + PB). Em uma <strong>falha</strong>, você fica &amp;Reference[incapacitated] e tem sua posição revelada até o início do seu próximo turno; em um <strong>sucesso</strong>, perde suas Reações e tem sua posição revelada até o início do seu próximo turno.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/dXZniYoGoQoAAAAC/nervous-nervous-anime.gif\" alt=\"Atordoado e confuso\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -378,7 +378,7 @@
       "_id": "DuBmLx9NWDEZU2HR",
       "name": "Revolta do Conhecimento",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · MÁGICA</span></div><p class=\"et-card-lore\">Seu uso descuidado do saber cobra um preço imediato: ecos fragmentados da sua própria mente se condensam em uma forma física hostil bem à sua frente.</p><div class=\"et-card-mechanic\"><p>No espaço desocupado mais próximo de você, aparece uma criatura do tipo constructo que porta fragmentos dos conhecimentos da sua mente. Ela é hostil a você e age imediatamente no fim do seu turno. Enquanto a criatura estiver viva, você tem desvantagem em testes de habilidade de Inteligência. Ela desaparece quando os pontos de vida dela (ou os seus) chegam a 0, quando você fica &amp;Reference[incapacitated] ou se você, como uma &amp;Reference[bonusaction], resolver um desafio mental (sendo bem-sucedido em um [[/check int dc=15]] (CD 13 + PB)).</p><p>Se a criatura estiver agarrada, quem está agarrando pode, com uma &amp;Reference[bonusaction], realizar um [[/check inv dc=15 format=long]] (CD 13 + PB) para tentar estudar os conhecimentos do constructo.</p><p>O Mestre possui as estatísticas da criatura.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/oEfsxiF4RGcAAAAC/monster-book.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · MÁGICA</span></div><p class=\"et-card-lore\">Seu uso descuidado do saber cobra um preço imediato: ecos fragmentados da sua própria mente se condensam em uma forma física hostil bem à sua frente.</p><div class=\"et-card-mechanic\"><p>No espaço desocupado mais próximo de você, aparece uma criatura do tipo constructo que porta fragmentos dos conhecimentos da sua mente. Ela é hostil a você e age imediatamente no fim do seu turno. Enquanto a criatura estiver viva, você tem desvantagem em testes de habilidade de Inteligência. Ela desaparece quando os pontos de vida dela (ou os seus) chegam a 0, quando você fica &amp;Reference[incapacitated] ou se você, como uma &amp;Reference[bonusaction], resolver um desafio mental (sendo bem-sucedido em um [[/check int]] (CD 13 + PB)).</p><p>Se a criatura estiver agarrada, quem está agarrando pode, com uma &amp;Reference[bonusaction], realizar um [[/check inv format=long]] (CD 13 + PB) para tentar estudar os conhecimentos do constructo.</p><p>O Mestre possui as estatísticas da criatura.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/oEfsxiF4RGcAAAAC/monster-book.gif\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -404,7 +404,7 @@
       "_id": "gWc1Z3KwbOtSt0QX",
       "name": "É Tãaaaaaaaaaaaoooooooo Fofooooooooo!",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · MÁGICA</span></div><p class=\"et-card-lore\">O feitiço ricocheteia contra sua própria percepção — de repente, o adversário parece a criatura mais adorável que você já viu na vida.</p><div class=\"et-card-mechanic\"><p>Se você é imune a &amp;Reference[charmed], rerole a tabela. Caso contrário, faça uma [[/save wis dc=15]] (CD 13 + PB): em uma <strong>falha</strong>, você fica &amp;Reference[charmed] pelo alvo até o fim da cena (podendo repetir a salvaguarda no fim de cada turno para encerrar); em um <strong>sucesso</strong>, fica &amp;Reference[charmed] apenas até o fim do seu próximo turno.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/pjBtpAFSnmgAAAAC/peach-goma-peach-and-goma.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · MÁGICA</span></div><p class=\"et-card-lore\">O feitiço ricocheteia contra sua própria percepção — de repente, o adversário parece a criatura mais adorável que você já viu na vida.</p><div class=\"et-card-mechanic\"><p>Se você é imune a &amp;Reference[charmed], rerole a tabela. Caso contrário, faça uma [[/save wis]] (CD 13 + PB): em uma <strong>falha</strong>, você fica &amp;Reference[charmed] pelo alvo até o fim da cena (podendo repetir a salvaguarda no fim de cada turno para encerrar); em um <strong>sucesso</strong>, fica &amp;Reference[charmed] apenas até o fim do seu próximo turno.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/pjBtpAFSnmgAAAAC/peach-goma-peach-and-goma.gif\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -482,7 +482,7 @@
       "_id": "yZECJ6irva5dsofL",
       "name": "Estátua!",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · MÁGICA</span></div><p class=\"et-card-lore\">O feitiço se volta contra o próprio conjurador, enrijecendo seus membros como pedra fria por um instante sufocante.</p><div class=\"et-card-mechanic\"><p>Realize uma [[/save con dc=15]] (CD 13 + PB). Em uma <strong>falha</strong>, você fica &amp;Reference[petrified] até o início do seu próximo turno; em um <strong>sucesso</strong>, fica <strong>Lento</strong> e sem Reações até o início do seu próximo turno.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/yRnmcp3217kAAAAC/feagonia-feagoni.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · MÁGICA</span></div><p class=\"et-card-lore\">O feitiço se volta contra o próprio conjurador, enrijecendo seus membros como pedra fria por um instante sufocante.</p><div class=\"et-card-mechanic\"><p>Realize uma [[/save con]] (CD 13 + PB). Em uma <strong>falha</strong>, você fica &amp;Reference[petrified] até o início do seu próximo turno; em um <strong>sucesso</strong>, fica <strong>Lento</strong> e sem Reações até o início do seu próximo turno.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/yRnmcp3217kAAAAC/feagonia-feagoni.gif\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -542,8 +542,8 @@
     "systemId": "dnd5e",
     "systemVersion": "5.2.5",
     "createdTime": 1788028453460,
-    "modifiedTime": 1795046046711,
-    "lastModifiedBy": "Xlx5XgXv68kjaoEi"
+    "modifiedTime": 1797129730678,
+    "lastModifiedBy": "eXCLpvUrEqp7RAwl"
   },
   "formula": "1d20",
   "ownership": {

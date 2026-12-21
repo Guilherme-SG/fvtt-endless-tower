@@ -14,7 +14,7 @@
       "_id": "j3ZbOM2O4l99PiZK",
       "name": "Sobrecarga Arcana",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">O feitiço ressoa em cadência perfeita, amplificando o impacto do golpe além do esperado.</p><div class=\"et-card-mechanic\"><p>O feitiço causa +1d8 de dano de força adicional.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">O feitiço ressoa em cadência perfeita, amplificando o impacto do golpe além do esperado.</p><div class=\"et-card-mechanic\"><p>O feitiço causa <strong>+[[/damage 1d8 type=force average]]</strong> de dano adicional no alvo (não dobrado pelo crítico).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/Szax9-T-5XYAAAAd/ryu-ishigori.gif\" alt=\"Placeholder GIF\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -25,7 +25,7 @@
         "systemId": "dnd5e",
         "systemVersion": "5.2.5",
         "createdTime": 1789764973737,
-        "modifiedTime": 1790433563769,
+        "modifiedTime": 1797453224602,
         "lastModifiedBy": "Xlx5XgXv68kjaoEi"
       },
       "documentUuid": null
@@ -40,7 +40,7 @@
       "_id": "1OxLOJ1MloSJFozl",
       "name": "Surto de Ressonância",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">O eco do feitiço reverbera em sua postura, afinando seus sentidos para a próxima conjuração.</p><div class=\"et-card-mechanic\"><p>O conjurador ganha vantagem na sua próxima jogada de ataque com feitiço.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">O eco do feitiço reverbera em sua postura, afinando seus sentidos para a próxima conjuração.</p><div class=\"et-card-mechanic\"><p>Você ganha <strong>vantagem</strong> na sua próxima jogada de ataque com feitiço realizada até o fim do seu próximo turno.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/NssXdjiE29wAAAAd/lock-missile.gif\" alt=\"Placeholder GIF\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -51,9 +51,10 @@
         "systemId": "dnd5e",
         "systemVersion": "5.2.5",
         "createdTime": 1789764973930,
-        "modifiedTime": 1789764973930,
+        "modifiedTime": 1797465797403,
         "lastModifiedBy": "Xlx5XgXv68kjaoEi"
-      }
+      },
+      "documentUuid": null
     },
     {
       "type": "text",
@@ -65,7 +66,7 @@
       "_id": "GFdoyuqI9S1lxKIh",
       "name": "Erupção Elemental",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">Ao atingir o alvo, o feitiço se rompe em uma rajada elemental violenta que varre tudo ao redor.</p><div class=\"et-card-mechanic\"><p>Criaturas em <strong>10 ft</strong> do alvo (exceto o conjurador e o alvo) recebem [[/r 1d8]] do tipo de dano do feitiço. [[/save dex dc=15]] (CD 13 + PB) para metade.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">Ao atingir o alvo, o feitiço se rompe em uma rajada elemental violenta que varre tudo ao redor.</p><div class=\"et-card-mechanic\"><p>Cada outra criatura em até <strong>10 ft</strong> do alvo (exceto você) deve realizar uma [[/save dex]] (CD 13 + PB), sofrendo <strong>[[/r 1d8]]</strong> de dano do mesmo tipo do feitiço em uma falha, ou metade desse dano em um sucesso.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/xTJNoy7DIPgAAAAC/one-piece-live-action.gif\" alt=\"Placeholder GIF\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -76,9 +77,10 @@
         "systemId": "dnd5e",
         "systemVersion": "5.2.5",
         "createdTime": 1789764974125,
-        "modifiedTime": 1789764974125,
+        "modifiedTime": 1797465837804,
         "lastModifiedBy": "Xlx5XgXv68kjaoEi"
-      }
+      },
+      "documentUuid": null
     },
     {
       "type": "text",
@@ -90,7 +92,7 @@
       "_id": "PPquaTmGGOn4hzhw",
       "name": "Corrente de Relâmpagos Arcana",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">A descarga do feitiço se recusa a cessar, saltando em arcos vibrantes de um alvo a outro.</p><div class=\"et-card-mechanic\"><p>O feitiço encadeia até 3 alvos adicionais dentro de <strong>20 ft</strong> de cada alvo anterior. O conjurador escolhe os alvos. O primeiro encadeamento é automático (crítico). Encadeamentos subsequentes: [[/save dex dc=15]] (CD 13 + PB) ou recebem o dano completo. Cada salto reduz os dados de dano em 1 (mínimo 1 dado). Cada criatura só pode ser atingida uma vez.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">A descarga do feitiço se recusa a cessar, saltando em arcos vibrantes de um alvo a outro.</p><div class=\"et-card-mechanic\"><p>O feitiço salta do alvo original para até <strong>3 alvos adicionais</strong> à sua escolha, cada um a até <strong>20 ft</strong> do alvo anterior (cada criatura só pode ser atingida uma vez). Cada alvo adicional deve realizar uma [[/save dex]] (CD 13 + PB), sofrendo o dano completo do salto em uma falha, ou metade desse dano em um sucesso (a corrente continua saltando mesmo em um sucesso).</p><p>O <strong>1º alvo adicional</strong> sofre os <strong>dados de dano base do feitiço</strong> (sem o bônus do crítico), e cada salto subsequente reduz a quantidade de dados em <strong>1</strong> (mínimo de 1 dado).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/9SzrRBNjqUMAAAAd/thor-lightning.gif\" alt=\"Placeholder GIF\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -101,9 +103,10 @@
         "systemId": "dnd5e",
         "systemVersion": "5.2.5",
         "createdTime": 1789764974350,
-        "modifiedTime": 1789764974350,
+        "modifiedTime": 1797546468522,
         "lastModifiedBy": "Xlx5XgXv68kjaoEi"
-      }
+      },
+      "documentUuid": null
     },
     {
       "type": "text",
@@ -115,7 +118,7 @@
       "_id": "niD6oHBe8DGfj6da",
       "name": "Véu de Harmonia",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">A harmonia da conjuração se estende ao seu redor, firmando o ar como um véu protetor para seus aliados.</p><div class=\"et-card-mechanic\"><p>Criaturas não hostis em <strong>10 ft</strong> do conjurador ganham +1 na CA. Duração: até o início do próximo turno do conjurador.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">A harmonia da conjuração se estende ao seu redor, firmando o ar como um véu protetor para seus aliados.</p><div class=\"et-card-mechanic\"><p>Criaturas não hostis em até <strong>10 ft</strong> de você ganham <strong>+1 na CA</strong> até o início do seu próximo turno.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/GJR3WzxdXuUAAAAC/piccolo-special-beam-cannon.gif\" alt=\"Placeholder GIF\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -126,9 +129,10 @@
         "systemId": "dnd5e",
         "systemVersion": "5.2.5",
         "createdTime": 1789764974560,
-        "modifiedTime": 1789764974560,
+        "modifiedTime": 1797546484538,
         "lastModifiedBy": "Xlx5XgXv68kjaoEi"
-      }
+      },
+      "documentUuid": null
     },
     {
       "type": "text",
@@ -140,7 +144,7 @@
       "_id": "lFzH7lwdAp2BWWo6",
       "name": "Manto de Proteção",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">Ecos residuais do feitiço permanecem vibrando ao seu redor, amortecendo impactos da mesma natureza.</p><div class=\"et-card-mechanic\"><p>O conjurador ganha resistência ao tipo de dano do feitiço E reduz esse dano em 1 até o fim do próximo turno.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">Ecos residuais do feitiço permanecem vibrando ao seu redor, amortecendo impactos da mesma natureza.</p><div class=\"et-card-mechanic\"><p>Até o fim do seu próximo turno, você ganha <strong>resistência</strong> ao tipo de dano causado por este feitiço e reduz em <strong>1</strong> qualquer dano desse tipo que sofrer (após aplicar a resistência).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/GJR3WzxdXuUAAAAC/piccolo-special-beam-cannon.gif\" alt=\"Placeholder GIF\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -151,7 +155,7 @@
         "systemId": "dnd5e",
         "systemVersion": "5.2.5",
         "createdTime": 1789764974730,
-        "modifiedTime": 1789764974730,
+        "modifiedTime": 1797384216675,
         "lastModifiedBy": "Xlx5XgXv68kjaoEi"
       }
     },
@@ -165,7 +169,7 @@
       "_id": "QiDQ4wEJWc4iCExX",
       "name": "Vínculo Arcano",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">Um fio tenso e invisível de ressonância entrelaça o destino do seu golpe ao do alvo.</p><div class=\"et-card-mechanic\"><p>O alvo deve realizar uma [[/save cha dc=15]] (CD 13 + PB). Em uma <strong>falha</strong>, fica vinculado ao conjurador até o fim do combate: uma vez por turno, quando o conjurador sofre dano, o alvo sofre <strong>[[/r 1d4]]</strong> de dano de força; em um <strong>sucesso</strong>, o vínculo dura apenas até o fim do próximo turno do conjurador.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">Um fio tenso e invisível de ressonância entrelaça o destino do seu golpe ao do alvo.</p><div class=\"et-card-mechanic\"><p>O alvo deve realizar uma [[/save cha]] (CD 13 + PB). Em uma <strong>falha</strong>, fica vinculado a você até o fim do combate: uma vez por turno, sempre que você sofrer dano, o alvo sofre <strong>[[/damage 1d4 type=force average]]</strong>; em um <strong>sucesso</strong>, o vínculo dura apenas até o fim do seu próximo turno.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/GJR3WzxdXuUAAAAC/piccolo-special-beam-cannon.gif\" alt=\"Placeholder GIF\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -176,7 +180,7 @@
         "systemId": "dnd5e",
         "systemVersion": "5.2.5",
         "createdTime": 1789764974950,
-        "modifiedTime": 1789764974950,
+        "modifiedTime": 1797384216675,
         "lastModifiedBy": "Xlx5XgXv68kjaoEi"
       }
     },
@@ -190,7 +194,7 @@
       "_id": "m7lIfYS3O85DBW3W",
       "name": "Rastreio Arcano",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">Uma marca luminosa pulsa sobre o alvo, denunciando cada passo seu como um farol.</p><div class=\"et-card-mechanic\"><p>Até o fim do combate, o alvo fica marcado por um rastreador arcano. O conjurador sempre sabe a posição do alvo, e o alvo não consegue se beneficiar de não ser visto contra o conjurador.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">Uma marca luminosa pulsa sobre o alvo, denunciando cada passo seu como um farol.</p><div class=\"et-card-mechanic\"><p>Até o fim do combate, o alvo fica marcado por um sinal arcano: você sempre sabe a <strong>posição exata</strong> dele, e ele não pode se beneficiar de invisibilidade ou de não estar visível contra você.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/GJR3WzxdXuUAAAAC/piccolo-special-beam-cannon.gif\" alt=\"Placeholder GIF\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -201,7 +205,7 @@
         "systemId": "dnd5e",
         "systemVersion": "5.2.5",
         "createdTime": 1789764974991,
-        "modifiedTime": 1789764974991,
+        "modifiedTime": 1797384216675,
         "lastModifiedBy": "Xlx5XgXv68kjaoEi"
       }
     },
@@ -215,7 +219,7 @@
       "_id": "rZQyiLRmOIk2z9Vu",
       "name": "Golpe do Aliado",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">O compasso do seu feitiço ecoa na arma de um companheiro próximo, carregando o próximo golpe dele com força esmagadora.</p><div class=\"et-card-mechanic\"><p>O conjurador escolhe um aliado dentro do alcance do feitiço. Até o fim do próximo turno do conjurador, <strong>uma vez por turno</strong>, quando esse aliado acertar um ataque, ele adiciona <strong>+[[/r 2d6]]</strong> de dano de impacto e empurra o alvo <strong>10 ft</strong>.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">O compasso do seu feitiço ecoa na arma de um companheiro próximo, carregando o próximo golpe dele com força esmagadora.</p><div class=\"et-card-mechanic\"><p>Você escolhe um aliado dentro do alcance do feitiço. Até o fim do seu próximo turno, <strong>uma vez por turno</strong>, quando esse aliado acertar um ataque, ele causa <strong>+[[/damage 2d6 type=bludgeoning average]]</strong> de dano adicional e empurra o alvo <strong>10 ft</strong> para longe dele.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/GJR3WzxdXuUAAAAC/piccolo-special-beam-cannon.gif\" alt=\"Placeholder GIF\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -226,7 +230,7 @@
         "systemId": "dnd5e",
         "systemVersion": "5.2.5",
         "createdTime": 1789764976942,
-        "modifiedTime": 1789764976942,
+        "modifiedTime": 1797384216675,
         "lastModifiedBy": "Xlx5XgXv68kjaoEi"
       }
     },
@@ -240,7 +244,7 @@
       "_id": "3EpqBq3fYdfIk3nJ",
       "name": "Supressão Arcana",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">O feitiço deixa uma vibração sufocante entranhada no alvo, sacudindo seu corpo de dentro para fora.</p><div class=\"et-card-mechanic\"><p>No início do turno do alvo, [[/save con dc=15]] (CD 13 + PB): falha = [[/r 1d4]] de dano de força. Sucesso = o efeito termina.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">O feitiço deixa uma vibração sufocante entranhada no alvo, sacudindo seu corpo de dentro para fora.</p><div class=\"et-card-mechanic\"><p>No início de cada turno do alvo (até o fim do combate), ele deve realizar uma [[/save con]] (CD 13 + PB). Em uma <strong>falha</strong>, sofre <strong>[[/damage 1d4 type=force average]]</strong>; em um <strong>sucesso</strong>, o efeito termina.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/GJR3WzxdXuUAAAAC/piccolo-special-beam-cannon.gif\" alt=\"Placeholder GIF\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -251,7 +255,7 @@
         "systemId": "dnd5e",
         "systemVersion": "5.2.5",
         "createdTime": 1789764980850,
-        "modifiedTime": 1789764980850,
+        "modifiedTime": 1797384216675,
         "lastModifiedBy": "Xlx5XgXv68kjaoEi"
       }
     },
@@ -265,7 +269,7 @@
       "_id": "N8hanT1vDZCfiU8H",
       "name": "Escudo Mágico",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">A tensão restante da conjuração se fecha ao seu redor como uma casca translúcida e firme.</p><div class=\"et-card-mechanic\"><p>O conjurador ganha 2d4+2 pontos de vida temporários.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">A tensão restante da conjuração se fecha ao seu redor como uma casca translúcida e firme.</p><div class=\"et-card-mechanic\"><p>Você ganha [[/heal formula=2d4+2 type=temphp average]] <strong>pontos de vida temporários</strong>.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/GJR3WzxdXuUAAAAC/piccolo-special-beam-cannon.gif\" alt=\"Placeholder GIF\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -276,7 +280,7 @@
         "systemId": "dnd5e",
         "systemVersion": "5.2.5",
         "createdTime": 1789764981929,
-        "modifiedTime": 1789764981929,
+        "modifiedTime": 1797384216675,
         "lastModifiedBy": "Xlx5XgXv68kjaoEi"
       }
     },
@@ -290,7 +294,7 @@
       "_id": "yMIerd89EMJdehTh",
       "name": "Envenenamento Arcano",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">A dissonância do feitiço perturba o equilíbrio interno do alvo, espalhando um mal-estar venenoso por suas veias.</p><div class=\"et-card-mechanic\"><p>[[/save con dc=15]] (CD 13 + PB): falha = o alvo fica &amp;Reference[poisoned] por [[/r 1d4]] rodadas. O alvo pode repetir o teste ao fim de cada turno para encerrar o efeito antecipadamente.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">A dissonância do feitiço perturba o equilíbrio interno do alvo, espalhando um mal-estar venenoso por suas veias.</p><div class=\"et-card-mechanic\"><p>O alvo deve realizar uma [[/save con]] (CD 13 + PB). Em uma <strong>falha</strong>, fica &amp;Reference[poisoned] por <strong>[[/r 1d4]] rodadas</strong> (podendo repetir a salvaguarda ao final de cada um de seus turnos para encerrar o efeito antecipadamente).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/GJR3WzxdXuUAAAAC/piccolo-special-beam-cannon.gif\" alt=\"Placeholder GIF\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -301,7 +305,7 @@
         "systemId": "dnd5e",
         "systemVersion": "5.2.5",
         "createdTime": 1789764983001,
-        "modifiedTime": 1789764983001,
+        "modifiedTime": 1797384216675,
         "lastModifiedBy": "Xlx5XgXv68kjaoEi"
       }
     },
@@ -315,7 +319,7 @@
       "_id": "sflDjweVILtc7414",
       "name": "Invocação Caótica",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">O impacto do feitiço rasga um atalho súbito no ar com um estalo seco, puxando uma criatura elemental agitada para o meio da batalha.</p><div class=\"et-card-mechanic\"><p>Uma criatura elemental caótica aparece ao lado do alvo e luta pelo conjurador por 1d4 rodadas. O Mestre tem as estatísticas da criatura. Ela prioriza atacar o alvo, mas usará qualquer meio para chegar até ele, mesmo atacando outros pelo caminho. Banimento e Dispel Magic matam a criatura, mas precisam passar no CD de magia do conjurador.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">O impacto do feitiço rasga um atalho súbito no ar com um estalo seco, puxando uma criatura elemental agitada para o meio da batalha.</p><div class=\"et-card-mechanic\"><p>Uma criatura elemental caótica surge em um espaço desocupado adjacente ao alvo e luta a seu favor por <strong>[[/r 1d4]] rodadas</strong>, agindo imediatamente após o seu turno (o Mestre possui as estatísticas da criatura). Ela prioriza atacar o alvo, usando qualquer meio para alcançá-lo mesmo que precise atacar outras criaturas no caminho. A criatura é dissipada imediatamente por <em>Banishment</em> (caso falhe na salvaguarda) ou por <em>Dispel Magic</em> (teste contra a sua CD de magia).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/GJR3WzxdXuUAAAAC/piccolo-special-beam-cannon.gif\" alt=\"Placeholder GIF\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -326,7 +330,7 @@
         "systemId": "dnd5e",
         "systemVersion": "5.2.5",
         "createdTime": 1789764984023,
-        "modifiedTime": 1789764984023,
+        "modifiedTime": 1797384216675,
         "lastModifiedBy": "Xlx5XgXv68kjaoEi"
       }
     },
@@ -340,7 +344,7 @@
       "_id": "9xslNkRU6J7tmRZ4",
       "name": "Nevoeiro de Poder",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">A luz ao seu redor se dobra e se desfaz em uma bruma trêmula, ocultando sua silhueta dos olhos inimigos.</p><div class=\"et-card-mechanic\"><p>O conjurador fica &amp;Reference[invisible] até o fim do próximo turno ou até atacar.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">A luz ao seu redor se dobra e se desfaz em uma bruma trêmula, ocultando sua silhueta dos olhos inimigos.</p><div class=\"et-card-mechanic\"><p>Você fica &amp;Reference[invisible] até o fim do seu próximo turno, ou até realizar um ataque ou conjurar uma magia.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/GJR3WzxdXuUAAAAC/piccolo-special-beam-cannon.gif\" alt=\"Placeholder GIF\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -351,7 +355,7 @@
         "systemId": "dnd5e",
         "systemVersion": "5.2.5",
         "createdTime": 1789764984835,
-        "modifiedTime": 1789764984835,
+        "modifiedTime": 1797384216675,
         "lastModifiedBy": "Xlx5XgXv68kjaoEi"
       }
     },
@@ -365,7 +369,7 @@
       "_id": "00HPm7SOGFO39q0C",
       "name": "Campo Magnético Arcano",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">O impacto dobra o espaço por um instante, criando um puxão súbito que arrasta tudo ao redor em direção ao alvo.</p><div class=\"et-card-mechanic\"><p>Criaturas em <strong>20 ft</strong> do alvo devem fazer uma [[/save str dc=15]] (CD 13 + PB) ou serão puxadas <strong>10 ft</strong> em direção ao alvo. O conjurador é imune a este efeito.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">O impacto dobra o espaço por um instante, criando um puxão súbito que arrasta tudo ao redor em direção ao alvo.</p><div class=\"et-card-mechanic\"><p>Cada outra criatura em até <strong>20 ft</strong> do alvo (exceto você) deve realizar uma [[/save str]] (CD 13 + PB) ou será puxada até <strong>10 ft</strong> em direção ao alvo.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/GJR3WzxdXuUAAAAC/piccolo-special-beam-cannon.gif\" alt=\"Placeholder GIF\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -376,7 +380,7 @@
         "systemId": "dnd5e",
         "systemVersion": "5.2.5",
         "createdTime": 1789764986347,
-        "modifiedTime": 1789764986347,
+        "modifiedTime": 1797384216675,
         "lastModifiedBy": "Xlx5XgXv68kjaoEi"
       }
     },
@@ -390,7 +394,7 @@
       "_id": "mjd5XxCNICJZ2VSi",
       "name": "Fôlego Arcano",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">O compasso perfeito da conjuração alivia a fadiga do esforço, abrindo fôlego momentâneo para novos feitiços.</p><div class=\"et-card-mechanic\"><p>O conjurador recebe <strong>[[/r 1d4]] níveis de espaço de magia temporários</strong> (divididos como desejar, máximo 3º círculo), disponíveis apenas <strong>até o fim do combate</strong>.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">O compasso perfeito da conjuração alivia a fadiga do esforço, abrindo fôlego momentâneo para novos feitiços.</p><div class=\"et-card-mechanic\"><p>Você recebe <strong>[[/r 1d4]] níveis de espaço de magia temporários</strong> (que podem ser divididos como desejar em espaços de até 3º círculo — por exemplo, um resultado 3 pode gerar um espaço de 3º círculo, um de 2º e um de 1º, ou três de 1º). Esses espaços existem apenas <strong>até o fim do combate</strong>.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/GJR3WzxdXuUAAAAC/piccolo-special-beam-cannon.gif\" alt=\"Placeholder GIF\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -401,7 +405,7 @@
         "systemId": "dnd5e",
         "systemVersion": "5.2.5",
         "createdTime": 1789764988617,
-        "modifiedTime": 1789764988617,
+        "modifiedTime": 1797384216675,
         "lastModifiedBy": "Xlx5XgXv68kjaoEi"
       }
     },
@@ -415,7 +419,7 @@
       "_id": "cqepVnGGdU234SP3",
       "name": "Visão do Futuro",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">Por um breve instante, o ritmo do combate se torna cristalino diante dos seus olhos, revelando o próximo passo dos inimigos antes que aconteça.</p><div class=\"et-card-mechanic\"><p>Ataques contra o conjurador têm desvantagem e o conjurador tem <strong>vantagem em salvaguardas de Destreza</strong> até o fim do seu próximo turno.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">Por um breve instante, o ritmo do combate se torna cristalino diante dos seus olhos, revelando o próximo passo dos inimigos antes que aconteça.</p><div class=\"et-card-mechanic\"><p>Até o fim do seu próximo turno, jogadas de ataque contra você têm <strong>desvantagem</strong> e você tem <strong>vantagem</strong> em salvaguardas de Destreza.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/GJR3WzxdXuUAAAAC/piccolo-special-beam-cannon.gif\" alt=\"Placeholder GIF\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -426,7 +430,7 @@
         "systemId": "dnd5e",
         "systemVersion": "5.2.5",
         "createdTime": 1789764989000,
-        "modifiedTime": 1789764989000,
+        "modifiedTime": 1797384216675,
         "lastModifiedBy": "Xlx5XgXv68kjaoEi"
       }
     },
@@ -440,7 +444,7 @@
       "_id": "wVrXiSpWlX9BE6eB",
       "name": "Fúria Arcana",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">Todo o seu foco e cadência se alinham em um ponto perfeito, preparando uma conjuração de força avassaladora.</p><div class=\"et-card-mechanic\"><p>O próximo feitiço que o conjurador lançar até o fim do seu próximo turno causa <strong>dano máximo</strong> (sem rolagem de dados).</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">Todo o seu foco e cadência se alinham em um ponto perfeito, preparando uma conjuração de força avassaladora.</p><div class=\"et-card-mechanic\"><p>O próximo feitiço que você lançar até o fim do seu próximo turno causa <strong>dano máximo</strong> em sua rolagem inicial de dano (sem rolar os dados).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/GJR3WzxdXuUAAAAC/piccolo-special-beam-cannon.gif\" alt=\"Placeholder GIF\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -451,7 +455,7 @@
         "systemId": "dnd5e",
         "systemVersion": "5.2.5",
         "createdTime": 1789764989330,
-        "modifiedTime": 1789764989330,
+        "modifiedTime": 1797384216675,
         "lastModifiedBy": "Xlx5XgXv68kjaoEi"
       }
     },
@@ -465,7 +469,7 @@
       "_id": "0hmieKM8gbNKYw6X",
       "name": "Bebida Arcana",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">Um surto de tontura atinge o alvo em cheio, embaralhando seus passos e sua fala como se tivesse virado três canecas de uma só vez.</p><div class=\"et-card-mechanic\"><p>O alvo deve realizar uma [[/save con dc=15]] (CD 13 + PB). Em uma <strong>falha</strong>, fica magicamente embriagado por 1 minuto (sofre desvantagem em ataques, testes de habilidade e salvaguardas de Sabedoria, falando em discurso embolado; pode repetir a [[/save con dc=15]] (CD 13 + PB) ao fim de cada turno para encerrar); em um <strong>sucesso</strong>, sofre os efeitos apenas até o fim do próximo turno dele.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">Um surto de tontura atinge o alvo em cheio, embaralhando seus passos e sua fala como se tivesse virado três canecas de uma só vez.</p><div class=\"et-card-mechanic\"><p>O alvo deve realizar uma [[/save con]] (CD 13 + PB). Em uma <strong>falha</strong>, fica magicamente embriagado por <strong>1 minuto</strong>: fala de forma embolada e sofre <strong>desvantagem</strong> em jogadas de ataque, testes de habilidade e salvaguardas de Sabedoria (podendo repetir a [[/save con]] (CD 13 + PB) ao final de cada um de seus turnos para encerrar o efeito). Em um <strong>sucesso</strong>, sofre esses efeitos apenas até o fim do próximo turno dele.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/GJR3WzxdXuUAAAAC/piccolo-special-beam-cannon.gif\" alt=\"Placeholder GIF\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -476,7 +480,7 @@
         "systemId": "dnd5e",
         "systemVersion": "5.2.5",
         "createdTime": 1789764989522,
-        "modifiedTime": 1789764989522,
+        "modifiedTime": 1797384216675,
         "lastModifiedBy": "Xlx5XgXv68kjaoEi"
       }
     },
@@ -490,7 +494,7 @@
       "_id": "GD66jlablfozQJtB",
       "name": "Feitiço em Cascata",
       "img": "icons/svg/d20-black.svg",
-      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">A cadência do feitiço ganha impulso próprio e ricocheteia pelo campo de batalha, saltando de alvo em alvo sem perder força.</p><div class=\"et-card-mechanic\"><p>O feitiço encadeia para outro alvo escolhido pelo conjurador dentro do alcance, originando-se do alvo anterior. Se o novo ataque também for crítico, ele encadeia novamente. A <strong>margem de crítico expande em 1 a cada encadeamento</strong> (19+ no 1º salto, 18+ no 2º, 17+ no 3º, e assim por diante). Continua até falhar em obter um crítico, não haver mais alvos disponíveis ou o conjurador escolher parar. Cada criatura só pode ser atingida uma vez na cascata.</p></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · MÁGICO</span></div><p class=\"et-card-lore\">A cadência do feitiço ganha impulso próprio e ricocheteia pelo campo de batalha, saltando de alvo em alvo sem perder força.</p><div class=\"et-card-mechanic\"><p>O feitiço salta para outro alvo à sua escolha dentro do alcance do feitiço (medido a partir do alvo anterior), permitindo que você realize imediatamente uma <strong>nova jogada de ataque mágico</strong> contra ele (sem custo de ação). Em um acerto, o novo alvo sofre o dano normal do feitiço; se esse ataque também for um <strong>acerto crítico</strong>, o feitiço salta novamente. A cada salto, a <strong>margem de crítico expande em 1</strong> (19+ no 1º salto, 18+ no 2º, 17+ no 3º, e assim por diante). A cascata continua até você errar, obter um acerto não crítico, não haver mais alvos válidos ou escolher parar. Cada criatura só pode ser atingida uma vez.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/GJR3WzxdXuUAAAAC/piccolo-special-beam-cannon.gif\" alt=\"Placeholder GIF\" /></div></div>",
       "drawn": false,
       "flags": {},
       "_stats": {
@@ -501,7 +505,7 @@
         "systemId": "dnd5e",
         "systemVersion": "5.2.5",
         "createdTime": 1789764991741,
-        "modifiedTime": 1789764991741,
+        "modifiedTime": 1797384216675,
         "lastModifiedBy": "Xlx5XgXv68kjaoEi"
       }
     }
@@ -523,7 +527,7 @@
     "systemId": "dnd5e",
     "systemVersion": "5.2.5",
     "createdTime": 1789764970805,
-    "modifiedTime": 1795045881118,
+    "modifiedTime": 1797444225813,
     "lastModifiedBy": "Xlx5XgXv68kjaoEi"
   },
   "formula": "1d20",

@@ -72,13 +72,13 @@
         "systemId": null,
         "systemVersion": null,
         "createdTime": null,
-        "modifiedTime": 1789938143564,
-        "lastModifiedBy": "Xlx5XgXv68kjaoEi",
+        "modifiedTime": 1797262271698,
+        "lastModifiedBy": "eXCLpvUrEqp7RAwl",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · DESARMADA</span></div><p class=\"et-card-lore\">Seu dedo trava em ângulo errado no meio do soco/chute. A dor sobe pelo braço/perna como um raio, e seus companheiros ouvem o estalo.</p><div class=\"et-card-mechanic\"><p><strong>Dilema:</strong> Até o fim do seu próximo turno, seus ataques têm desvantagem — <strong>ou</strong> você pode ignorar a desvantagem forçando a articulação machucada, sofrendo <strong>[[/r 1d4]]</strong> de dano contundente a cada ataque que realizar. (Se você possuir a característica <em>Ambidestro</em>, sofre apenas <strong>1 ponto de dano</strong> por ataque ao forçar.)</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/yuzkM_PW5ZcAAAAC/iino-miko-iino.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · DESARMADA</span></div><p class=\"et-card-lore\">Seu dedo trava em ângulo errado no meio do soco/chute. A dor sobe pelo braço/perna como um raio, e seus companheiros ouvem o estalo.</p><div class=\"et-card-mechanic\"><p><strong>Dilema:</strong> Até o fim do seu próximo turno, seus ataques têm desvantagem — <strong>ou</strong> você pode ignorar a desvantagem forçando a articulação machucada, sofrendo <strong>[[/r 1d4]]</strong> de dano contundente a cada ataque que realizar. (Se você possuir a característica <em>Ambidestro</em>, sofre apenas <strong>1 ponto de dano</strong> por ataque ao forçar.)</p></div><div class=\"et-card-media\"><img src=\"https://media.tenor.com/tECSmgoDG6kAAAAd/brahmanandam-pain.gif\" /></div></div>",
       "name": "Dedo Travado",
       "documentUuid": null
     },
@@ -182,7 +182,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · DESARMADA</span></div><p class=\"et-card-lore\">O ombro estala com um som que todos ao redor ouvem. Seu braço dominante cai mole ao lado do corpo como um pano molhado.</p><div class=\"et-card-mechanic\"><p>Você sofre desvantagem em jogadas de ataque corpo a corpo e testes de Força até recolocá-lo no lugar — gastando uma <strong>Ação Bônus</strong> e passando em uma [[/save con dc=15]] (CD 13 + PB) — ou até receber <strong>5 ou mais pontos de vida de cura</strong> de uma única fonte. O efeito encerra automaticamente ao fim do combate.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/DXCbXEo1mawAAAAd/good-game.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · DESARMADA</span></div><p class=\"et-card-lore\">O ombro estala com um som que todos ao redor ouvem. Seu braço dominante cai mole ao lado do corpo como um pano molhado.</p><div class=\"et-card-mechanic\"><p>Você sofre desvantagem em jogadas de ataque corpo a corpo e testes de Força até recolocá-lo no lugar — gastando uma <strong>Ação Bônus</strong> e passando em uma [[/save con]] (CD 13 + PB) — ou até receber <strong>5 ou mais pontos de vida de cura</strong> de uma única fonte. O efeito encerra automaticamente ao fim do combate.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/DXCbXEo1mawAAAAd/good-game.gif\" /></div></div>",
       "name": "Ombro Deslocado",
       "documentUuid": null
     },
@@ -254,13 +254,13 @@
         "systemId": null,
         "systemVersion": null,
         "createdTime": null,
-        "modifiedTime": 1789943497968,
-        "lastModifiedBy": "Xlx5XgXv68kjaoEi",
+        "modifiedTime": 1797261502115,
+        "lastModifiedBy": "eXCLpvUrEqp7RAwl",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · DESARMADA</span></div><p class=\"et-card-lore\">Seu soco passa tão longe do alvo que a força do golpe gira você como um pião de praça central. Você cambaleia, tenta se equilibrar, e termina sentado no chão com a dignidade ferida e os olhos arregalados.</p><div class=\"et-card-mechanic\"><p>Você fica &amp;Reference[prone].</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/4Yprn4FzFOkAAAAd/spinning-lisasourcandy.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · DESARMADA</span></div><p class=\"et-card-lore\">Seu soco passa tão longe do alvo que a força do golpe gira você como um pião da casa própria. Você cambaleia, tenta se equilibrar, e termina sentado no chão com a dignidade ferida e os olhos arregalados.</p><div class=\"et-card-mechanic\"><p>Você fica &amp;Reference[prone].</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/26eNpV4EbKgAAAAd/pi%C3%A3o-da-casa-propria-silvio-santos.gif\" /></div></div>",
       "name": "Pião da Casa Própria",
       "documentUuid": null
     },
@@ -338,7 +338,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · DESARMADA</span></div><p class=\"et-card-lore\">No impulso desastrado do golpe, você bate a cabeça com força e o mundo gira em estrelas diante dos seus olhos.</p><div class=\"et-card-mechanic\"><p>Realize uma [[/save con dc=15]] (CD 13 + PB). Em um <strong>sucesso</strong>, você fica apenas <strong>Lento</strong> até o início do seu próximo turno. Em uma <strong>falha</strong>, você fica confuso: no início do seu próximo turno, role 1d10 na tabela abaixo para definir seu comportamento:</p><table><thead><tr><th>1d10</th><th>Comportamento</th></tr></thead><tbody><tr><td>1</td><td>A criatura usa todo o seu movimento para se mover em uma direção aleatória (1d8). A criatura não realiza uma ação neste turno.</td></tr><tr><td>2-6</td><td>A criatura não se move nem realiza ações neste turno.</td></tr><tr><td>7-8</td><td>A criatura usa sua ação para realizar um ataque corpo a corpo contra uma criatura aleatória ao seu alcance. Se não houver nenhuma, não faz nada neste turno.</td></tr><tr><td>9-10</td><td>A criatura pode agir e se mover normalmente.</td></tr></tbody></table></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/dwVkKNY2s1MAAAAd/pokemon-piplup.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · DESARMADA</span></div><p class=\"et-card-lore\">No impulso desastrado do golpe, você bate a cabeça com força e o mundo gira em estrelas diante dos seus olhos.</p><div class=\"et-card-mechanic\"><p>Realize uma [[/save con]] (CD 13 + PB). Em um <strong>sucesso</strong>, você fica apenas <strong>Lento</strong> até o início do seu próximo turno. Em uma <strong>falha</strong>, você fica confuso: no início do seu próximo turno, role 1d10 na tabela abaixo para definir seu comportamento:</p><table><thead><tr><th>1d10</th><th>Comportamento</th></tr></thead><tbody><tr><td>1</td><td>A criatura usa todo o seu movimento para se mover em uma direção aleatória (1d8). A criatura não realiza uma ação neste turno.</td></tr><tr><td>2-6</td><td>A criatura não se move nem realiza ações neste turno.</td></tr><tr><td>7-8</td><td>A criatura usa sua ação para realizar um ataque corpo a corpo contra uma criatura aleatória ao seu alcance. Se não houver nenhuma, não faz nada neste turno.</td></tr><tr><td>9-10</td><td>A criatura pode agir e se mover normalmente.</td></tr></tbody></table></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/dwVkKNY2s1MAAAAd/pokemon-piplup.gif\" /></div></div>",
       "name": "Bateu a Cabeça",
       "documentUuid": null
     },
@@ -364,7 +364,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · DESARMADA</span></div><p class=\"et-card-lore\">Seu corpo trai suas intenções — em vez de acertar o inimigo, você instintivamente empurra o aliado mais próximo para fora do caminho, ou se joga na frente dele. Seu ataque é desperdiçado.</p><div class=\"et-card-mechanic\"><p>Você não pode realizar ações hostis até o início do seu próximo turno. Se houver uma criatura não hostil próxima, ela deve realizar uma [[/save str dc=15]] ou [[/save dex dc=15]] (CD 13 + PB), e se falhar será empurrada <strong>5 ft</strong> na direção oposta a você.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/Cwjp3AGG1zwAAAAd/penguin.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · DESARMADA</span></div><p class=\"et-card-lore\">Seu corpo trai suas intenções — em vez de acertar o inimigo, você instintivamente empurra o aliado mais próximo para fora do caminho, ou se joga na frente dele. Seu ataque é desperdiçado.</p><div class=\"et-card-mechanic\"><p>Você não pode realizar ações hostis até o início do seu próximo turno. Se houver uma criatura não hostil próxima, ela deve realizar uma [[/save str]] ou [[/save dex]] (CD 13 + PB), e se falhar será empurrada <strong>5 ft</strong> na direção oposta a você.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/Cwjp3AGG1zwAAAAd/penguin.gif\" /></div></div>",
       "name": "Impulso de Proteção",
       "documentUuid": null
     },
@@ -390,7 +390,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · DESARMADA</span></div><p class=\"et-card-lore\">Seu golpe telegrafado deixa uma brecha limpa — o adversário lê o movimento com perfeição e se lança em uma rolagem acrobática impecável.</p><div class=\"et-card-mechanic\"><p>Se o alvo do ataque tem 0 de deslocamento por qualquer motivo que não seja por estar agarrado, rerole a tabela.</p><p>O alvo do ataque pode usar uma <strong>Reação</strong> e realizar um [[/check acr dc=15]] (CD 13 + PB). Em um sucesso, ele se move uma distância em <strong>ft</strong> igual ao resultado do teste (arredondada para múltiplos de <strong>5 ft</strong>), desviando dos ataques sem provocar ataques de oportunidade.</p><p>Se o alvo estava agarrado, quem estava o agarrando deve ser bem-sucedido em um [[/check ath]] (CD igual ao teste de Acrobacia do alvo) para manter o agarrão e impedir que ele se mova.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/IvqVuIJx6mUAAAAd/elden-ring.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · DESARMADA</span></div><p class=\"et-card-lore\">Seu golpe telegrafado deixa uma brecha limpa — o adversário lê o movimento com perfeição e se lança em uma rolagem acrobática impecável.</p><div class=\"et-card-mechanic\"><p>Se o alvo do ataque tem 0 de deslocamento por qualquer motivo que não seja por estar agarrado, rerole a tabela.</p><p>O alvo do ataque pode usar uma <strong>Reação</strong> e realizar um [[/check acr]] (CD 13 + PB). Em um sucesso, ele se move uma distância em <strong>ft</strong> igual ao resultado do teste (arredondada para múltiplos de <strong>5 ft</strong>), desviando dos ataques sem provocar ataques de oportunidade.</p><p>Se o alvo estava agarrado, quem estava o agarrando deve ser bem-sucedido em um [[/check ath]] (CD igual ao teste de Acrobacia do alvo) para manter o agarrão e impedir que ele se mova.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/IvqVuIJx6mUAAAAd/elden-ring.gif\" /></div></div>",
       "name": "PvP em Souls Like",
       "documentUuid": null
     },
@@ -416,7 +416,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · DESARMADA</span></div><p class=\"et-card-lore\">Você dá mal jeito na execução do ataque e torce o pé.</p><div class=\"et-card-mechanic\"><p>Você fica <strong>Lento</strong> até o final do seu próximo turno ou até receber qualquer cura mágica. Além disso, você deve passar em uma [[/save con dc=15]] (CD 13 + PB) ou ficará &amp;Reference[prone].</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/StDzQsd1-cQAAAAd/markiplier-creepy.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · DESARMADA</span></div><p class=\"et-card-lore\">Você dá mal jeito na execução do ataque e torce o pé.</p><div class=\"et-card-mechanic\"><p>Você fica <strong>Lento</strong> até o final do seu próximo turno ou até receber qualquer cura mágica. Além disso, você deve passar em uma [[/save con]] (CD 13 + PB) ou ficará &amp;Reference[prone].</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/StDzQsd1-cQAAAAd/markiplier-creepy.gif\" /></div></div>",
       "name": "Pé Torcido",
       "documentUuid": null
     },
@@ -442,7 +442,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · DESARMADA</span></div><p class=\"et-card-lore\">Você se mete em uma posição desajeitada e acaba preso no próprio impulso.</p><div class=\"et-card-mechanic\"><p>Você fica &amp;Reference[restrained]. Usando uma <strong>Ação Bônus</strong> (ou gastando metade do seu deslocamento), faça um [[/check ath dc=15]] ou [[/check acr dc=15]] (CD 13 + PB), libertando-se em um sucesso. O efeito também encerra imediatamente se você sair do seu espaço atual.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/ZliCxFlu6hwAAAAd/kitty-cute-kitty.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · DESARMADA</span></div><p class=\"et-card-lore\">Você se mete em uma posição desajeitada e acaba preso no próprio impulso.</p><div class=\"et-card-mechanic\"><p>Você fica &amp;Reference[restrained]. Usando uma <strong>Ação Bônus</strong> (ou gastando metade do seu deslocamento), faça um [[/check ath]] ou [[/check acr]] (CD 13 + PB), libertando-se em um sucesso. O efeito também encerra imediatamente se você sair do seu espaço atual.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/ZliCxFlu6hwAAAAd/kitty-cute-kitty.gif\" /></div></div>",
       "name": "Rabo Preso",
       "documentUuid": null
     },
@@ -462,13 +462,13 @@
         "systemId": null,
         "systemVersion": null,
         "createdTime": null,
-        "modifiedTime": 1789944117626,
-        "lastModifiedBy": "Xlx5XgXv68kjaoEi",
+        "modifiedTime": 1797261977829,
+        "lastModifiedBy": "eXCLpvUrEqp7RAwl",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · DESARMADA</span></div><p class=\"et-card-lore\">No meio do golpe, uma realização profunda o atinge: violência não é a resposta. Sua mão hesita, e o momento se perde.</p><div class=\"et-card-mechanic\"><p>Você não pode realizar ações hostis até o final do seu próximo turno. No início do seu próximo turno, pode tentar uma [[/save wis dc=15]] (CD 13 + PB) para superar a crise de fé e agir normalmente. Se falhar, só pode usar Esquiva ou Recuar.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/dXZniYoGoQoAAAAC/nervous-nervous-anime.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · DESARMADA</span></div><p class=\"et-card-lore\">No meio do golpe, uma realização profunda o atinge: violência não é a resposta. Sua mão hesita, e o momento se perde.</p><div class=\"et-card-mechanic\"><p>Você não pode realizar ações hostis até o final do seu próximo turno. No início do seu próximo turno, pode tentar uma [[/save wis]] (CD 13 + PB) para superar a crise de fé e agir normalmente. Se falhar, só pode usar &amp;Reference[dodge] ou &amp;Reference[disengage].</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/dXZniYoGoQoAAAAC/nervous-nervous-anime.gif\" /></div></div>",
       "name": "Epifania Inoportuna",
       "documentUuid": null
     },
@@ -488,13 +488,13 @@
         "systemId": null,
         "systemVersion": null,
         "createdTime": null,
-        "modifiedTime": 1789944163761,
-        "lastModifiedBy": "Xlx5XgXv68kjaoEi",
+        "modifiedTime": 1797262042215,
+        "lastModifiedBy": "eXCLpvUrEqp7RAwl",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · DESARMADA</span></div><p class=\"et-card-lore\">Ao avançar de mãos vazias, o brilho frio da ameaça do adversário desperta um pavor instintivo difícil de conter.</p><div class=\"et-card-mechanic\"><p>Se você é imune a &amp;Reference[frightened], rerole a tabela. Caso contrário, faça uma [[/save wis dc=15]] (CD 13 + PB): em uma <strong>falha</strong>, você fica &amp;Reference[frightened] pelo alvo até o fim do combate (podendo repetir a salvaguarda no fim de cada turno para encerrar); em um <strong>sucesso</strong>, fica &amp;Reference[frightened] apenas até o fim do seu próximo turno.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/dTBB2FfnBVUAAAAC/hot-horror.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · DESARMADA</span></div><p class=\"et-card-lore\">Ao avançar de mãos vazias, o brilho frio da ameaça do adversário desperta um pavor instintivo difícil de conter.</p><div class=\"et-card-mechanic\"><p>Se você é imune a &amp;Reference[frightened], rerole a tabela. Caso contrário, faça uma [[/save wis]] (CD 13 + PB): em uma <strong>falha</strong>, você fica &amp;Reference[frightened] pelo alvo até o fim do combate (podendo repetir a salvaguarda no fim de cada um dos seus turnos para encerrar); em um <strong>sucesso</strong>, fica &amp;Reference[frightened] apenas até o fim do seu próximo turno.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/dTBB2FfnBVUAAAAC/hot-horror.gif\" /></div></div>",
       "name": "Ele Está Armado!",
       "documentUuid": null
     },
@@ -534,8 +534,8 @@
     "systemVersion": "2.1.2",
     "coreVersion": "13.351",
     "createdTime": 1681434818871,
-    "modifiedTime": 1795045701514,
-    "lastModifiedBy": "Xlx5XgXv68kjaoEi",
+    "modifiedTime": 1797129722693,
+    "lastModifiedBy": "eXCLpvUrEqp7RAwl",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": {

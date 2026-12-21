@@ -4,6 +4,7 @@ export const KNOWLEDGE_REVOLT_INSTANCE_FLAG = "knowledgeRevolt";
 export const KNOWLEDGE_REVOLT_INT_DISADV_FLAG = "knowledgeRevoltIntDisadvantage";
 export const KNOWLEDGE_REVOLT_STUDY_ADV_FLAG = "knowledgeRevoltStudyAdvantage";
 export const KNOWLEDGE_REVOLT_WHISPERS_ROUND_FLAG = "knowledgeRevoltWhispersRound";
+export const KNOWLEDGE_REVOLT_CONTROL_ITEM_FLAG = "knowledgeRevoltControlAction";
 
 export const SETTING_TOKEN_IMG = "knowledgeRevoltTokenImg";
 export const SETTING_SUMMON_SOUND = "knowledgeRevoltSummonSound";
@@ -16,6 +17,9 @@ export const DEFAULT_WHISPERS_ICON = "icons/magic/perception/eye-ringed-glow-ang
 export const DEFAULT_REBUKE_ICON = "icons/magic/control/debuff-energy-snare-purple-pink.webp";
 export const DEFAULT_INT_DISADV_ICON = "icons/magic/control/fear-fright-mask-orange.webp";
 export const DEFAULT_STUDY_ADV_ICON = "icons/magic/perception/orb-crystal-ball-scrying-blue.webp";
+export const DEFAULT_CHALLENGE_CONTROL_ICON = "icons/magic/control/hypnosis-mesmerism-eye.webp";
+export const DEFAULT_STUDY_CONTROL_ICON = "icons/sundries/books/book-open-purple.webp";
+export const DEFAULT_DISMISS_CONTROL_ICON = "icons/magic/unholy/orb-beam-pink.webp";
 export const DEFAULT_SUMMON_SOUND = "sounds/doors/magic/wall-open.ogg";
 
 export const ROLL_TABLE_ENTRY_TITLE = "Revolta do Conhecimento";
@@ -101,6 +105,18 @@ export const UI_TEXT = {
   rebukeItemCondition: "Quando uma criatura hostil a até 9m conjura uma magia (incluindo truques)",
   rebukeItemDescription: (dc: number) =>
     `<p><em>Reação:</em> Quando uma criatura hostil ao constructo a até 9 metros (30 pés) conjura qualquer magia (incluindo truques), o fragmento aponta o menor vacilo de forma opressiva como um instrutor severo.</p><p>O alvo deve realizar uma <strong>salvaguarda de Sabedoria CD ${dc}</strong>. Em caso de falha, o alvo não sofre dano, mas <strong>não pode realizar Reações até o início do próximo turno dele</strong>.</p>`,
+  controlChallengeItemName: (dc: number) => `Desafio Mental (INT CD ${dc})`,
+  controlChallengeItemDescription: (dc: number) =>
+    `<p><em>Ação Bônus do criador:</em> Solicita o teste de Inteligência (CD ${dc}, com desvantagem salvo se compensada por estudo aliado) para reordenar a própria mente e dissipar este constructo.</p>`,
+  controlStudyItemName: (dc: number) => `Estudar Agarrado (INV CD ${dc})`,
+  controlStudyItemDescription: (dc: number) =>
+    `<p><em>Ação Bônus de quem está agarrando:</em> Quando este constructo estiver sob a condição <strong>Agarrado</strong>, solicita um teste de Inteligência (Investigação) CD ${dc} para estudar os fragmentos de conhecimento da mente do criador.</p>`,
+  controlDismissItemName: "Dissipar Fragmento",
+  controlDismissItemDescription:
+    "<p>Encerra manualmente a manifestação deste Fragmento Revolto, removendo o token, o combatente e a penalidade de Inteligência do criador.</p>",
+  dialogSelectStudierTitle: "Estudar Fragmento Revolto",
+  dialogSelectStudierLabel: "Selecione a criatura que está agarrando e estudando o constructo:",
+  dialogStudyConfirmBtn: "Rolar Investigação",
   intDisadvEffectName: (constructName: string) => `Mente Fragmentada (${constructName})`,
   intDisadvEffectDescription:
     "Ecos do seu próprio saber escaparam da sua mente. Você tem desvantagem em testes de habilidade de Inteligência enquanto o Fragmento Revolto existir.",

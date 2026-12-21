@@ -26,7 +26,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><p class=\"et-card-lore\">A estrutura da arma range de forma ameaçadora no momento do disparo, vibrando como se estivesse prestes a ceder.</p><div class=\"et-card-mechanic\"><p><strong>Dilema Heroico:</strong></p><p><strong>Se a arma for mágica e estiver ativa:</strong> ela sofre <em>Sobrecarga</em> e perde todas as propriedades e bônus mágicos (agindo como uma arma mundana) até ser reativada. Você pode reativá-la automaticamente usando uma <strong>Ação Padrão</strong>, ou tentar reativá-la com uma <strong>Ação Bônus</strong> sendo bem-sucedido em um [[/check arc dc=15]] ou [[/check rel dc=15]] com CD baseada na raridade do item: Comum (CD 10), Incomum (CD 12), Rara (CD 15), Muito Rara (CD 18) ou Lendária/Artefato (CD 20).</p><p><strong>Se a arma for mundana (ou uma arma mágica já sobrecarregada):</strong> ela racha gravemente! Escolha imediatamente: <strong>guardá-la/largá-la</strong> (ela fica inutilizável até ser reparada por um ferreiro ou pela magia <em>Mending</em> fora de combate) <strong>ou forçá-la</strong> para realizar mais 1 último ataque normal, após o qual ela se despedaça permanentemente.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/rzxkutYHamUAAAAd/shoot-fail.gif\" alt=\"Arco quebrando\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><p class=\"et-card-lore\">A estrutura da arma range de forma ameaçadora no momento do disparo, vibrando como se estivesse prestes a ceder.</p><div class=\"et-card-mechanic\"><p><strong>Dilema Heroico:</strong></p><p><strong>Se a arma for mágica e estiver ativa:</strong> ela sofre <em>Sobrecarga</em> e perde todas as propriedades e bônus mágicos (agindo como uma arma mundana) até ser reativada. Você pode reativá-la automaticamente usando uma <strong>Ação Padrão</strong>, ou tentar reativá-la com uma <strong>Ação Bônus</strong> sendo bem-sucedido em um [[/check arc]] ou [[/check rel]] com CD baseada na raridade do item: Comum (CD 10), Incomum (CD 12), Rara (CD 15), Muito Rara (CD 18) ou Lendária/Artefato (CD 20).</p><p><strong>Se a arma for mundana (ou uma arma mágica já sobrecarregada):</strong> ela racha gravemente! Escolha imediatamente: <strong>guardá-la/largá-la</strong> (ela fica inutilizável até ser reparada por um ferreiro ou pela magia <em>Mending</em> fora de combate) <strong>ou forçá-la</strong> para realizar mais 1 último ataque normal, após o qual ela se despedaça permanentemente.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/rzxkutYHamUAAAAd/shoot-fail.gif\" alt=\"Arco quebrando\" /></div></div>",
       "name": "COMO USA ISSO!?",
       "documentUuid": null
     },
@@ -46,7 +46,7 @@
         "systemId": null,
         "systemVersion": null,
         "createdTime": null,
-        "modifiedTime": 1788036358222,
+        "modifiedTime": 1795047544251,
         "lastModifiedBy": "Xlx5XgXv68kjaoEi",
         "compendiumSource": null,
         "duplicateSource": null,
@@ -72,8 +72,8 @@
         "systemId": null,
         "systemVersion": null,
         "createdTime": null,
-        "modifiedTime": 1789758219548,
-        "lastModifiedBy": "Xlx5XgXv68kjaoEi",
+        "modifiedTime": 1795049137487,
+        "lastModifiedBy": "F9RxLOn0JdiWmt8j",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -124,13 +124,13 @@
         "systemId": null,
         "systemVersion": null,
         "createdTime": null,
-        "modifiedTime": 1782398531635,
-        "lastModifiedBy": "Xlx5XgXv68kjaoEi",
+        "modifiedTime": 1797217152217,
+        "lastModifiedBy": "eXCLpvUrEqp7RAwl",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><p class=\"et-card-lore\">A tensão da sua arma falha ou o mecanismo trava.</p><div class=\"et-card-mechanic\"><p>A arma fica inutilizada até você arrumá-la com uma <strong>Ação Bônus</strong>. Para arrumá-la, deve passar em um [[/check dex dc=15]] (CD 13 + PB).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/dpxP7bGoUBYAAAAd/weapon-shoot.gif\" alt=\"Arco falhando a tensão\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><p class=\"et-card-lore\">A tensão da sua arma falha ou o mecanismo trava.</p><div class=\"et-card-mechanic\"><p>A arma fica inutilizada até você arrumá-la com uma <strong>Ação Bônus</strong>. Para arrumá-la, deve passar em um [[/check dex]] (CD 13 + PB).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/dpxP7bGoUBYAAAAd/weapon-shoot.gif\" alt=\"Arco falhando a tensão\" /></div></div>",
       "name": "Mecanismo Emperrado",
       "documentUuid": null
     },
@@ -156,7 +156,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><p class=\"et-card-lore\">A arma escorrega da sua mão no momento do disparo.</p><div class=\"et-card-mechanic\"><p>Role [[/r 1d8]], a arma escorrega da sua mão e voa <strong>10 ft</strong> para uma direção conforme a tabela a seguir:</p><table><tbody><tr><td><p>1d8</p></td><td><p>Direção</p></td></tr><tr><td><p>1</p></td><td><p>Norte</p></td></tr><tr><td><p>2</p></td><td><p>Nordeste</p></td></tr><tr><td><p>3</p></td><td><p>Leste</p></td></tr><tr><td><p>4</p></td><td><p>Sudeste</p></td></tr><tr><td><p>5</p></td><td><p>Sul</p></td></tr><tr><td><p>6</p></td><td><p>Sudoeste</p></td></tr><tr><td><p>7</p></td><td><p>Oeste</p></td></tr><tr><td><p>8</p></td><td><p>Noroeste</p></td></tr></tbody></table><p>Se houver ao menos uma criatura no espaço que a arma cair, ela deve fazer uma [[/save dex dc=15]] (CD 13 + PB) para pegar ou desviar da arma. Se uma criatura não hostil falhar no teste, a arma bate nela causando [[/r 1d4]] de dano de impacto.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/KdqZ8ECad80AAAAd/machine-gun-submachine-gun.gif\" alt=\"Deixando a arma cair\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><p class=\"et-card-lore\">A arma escorrega da sua mão no momento do disparo.</p><div class=\"et-card-mechanic\"><p>Role [[/r 1d8]], a arma escorrega da sua mão e voa <strong>10 ft</strong> para uma direção conforme a tabela a seguir:</p><table><tbody><tr><td><p>1d8</p></td><td><p>Direção</p></td></tr><tr><td><p>1</p></td><td><p>Norte</p></td></tr><tr><td><p>2</p></td><td><p>Nordeste</p></td></tr><tr><td><p>3</p></td><td><p>Leste</p></td></tr><tr><td><p>4</p></td><td><p>Sudeste</p></td></tr><tr><td><p>5</p></td><td><p>Sul</p></td></tr><tr><td><p>6</p></td><td><p>Sudoeste</p></td></tr><tr><td><p>7</p></td><td><p>Oeste</p></td></tr><tr><td><p>8</p></td><td><p>Noroeste</p></td></tr></tbody></table><p>Se houver ao menos uma criatura no espaço que a arma cair, ela deve fazer uma [[/save dex]] (CD 13 + PB) para pegar ou desviar da arma. Se uma criatura não hostil falhar no teste, a arma bate nela causando [[/r 1d4]] de dano de impacto.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/KdqZ8ECad80AAAAd/machine-gun-submachine-gun.gif\" alt=\"Deixando a arma cair\" /></div></div>",
       "name": "Mão Suada",
       "documentUuid": null
     },
@@ -176,8 +176,8 @@
         "systemId": null,
         "systemVersion": null,
         "createdTime": null,
-        "modifiedTime": 1789508285986,
-        "lastModifiedBy": "Xlx5XgXv68kjaoEi",
+        "modifiedTime": 1797262259948,
+        "lastModifiedBy": "eXCLpvUrEqp7RAwl",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -234,7 +234,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><p class=\"et-card-lore\">O disparo sai baixo demais e passa raspando pelos pés de um aliado próximo, prendendo-o no lugar.</p><div class=\"et-card-mechanic\"><p>Seu disparo ricocheteia nos pés do aliado mais próximo de você. Ele deve passar em uma [[/save dex dc=15]] (CD 13 + PB) ou fica &amp;Reference[restrained] até o início do próximo turno dele (ou até receber qualquer cura mágica).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/1fRk3RtHlEoAAAAd/we-are-number-one-robbie-rotten.gif\" alt=\"Preso no chão por flecha\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><p class=\"et-card-lore\">O disparo sai baixo demais e passa raspando pelos pés de um aliado próximo, prendendo-o no lugar.</p><div class=\"et-card-mechanic\"><p>Seu disparo ricocheteia nos pés do aliado mais próximo de você. Ele deve passar em uma [[/save dex]] (CD 13 + PB) ou fica &amp;Reference[restrained] até o início do próximo turno dele (ou até receber qualquer cura mágica).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/1fRk3RtHlEoAAAAd/we-are-number-one-robbie-rotten.gif\" alt=\"Preso no chão por flecha\" /></div></div>",
       "name": "Preso no Chão",
       "documentUuid": null
     },
@@ -260,7 +260,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><p class=\"et-card-lore\">Seu pé de apoio desliza no chão no instante exato em que você solta o disparo.</p><div class=\"et-card-mechanic\"><p>Você deve passar em um [[/check acr dc=15]] (CD 13 + PB), ou ficará &amp;Reference[prone] e seu turno encerra imediatamente.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/irM8uiNlaUMAAAAC/penguin-slide.gif\" alt=\"Escorregando desajeitado\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><p class=\"et-card-lore\">Seu pé de apoio desliza no chão no instante exato em que você solta o disparo.</p><div class=\"et-card-mechanic\"><p>Você deve passar em um [[/check acr]] (CD 13 + PB), ou ficará &amp;Reference[prone] e seu turno encerra imediatamente.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/irM8uiNlaUMAAAAC/penguin-slide.gif\" alt=\"Escorregando desajeitado\" /></div></div>",
       "name": "Escorregão",
       "documentUuid": null
     },
@@ -364,7 +364,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><p class=\"et-card-lore\">Ao armar sua arma, uma memória invade: um tiro falhado, um amigo ferido, um momento de dúvida. Sua mão treme, e o tiro passa ao lado.</p><div class=\"et-card-mechanic\"><p>Você não pode atacar o mesmo alvo que errou até o final do seu próximo turno. Se não houver outro alvo válido, você pode tentar uma [[/save wis dc=15]] (CD 13 + PB) no início do seu próximo turno para superar a memória e agir normalmente.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/BEko-rtMEhIAAAAC/no.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><p class=\"et-card-lore\">Ao armar sua arma, uma memória invade: um tiro falhado, um amigo ferido, um momento de dúvida. Sua mão treme, e o tiro passa ao lado.</p><div class=\"et-card-mechanic\"><p>Você não pode atacar o mesmo alvo que errou até o final do seu próximo turno. Se não houver outro alvo válido, você pode tentar uma [[/save wis]] (CD 13 + PB) no início do seu próximo turno para superar a memória e agir normalmente.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/BEko-rtMEhIAAAAC/no.gif\" /></div></div>",
       "name": "Sombra do Passado",
       "documentUuid": null
     },
@@ -384,13 +384,13 @@
         "systemId": null,
         "systemVersion": null,
         "createdTime": null,
-        "modifiedTime": 1789758129998,
-        "lastModifiedBy": "Xlx5XgXv68kjaoEi",
+        "modifiedTime": 1797207014630,
+        "lastModifiedBy": "eXCLpvUrEqp7RAwl",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><p class=\"et-card-lore\">Seu disparo erra o alvo e estilhaça o terreno ao redor dele, levantando uma nuvem de escombros e poeira.</p><div class=\"et-card-mechanic\"><p>O alvo ganha <strong>Meia Cobertura (+2 na CA)</strong> contra seus ataques até ele se mover ou você mudar de posição.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/sDY970t7BCUAAAAC/whas-netflix.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><p class=\"et-card-lore\">Seu disparo erra o alvo e estilhaça o terreno ao redor dele, levantando uma nuvem de escombros e poeira.</p><div class=\"et-card-mechanic\"><p>O alvo ganha <strong>Meia Cobertura (+2 na CA)</strong> contra seus ataques até ele se mover ou você mudar de posição.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/BHdee2MeaK0AAAAC/archer-dust.gif\" /></div></div>",
       "name": "Ricochete de Cobertura",
       "documentUuid": null
     },
@@ -410,13 +410,13 @@
         "systemId": null,
         "systemVersion": null,
         "createdTime": null,
-        "modifiedTime": 1782334976795,
-        "lastModifiedBy": "Xlx5XgXv68kjaoEi",
+        "modifiedTime": 1797217174949,
+        "lastModifiedBy": "eXCLpvUrEqp7RAwl",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><p class=\"et-card-lore\">Algo entra no seu olho bem no momento de alinhar a mira, embaçando sua visão à longa distância.</p><div class=\"et-card-mechanic\"><p>Até o início do seu próximo turno, criaturas a mais de <strong>30 ft</strong> de você contam com <strong>Meia Cobertura (+2 na CA)</strong> contra seus ataques.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/3VQbl8sV4aIAAAAC/i-have-something-in-my-eyes-wipe-eyes.gif\" alt=\"Esfregando cisco no olho\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><p class=\"et-card-lore\">Algo entra no seu olho bem no momento de alinhar a mira, embaçando sua visão à longa distância.</p><div class=\"et-card-mechanic\"><p>Até o início do seu próximo turno, criaturas a mais de <strong>30 ft</strong> de você contam com <strong>Meia Cobertura (+2 na CA)</strong> contra seus ataques.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/1YsOk__ajPMAAAAd/megmage-confused.gif\" alt=\"Esfregando cisco no olho\" /></div></div>",
       "name": "Ponto Cego",
       "documentUuid": null
     },
@@ -436,8 +436,8 @@
         "systemId": null,
         "systemVersion": null,
         "createdTime": null,
-        "modifiedTime": 1789758487285,
-        "lastModifiedBy": "Xlx5XgXv68kjaoEi",
+        "modifiedTime": 1797217182652,
+        "lastModifiedBy": "eXCLpvUrEqp7RAwl",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
@@ -494,7 +494,7 @@
         "duplicateSource": null,
         "exportSource": null
       },
-      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><p class=\"et-card-lore\">Você se desespera com a situação e trava no lugar.</p><div class=\"et-card-mechanic\"><p>Realize uma [[/save wis dc=15]] (CD 13 + PB). Em uma <strong>falha</strong>, você fica &amp;Reference[incapacitated] e tem sua posição revelada até o início do seu próximo turno; em um <strong>sucesso</strong>, fica <strong>Lento</strong> e perde suas Reações até o início do seu próximo turno.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/31MJQhL6sM8AAAAd/joe-rogan-surprised.gif\" alt=\"Atordoado e confuso\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-fumble\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✧ FALHA CRÍTICA · À DISTÂNCIA</span></div><p class=\"et-card-lore\">Você se desespera com a situação e trava no lugar.</p><div class=\"et-card-mechanic\"><p>Realize uma [[/save wis]] (CD 13 + PB). Em uma <strong>falha</strong>, você fica &amp;Reference[incapacitated] e tem sua posição revelada até o início do seu próximo turno; em um <strong>sucesso</strong>, fica <strong>Lento</strong> e perde suas Reações até o início do seu próximo turno.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/31MJQhL6sM8AAAAd/joe-rogan-surprised.gif\" alt=\"Atordoado e confuso\" /></div></div>",
       "name": "Despreparado",
       "documentUuid": null
     },
@@ -534,8 +534,8 @@
     "systemVersion": "2.3.1",
     "coreVersion": "13.351",
     "createdTime": 1681434818871,
-    "modifiedTime": 1795045729783,
-    "lastModifiedBy": "Xlx5XgXv68kjaoEi",
+    "modifiedTime": 1797129705301,
+    "lastModifiedBy": "eXCLpvUrEqp7RAwl",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": {

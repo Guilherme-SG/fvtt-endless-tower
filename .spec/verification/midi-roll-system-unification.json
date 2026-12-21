@@ -1,11 +1,11 @@
 {
   "feature": "midi-roll-system-unification",
-  "timestamp": "2026-12-14T20:42:08.850Z",
-  "gitRev": "2a064ce",
+  "timestamp": "2026-12-15T18:26:02.038Z",
+  "gitRev": "5147bc7",
   "command": "npx vitest run --reporter=json --outputFile=.spec/verification/raw.json",
   "reporter": "vitest-json",
   "exitCode": 0,
-  "testsParsed": 84,
+  "testsParsed": 85,
   "results": {
     "AC-031": {
       "status": "pass",
