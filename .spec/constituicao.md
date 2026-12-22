@@ -48,7 +48,7 @@ Avisos de combate épicos, chefes e alertas cinemáticos DEVEM usar o layout Edg
 
 ## P-006 [DEVE] Estrutura padronizada e equilíbrio de tabelas críticas
 
-Tabelas de acertos e falhas críticas (`data/tables/critical/`) DEVEM manter o título do efeito no campo `name` de cada entrada (sem duplicação com `<h3>` dentro de `description`) e usar a estrutura HTML semântica do Celestial Chronicle Design System (`.et-critical-table-card` com variante `.is-hit` ou `.is-fumble`), contendo parágrafo opcional `<p class="et-card-lore">`, bloco `<div class="et-card-mechanic">` utilizando notação de rolagem interativa do Foundry (`[[/save ...]]` ou `[[/check ...]]`) e `<div class="et-card-media">` preservando os `<img>` originais quando existentes, sem `style=` inline nem cores hexadecimais hardcoded.
+Tabelas de acertos e falhas críticas (`data/tables/critical/`) DEVEM manter `description` raiz da tabela vazia (`""`), preservar o título do efeito no campo `name` de cada entrada (sem duplicação com `<h3>` dentro de `description`) e usar a estrutura HTML semântica do Celestial Chronicle Design System (`.et-critical-table-card` com variante `.is-hit` ou `.is-fumble`), contendo selo de categoria `<div class="et-card-badge-row"><span class="et-card-badge">...</span></div>`, parágrafo opcional `<p class="et-card-lore">`, bloco `<div class="et-card-mechanic">` utilizando notação de rolagem interativa do Foundry (`[[/save ...]]` ou `[[/check ...]]`) e `<div class="et-card-media">` preservando os `<img>` originais quando existentes, sem `style=` inline nem cores hexadecimais hardcoded.
 As Classes de Dificuldade (DCs) DEVEM ser padronizadas:
 - CD fixa **15** para testes de resistência ou perícias em acertos críticos.
 - CD fixa **10** para testes de Constituição de recuperação em falhas críticas.
@@ -104,3 +104,9 @@ Toda feature que execute testes d20 interativos (perícias, atributos, testes de
 Invocações diretas a APIs externas de rolagem de UI (`EpicRolls5e`, `MonksTokenBar`) fora de `src/features/roll-dispatcher/` são terminantemente proibidas em `src/features/`, salvo exceções documentadas explicitamente para rolagens utilitárias não-d20 (`1dc` em `abracado-pelo-destino`, `1d4 - 1` em `sensorial-deturpation` e `RollTable.draw()` em `critical-encounter`).
 
 - verificação(teste): @principle:P-013
+
+## P-014 [DEVE] Alinhamento canônico e barreira anti-spoiler (`gm_truth` vs. camada mortal)
+
+Toda feature, mecânica e texto diegético deste módulo DEVE alinhar-se ao submódulo canônico somente-leitura `vendor/canon/` seguindo `.agents/rules/canon-alignment.md`. Conteúdos com visibilidade `gm_truth` (física de Kuramoto-Rips, Ictus, Vietoris-Rips, Antífase, Hodge, Kryptólise, Grau Zero, Tenacidade $\lambda_2$) DEVEM permanecer restritos aos bastidores técnicos (design causal, comentários de código e `.spec/`), sendo estritamente proibidos em superfícies visíveis no Foundry (`UI_TEXT`, chat, banners, `data/quotes.json`, `data/tables/`, settings e sussurros ao GM, salvo solicitação explícita do usuário).
+
+- verificação(teste): @principle:P-014

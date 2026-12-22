@@ -1085,6 +1085,47 @@ body.et-celestial-active .dice-tray button.dice-tray__roll:hover {
   overflow: visible;
 }
 
+body.et-celestial-active .chat-message:not(.cm-msg) .et-critical-table-card .et-card-badge-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  padding-bottom: 0.45rem !important;
+  margin-bottom: 0.55rem !important;
+  border-bottom: 1px solid var(--et-glass-border-subtle) !important;
+}
+
+body.et-celestial-active .chat-message:not(.cm-msg) .et-critical-table-card .et-card-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.3rem !important;
+  padding: 0.2rem 0.55rem !important;
+  border-radius: var(--et-radius-xs) !important;
+  font-family: var(--et-font-cinematic) !important;
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  line-height: 1.2 !important;
+  text-transform: uppercase !important;
+  background: var(--et-gold-dim) !important;
+  border: 1px solid var(--et-glass-border) !important;
+  color: var(--et-gold-bright) !important;
+  text-shadow: 0 0 8px var(--et-gold-glow-subtle) !important;
+}
+
+body.et-celestial-active .chat-message:not(.cm-msg) .et-critical-table-card.is-hit .et-card-badge {
+  background: var(--et-gold-dim) !important;
+  border-color: var(--et-glass-border) !important;
+  color: var(--et-gold-bright) !important;
+  text-shadow: 0 0 8px var(--et-gold-glow-subtle) !important;
+}
+
+body.et-celestial-active .chat-message:not(.cm-msg) .et-critical-table-card.is-fumble .et-card-badge {
+  background: var(--et-crimson-glass) !important;
+  border-color: var(--et-crimson-border) !important;
+  color: var(--et-crimson-pale) !important;
+  text-shadow: 0 0 8px var(--et-crimson-glow) !important;
+}
+
 body.et-celestial-active .chat-message:not(.cm-msg) .et-critical-table-card .et-card-lore {
   font-style: italic !important;
   font-size: 0.88rem !important;
@@ -1265,6 +1306,34 @@ body.et-celestial-active .chat-message:not(.cm-msg) .table-draw .table-result:ha
   margin: 0 !important;
 }
 
+body.et-celestial-active .chat-message:not(.cm-msg) .table-draw .table-result:has(.et-critical-table-card.is-hit) > .result-image {
+  border: 1px solid var(--et-gold-deep) !important;
+  border-radius: var(--et-radius-xs) !important;
+}
+
+body.et-celestial-active .chat-message:not(.cm-msg) .table-draw .table-result:has(.et-critical-table-card.is-fumble) > .result-image {
+  border: 1px solid var(--et-crimson-border) !important;
+  border-radius: var(--et-radius-xs) !important;
+}
+
+body.et-celestial-active .chat-message:not(.cm-msg) .table-draw .table-result:has(.et-critical-table-card.is-hit) > .result-text > strong,
+body.et-celestial-active .chat-message:not(.cm-msg) .table-draw .table-result:has(.et-critical-table-card.is-hit) > .result-text > a,
+body.et-celestial-active .chat-message:not(.cm-msg) .table-draw .table-result:has(.et-critical-table-card.is-hit) .result-details .name,
+body.et-celestial-active .chat-message:not(.cm-msg) .table-draw .table-result:has(.et-critical-table-card.is-hit) .name {
+  color: var(--et-gold-bright) !important;
+  font-family: var(--et-font-cinematic) !important;
+  letter-spacing: 0.03em !important;
+}
+
+body.et-celestial-active .chat-message:not(.cm-msg) .table-draw .table-result:has(.et-critical-table-card.is-fumble) > .result-text > strong,
+body.et-celestial-active .chat-message:not(.cm-msg) .table-draw .table-result:has(.et-critical-table-card.is-fumble) > .result-text > a,
+body.et-celestial-active .chat-message:not(.cm-msg) .table-draw .table-result:has(.et-critical-table-card.is-fumble) .result-details .name,
+body.et-celestial-active .chat-message:not(.cm-msg) .table-draw .table-result:has(.et-critical-table-card.is-fumble) .name {
+  color: var(--et-crimson-bright) !important;
+  font-family: var(--et-font-cinematic) !important;
+  letter-spacing: 0.03em !important;
+}
+
 /* --- Epic Rolls 5e Chat Recap High-Contrast Styling (WCAG 2.1 AAA) --- */
 body.et-celestial-active .chat-message:not(.cm-msg) .epic-rolls-chat-recap .flavor-text {
   color: var(--et-gold) !important;
@@ -1298,4 +1367,80 @@ body.et-celestial-active .chat-message:not(.cm-msg) .epic-rolls-chat-recap .epic
   margin: 0 !important;
   color: inherit !important;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9) !important;
+}
+
+/* --- Knowledge Revolt Chat Card & Table Summon Trigger (P-011 Anti-Box-in-Box) --- */
+.et-knowledge-revolt-card {
+  background: transparent;
+  border: none;
+  padding: 0.5rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.et-knowledge-revolt-card .et-kr-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.et-knowledge-revolt-card .et-kr-title {
+  font-family: var(--et-font-cinematic);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--et-gold-bright);
+}
+
+.et-knowledge-revolt-card .et-kr-subtitle {
+  font-size: 0.78rem;
+  color: var(--et-ivory-muted);
+}
+
+.et-knowledge-revolt-card .et-kr-stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.et-knowledge-revolt-card .et-kr-stat-pill {
+  font-size: 0.75rem;
+  color: var(--et-ivory);
+  background: var(--et-obsidian-well);
+  border: 1px solid var(--et-glass-border-subtle);
+  border-radius: var(--et-radius-xs);
+  padding: 0.15rem 0.45rem;
+}
+
+.et-knowledge-revolt-card .et-kr-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+}
+
+.et-knowledge-revolt-card .et-kr-btn,
+.et-kr-table-summon-row .et-kr-summon-btn {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.25;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  padding: 0.45rem 0.6rem;
+  gap: 0.4rem;
+}
+
+.et-kr-table-summon-row {
+  margin-top: 0.5rem;
+}
+
+.et-kr-intel-list {
+  margin: 0.35rem 0 0 0;
+  padding-left: 1.1rem;
+  color: var(--et-ivory);
 }

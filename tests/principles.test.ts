@@ -102,12 +102,19 @@ describe("Endless Tower Constitution Principles", () => {
       const filePath = path.join(tablesDir, file);
       const data = JSON.parse(fs.readFileSync(filePath, "utf-8"));
       const variant = file.includes("sucesso-") ? "is-hit" : "is-fumble";
+      const expectedBadgePrefix = file.includes("sucesso-")
+        ? "✦ ACERTO CRÍTICO · "
+        : "✧ FALHA CRÍTICA · ";
 
+      expect(data.description ?? "").toBe("");
       expect(data.results.length).toBe(20);
 
       for (const entry of data.results) {
         expect(entry.name.trim().length).toBeGreaterThan(0);
         expect(entry.description).toContain(`<div class="et-critical-table-card ${variant}">`);
+        expect(entry.description).toContain(
+          `<div class="et-card-badge-row"><span class="et-card-badge">${expectedBadgePrefix}`
+        );
         expect(entry.description).not.toMatch(/<h3\b/i);
         expect(entry.description).toContain('<div class="et-card-mechanic">');
         expect(entry.description).not.toMatch(/\bstyle\s*=\s*["']/i);
@@ -166,6 +173,7 @@ describe("Endless Tower Constitution Principles", () => {
         ".et-maneuver-card",
         ".et-temporal-chat-card",
         ".et-critical-table-card",
+        ".et-knowledge-revolt-card",
       ])
     );
 
@@ -249,5 +257,52 @@ describe("Endless Tower Constitution Principles", () => {
       "utf-8"
     );
     expect(maneuversAdapter).toContain("requestContestedSkillRoll");
+  });
+
+  /**
+   * @principle:P-014
+   * Canon alignment governance and strict anti-spoiler barrier preventing gm_truth leaks in Foundry UI surfaces.
+   */
+  it("@principle:P-014 enforces canon alignment rule and blocks gm_truth spoiler leaks in player-facing content", () => {
+    const rootDir = path.resolve(__dirname, "..");
+    const canonRulePath = path.join(rootDir, ".agents/rules/canon-alignment.md");
+    expect(fs.existsSync(canonRulePath)).toBe(true);
+
+    const canonRuleContent = fs.readFileSync(canonRulePath, "utf-8");
+    expect(canonRuleContent).toContain("gm_truth");
+    expect(canonRuleContent).toContain("Lore Gap Brief");
+    expect(canonRuleContent).toContain("vendor/canon");
+
+    const gmTruthPatterns = [
+      /\b(Kuramoto|Vietoris-Rips|Ictus|Ant[íi]fase|Hodge|Krypt[óo]lise|Grau Zero|Verdade do GM)\b/i,
+      /λ₂|λ2/,
+    ];
+
+    const featureConfigFiles = collectFilesRecursive(path.join(rootDir, "src/features"), ".ts").filter(
+      (filePath) => path.basename(filePath) === "config.ts"
+    );
+    const criticalTableFiles = collectFilesRecursive(
+      path.join(rootDir, "data/tables/critical"),
+      ".json"
+    );
+    const quotesPath = path.join(rootDir, "data/quotes.json");
+
+    const uiFilesToScan = [
+      ...featureConfigFiles,
+      ...criticalTableFiles,
+      ...(fs.existsSync(quotesPath) ? [quotesPath] : []),
+    ];
+
+    expect(uiFilesToScan.length).toBeGreaterThanOrEqual(9);
+
+    for (const filePath of uiFilesToScan) {
+      const relPath = path.relative(rootDir, filePath).replace(/\\/g, "/");
+      const content = fs.readFileSync(filePath, "utf-8");
+      for (const pattern of gmTruthPatterns) {
+        expect(content, `gm_truth spoiler leak (${pattern}) found in ${relPath}`).not.toMatch(
+          pattern
+        );
+      }
+    }
   });
 });

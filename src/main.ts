@@ -58,9 +58,16 @@ import {
   registerRollDispatcher,
   getActiveRollEngine,
   requestContestedSkillRoll,
+  requestSingleCheck,
   requestGroupCheckRoll,
   requestSingleCheckRoll,
 } from "./features/roll-dispatcher";
+import {
+  registerKnowledgeRevoltFeature,
+  ensureKnowledgeRevoltAssets,
+  summonKnowledgeRevolt,
+  dismissKnowledgeRevolt,
+} from "./features/knowledge-revolt";
 import { registerCampingFeature, CampingManager } from "./features/camping";
 
 Hooks.once("init", () => {
@@ -82,6 +89,7 @@ Hooks.once("init", () => {
   registerTemporalSynchronyFeature();
   registerDesignSystem();
   registerCombatManeuvers();
+  registerKnowledgeRevoltFeature();
   registerCampingFeature();
 });
 
@@ -106,8 +114,12 @@ Hooks.once("ready", () => {
       toggleRollSystem: () => CriticalEncounterManager.getInstance().toggleRollSystem(),
       getActiveRollEngine,
       requestContestedSkillRoll,
+      requestSingleCheck,
       requestGroupCheckRoll,
       requestSingleCheckRoll,
+      summonKnowledgeRevolt,
+      dismissKnowledgeRevolt,
+      ensureKnowledgeRevoltAssets,
       camping: CampingManager.getInstance(),
       abracadoDestino: AbracadoDestinoManager.getInstance(),
       checkSolitude,

@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "large": true,
+  "documentationContract": "onp-docs-v1",
+  "domains": [],
+  "clientRequest": "Na tabela de criticos de falha magica (Revolta do Conhecimento): construir o constructo escalado (INT ofensivo, SAB defensivo, Miudo com voo pairar 9m, Chicote de Glifos 4.5m dano de Forca, Sussurros Reveladores +1d4 no primeiro ataque da rodada contra o criador, Repreensao do Instrutor reacao sem dano contra qualquer magia a 9m), macro e automacao completa no Foundry.",
+  "review": {
+    "summary": "Sincronizacao de governanca pos-merge master (16257c3) + camping_system_feature: prioridade integral para master; contratos, IDs (US-036..US-040 / AC-038..AC-046), APIs requestSingleCheck e testes de knowledge-revolt permanecem intactos.",
+    "reviewer": "antigravity-merge-fa951ff7",
+    "conflicts": [
+      {
+        "id": "impacto:camping-system",
+        "automatic": true,
+        "feature": "camping-system",
+        "summary": "A mudança interfere no domínio da feature camping-system.",
+        "files": [
+          "src/features/design-system/agentic-tokens.ts",
+          "src/features/roll-dispatcher/adapter.ts",
+          "src/features/roll-dispatcher/config.ts",
+          "src/features/roll-dispatcher/index.ts",
+          "src/features/roll-dispatcher/rules.ts",
+          "src/main.ts",
+          "styles/design-system/chat.css",
+          "tests/roll-dispatcher.test.ts"
+        ],
+        "domains": [],
+        "rule": ".spec/features/camping-system/prd.md"
+      },
+      {
+        "id": "impacto:combat-maneuvers",
+        "automatic": true,
+        "feature": "combat-maneuvers",
+        "summary": "A mudança interfere no domínio da feature combat-maneuvers.",
+        "files": [
+          "src/main.ts"
+        ],
+        "domains": [],
+        "rule": ".spec/features/combat-maneuvers/prd.md"
+      },
+      {
+        "id": "impacto:endless-tower-design-system",
+        "automatic": true,
+        "feature": "endless-tower-design-system",
+        "summary": "A mudança interfere no domínio da feature endless-tower-design-system.",
+        "files": [
+          "src/features/design-system/agentic-tokens.ts",
+          "styles/design-system/chat.css"
+        ],
+        "domains": [],
+        "rule": ".spec/features/endless-tower-design-system/prd.md"
+      },
+      {
+        "id": "impacto:midi-roll-system-unification",
+        "automatic": true,
+        "feature": "midi-roll-system-unification",
+        "summary": "A mudança interfere no domínio da feature midi-roll-system-unification.",
+        "files": [
+          "src/features/roll-dispatcher/adapter.ts",
+          "src/features/roll-dispatcher/config.ts",
+          "src/features/roll-dispatcher/index.ts",
+          "src/features/roll-dispatcher/rules.ts",
+          "src/main.ts",
+          "tests/principles.test.ts",
+          "tests/roll-dispatcher.test.ts"
+        ],
+        "domains": [],
+        "rule": ".spec/features/midi-roll-system-unification/prd.md"
+      }
+    ],
+    "fingerprint": "905ed9d322c28c0d985731a2575d2068b25bea0e87d126916b97fa5b3aafe2b2",
+    "ownFingerprint": "bdea02273782781c853b19ef835ba30f7503f8590b005431f1e61865d7d98598",
+    "reviewedAt": "2026-12-21T18:51:10.005Z",
+    "documents": [
+      ".spec/features/camping-system/prd.md",
+      ".spec/features/camping-system/adr.md",
+      ".spec/features/camping-system/design.md",
+      ".spec/features/camping-system/spec.md",
+      ".spec/features/camping-system/tasks.md",
+      ".spec/features/camping-system/research.md",
+      ".spec/features/combat-maneuvers/prd.md",
+      ".spec/features/combat-maneuvers/adr.md",
+      ".spec/features/combat-maneuvers/design.md",
+      ".spec/features/combat-maneuvers/spec.md",
+      ".spec/features/combat-maneuvers/tasks.md",
+      ".spec/features/combat-maneuvers/research.md",
+      ".spec/features/endless-tower-design-system/prd.md",
+      ".spec/features/endless-tower-design-system/adr.md",
+      ".spec/features/endless-tower-design-system/design.md",
+      ".spec/features/endless-tower-design-system/spec.md",
+      ".spec/features/endless-tower-design-system/tasks.md",
+      ".spec/features/endless-tower-design-system/research.md",
+      ".spec/features/knowledge-revolt/prd.md",
+      ".spec/features/knowledge-revolt/adr.md",
+      ".spec/features/knowledge-revolt/design.md",
+      ".spec/features/knowledge-revolt/spec.md",
+      ".spec/features/knowledge-revolt/tasks.md",
+      ".spec/features/knowledge-revolt/research.md",
+      ".spec/features/midi-roll-system-unification/prd.md",
+      ".spec/features/midi-roll-system-unification/adr.md",
+      ".spec/features/midi-roll-system-unification/design.md",
+      ".spec/features/midi-roll-system-unification/spec.md",
+      ".spec/features/midi-roll-system-unification/tasks.md",
+      ".spec/features/midi-roll-system-unification/research.md",
+      ".spec/constituicao.md",
+      "onpspec.config.json"
+    ]
+  },
+  "decisions": [
+    {
+      "conflictId": "impacto:combat-maneuvers",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Prosseguir com todas as extensões aditivas preservando 100% os contratos e documentos anteriores (roll-dispatcher, design-system e main.ts).",
+      "source": "ask_question em 2026-12-14",
+      "fingerprint": "96b3840f12c97429a47331e0f596f92dc107e40a56d85048046a547012bf86b0",
+      "ownFingerprint": "cfa8a2e944f69ea748e70e2714b33504ba0ffe131d16a30286cd8870811edbe1",
+      "conflictFingerprint": "c2071d7c43ad4d498de01b9d573fc40da947c95d1f7c7552d14256c278f8c2e3",
+      "answeredAt": "2026-12-14T20:33:07.413Z"
+    },
+    {
+      "conflictId": "impacto:endless-tower-design-system",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Prosseguir com todas as extensões aditivas preservando 100% os contratos e documentos anteriores (roll-dispatcher, design-system e main.ts).",
+      "source": "ask_question em 2026-12-14",
+      "fingerprint": "96b3840f12c97429a47331e0f596f92dc107e40a56d85048046a547012bf86b0",
+      "ownFingerprint": "cfa8a2e944f69ea748e70e2714b33504ba0ffe131d16a30286cd8870811edbe1",
+      "conflictFingerprint": "93f1c72ce7debf3de63c01384b2aebc7ce728e1d92533e01acbcd3948a1a9c08",
+      "answeredAt": "2026-12-14T20:33:07.624Z"
+    },
+    {
+      "conflictId": "impacto:midi-roll-system-unification",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Prosseguir com todas as extensões aditivas preservando 100% os contratos e documentos anteriores (roll-dispatcher, design-system e main.ts).",
+      "source": "ask_question em 2026-12-14",
+      "fingerprint": "96b3840f12c97429a47331e0f596f92dc107e40a56d85048046a547012bf86b0",
+      "ownFingerprint": "cfa8a2e944f69ea748e70e2714b33504ba0ffe131d16a30286cd8870811edbe1",
+      "conflictFingerprint": "d44c06291a6ef097b6f03748a88e7e4f698cca8c4937a30f5d3269be8b51aafa",
+      "answeredAt": "2026-12-14T20:33:07.851Z"
+    },
+    {
+      "conflictId": "impacto:combat-maneuvers",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Prosseguir com todas as extensões aditivas preservando 100% os contratos e documentos anteriores (roll-dispatcher, design-system e main.ts).",
+      "source": "ask_question em 2026-12-14",
+      "fingerprint": "5011d5d3a061eaf2daab793f0259e524a7c23fdb54076f149a3e73d4c88a3007",
+      "ownFingerprint": "5cc4afd7be33dd99ef5deab5bbb0ef0a590ed1924a9d41b48f7b5afc5214714a",
+      "conflictFingerprint": "c2071d7c43ad4d498de01b9d573fc40da947c95d1f7c7552d14256c278f8c2e3",
+      "answeredAt": "2026-12-14T20:41:29.557Z"
+    },
+    {
+      "conflictId": "impacto:endless-tower-design-system",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Prosseguir com todas as extensões aditivas preservando 100% os contratos e documentos anteriores (roll-dispatcher, design-system e main.ts).",
+      "source": "ask_question em 2026-12-14",
+      "fingerprint": "5011d5d3a061eaf2daab793f0259e524a7c23fdb54076f149a3e73d4c88a3007",
+      "ownFingerprint": "5cc4afd7be33dd99ef5deab5bbb0ef0a590ed1924a9d41b48f7b5afc5214714a",
+      "conflictFingerprint": "93f1c72ce7debf3de63c01384b2aebc7ce728e1d92533e01acbcd3948a1a9c08",
+      "answeredAt": "2026-12-14T20:41:29.782Z"
+    },
+    {
+      "conflictId": "impacto:midi-roll-system-unification",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Prosseguir com todas as extensões aditivas preservando 100% os contratos e documentos anteriores (roll-dispatcher, design-system e main.ts).",
+      "source": "ask_question em 2026-12-14",
+      "fingerprint": "5011d5d3a061eaf2daab793f0259e524a7c23fdb54076f149a3e73d4c88a3007",
+      "ownFingerprint": "5cc4afd7be33dd99ef5deab5bbb0ef0a590ed1924a9d41b48f7b5afc5214714a",
+      "conflictFingerprint": "d44c06291a6ef097b6f03748a88e7e4f698cca8c4937a30f5d3269be8b51aafa",
+      "answeredAt": "2026-12-14T20:41:30.024Z"
+    },
+    {
+      "conflictId": "impacto:combat-maneuvers",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Prosseguir com todas as extensões aditivas preservando 100% os contratos e documentos anteriores (roll-dispatcher, design-system e main.ts).",
+      "source": "ask_question em 2026-12-14",
+      "fingerprint": "497341963ba9943aef2026f9ecd1f75dbea0d657f9ebf042824acba1e59d9810",
+      "ownFingerprint": "52a2be4d110c69fe71fc905bfc50f102d2ec23772eea11f67aaab1bff906df10",
+      "conflictFingerprint": "c2071d7c43ad4d498de01b9d573fc40da947c95d1f7c7552d14256c278f8c2e3",
+      "answeredAt": "2026-12-15T18:25:18.217Z"
+    },
+    {
+      "conflictId": "impacto:endless-tower-design-system",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Prosseguir com todas as extensões aditivas preservando 100% os contratos e documentos anteriores (roll-dispatcher, design-system e main.ts).",
+      "source": "ask_question em 2026-12-14",
+      "fingerprint": "497341963ba9943aef2026f9ecd1f75dbea0d657f9ebf042824acba1e59d9810",
+      "ownFingerprint": "52a2be4d110c69fe71fc905bfc50f102d2ec23772eea11f67aaab1bff906df10",
+      "conflictFingerprint": "93f1c72ce7debf3de63c01384b2aebc7ce728e1d92533e01acbcd3948a1a9c08",
+      "answeredAt": "2026-12-15T18:25:18.493Z"
+    },
+    {
+      "conflictId": "impacto:midi-roll-system-unification",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Prosseguir com todas as extensões aditivas preservando 100% os contratos e documentos anteriores (roll-dispatcher, design-system e main.ts).",
+      "source": "ask_question em 2026-12-14",
+      "fingerprint": "497341963ba9943aef2026f9ecd1f75dbea0d657f9ebf042824acba1e59d9810",
+      "ownFingerprint": "52a2be4d110c69fe71fc905bfc50f102d2ec23772eea11f67aaab1bff906df10",
+      "conflictFingerprint": "d44c06291a6ef097b6f03748a88e7e4f698cca8c4937a30f5d3269be8b51aafa",
+      "answeredAt": "2026-12-15T18:25:18.713Z"
+    },
+    {
+      "conflictId": "impacto:camping-system",
+      "choice": "prosseguir",
+      "answer": "Merge autorizado pelo usuario em 2026-12-21: prioridade para o que ja esta na master (knowledge-revolt e docs historicos intactos), mantendo camping-system consistente com IDs renumerados (US-041..US-049 / AC-047..AC-059) e extensoes aditivas em roll-dispatcher, agentic-tokens.ts, chat.css e main.ts.",
+      "source": "instrucao explicita do usuario em 2026-12-21",
+      "fingerprint": "905ed9d322c28c0d985731a2575d2068b25bea0e87d126916b97fa5b3aafe2b2",
+      "ownFingerprint": "bdea02273782781c853b19ef835ba30f7503f8590b005431f1e61865d7d98598",
+      "conflictFingerprint": "e0478594888d881fbdffe9d57143d5c2780bb08fb085db157fae0ba3f9c23443",
+      "answeredAt": "2026-12-21T18:51:10.454Z"
+    },
+    {
+      "conflictId": "impacto:combat-maneuvers",
+      "choice": "prosseguir",
+      "answer": "Merge autorizado pelo usuario em 2026-12-21: prioridade para o que ja esta na master (knowledge-revolt e docs historicos intactos), mantendo camping-system consistente com IDs renumerados (US-041..US-049 / AC-047..AC-059) e extensoes aditivas em roll-dispatcher, agentic-tokens.ts, chat.css e main.ts.",
+      "source": "instrucao explicita do usuario em 2026-12-21",
+      "fingerprint": "905ed9d322c28c0d985731a2575d2068b25bea0e87d126916b97fa5b3aafe2b2",
+      "ownFingerprint": "bdea02273782781c853b19ef835ba30f7503f8590b005431f1e61865d7d98598",
+      "conflictFingerprint": "c2071d7c43ad4d498de01b9d573fc40da947c95d1f7c7552d14256c278f8c2e3",
+      "answeredAt": "2026-12-21T18:51:10.809Z"
+    },
+    {
+      "conflictId": "impacto:endless-tower-design-system",
+      "choice": "prosseguir",
+      "answer": "Merge autorizado pelo usuario em 2026-12-21: prioridade para o que ja esta na master (knowledge-revolt e docs historicos intactos), mantendo camping-system consistente com IDs renumerados (US-041..US-049 / AC-047..AC-059) e extensoes aditivas em roll-dispatcher, agentic-tokens.ts, chat.css e main.ts.",
+      "source": "instrucao explicita do usuario em 2026-12-21",
+      "fingerprint": "905ed9d322c28c0d985731a2575d2068b25bea0e87d126916b97fa5b3aafe2b2",
+      "ownFingerprint": "bdea02273782781c853b19ef835ba30f7503f8590b005431f1e61865d7d98598",
+      "conflictFingerprint": "93f1c72ce7debf3de63c01384b2aebc7ce728e1d92533e01acbcd3948a1a9c08",
+      "answeredAt": "2026-12-21T18:51:11.128Z"
+    },
+    {
+      "conflictId": "impacto:midi-roll-system-unification",
+      "choice": "prosseguir",
+      "answer": "Merge autorizado pelo usuario em 2026-12-21: prioridade para o que ja esta na master (knowledge-revolt e docs historicos intactos), mantendo camping-system consistente com IDs renumerados (US-041..US-049 / AC-047..AC-059) e extensoes aditivas em roll-dispatcher, agentic-tokens.ts, chat.css e main.ts.",
+      "source": "instrucao explicita do usuario em 2026-12-21",
+      "fingerprint": "905ed9d322c28c0d985731a2575d2068b25bea0e87d126916b97fa5b3aafe2b2",
+      "ownFingerprint": "bdea02273782781c853b19ef835ba30f7503f8590b005431f1e61865d7d98598",
+      "conflictFingerprint": "d44c06291a6ef097b6f03748a88e7e4f698cca8c4937a30f5d3269be8b51aafa",
+      "answeredAt": "2026-12-21T18:51:11.580Z"
+    }
+  ]
+}

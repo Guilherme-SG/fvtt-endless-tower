@@ -1,75 +1,75 @@
 {
   "feature": "camping-system",
-  "timestamp": "2026-12-04T16:43:18.339Z",
-  "gitRev": "8ec8360",
+  "timestamp": "2026-12-21T18:54:03.484Z",
+  "gitRev": "f9b81f8",
   "command": "npx vitest run --reporter=json --outputFile=.spec/verification/raw.json",
   "reporter": "vitest-json",
   "exitCode": 0,
-  "testsParsed": 86,
+  "testsParsed": 96,
   "results": {
-    "AC-038": {
-      "status": "pass",
-      "testName": "Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contracts AC-038: Registers campaigns explicitly, pauses prior active camp on switch, and flags missclicks @spec:AC-038 AC-038: Registers campaigns explicitly, pauses prior active camp on switch, and flags missclicks @spec:AC-038",
-      "method": "vitest-json"
-    },
-    "AC-039": {
-      "status": "pass",
-      "testName": "Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contracts AC-039: Isolates campaign visibility for repeated players and injects #players button below Request Trade @spec:AC-039 AC-039: Isolates campaign visibility for repeated players and injects #players button below Request Trade @spec:AC-039",
-      "method": "vitest-json"
-    },
-    "AC-040": {
-      "status": "pass",
-      "testName": "Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contracts AC-040: Computes Making Camp skip mode (DC 5), failures->DC (5/10/15), Create Bonfire, and gear disadvantage @spec:AC-040 AC-040: Computes Making Camp skip mode (DC 5), failures->DC (5/10/15), Create Bonfire, and gear disadvantage @spec:AC-040",
-      "method": "vitest-json"
-    },
-    "AC-041": {
-      "status": "pass",
-      "testName": "Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contracts AC-041: Handles Lookout lobby selection, INT (Survival), Alarm advantage, Tiny Hut auto-success, and failure flag @spec:AC-041 AC-041: Handles Lookout lobby selection, INT (Survival), Alarm advantage, Tiny Hut auto-success, and failure flag @spec:AC-041",
-      "method": "vitest-json"
-    },
-    "AC-042": {
-      "status": "pass",
-      "testName": "Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contracts AC-042: Resolves all Camp Activities, Cook/Brew 1d4+1 cards, Play a Game (multi & solo), and Improvised @spec:AC-042 AC-042: Resolves all Camp Activities, Cook/Brew 1d4+1 cards, Play a Game (multi & solo), and Improvised @spec:AC-042",
-      "method": "vitest-json"
-    },
-    "AC-043": {
-      "status": "pass",
-      "testName": "RollDispatcher — Unified Midi-QoL Roll Routing AC-043: Dispatches group/single checks across MTB, Epic Rolls, and native with alternate ability hook interception @spec:AC-043 AC-043: Dispatches group/single checks across MTB, Epic Rolls, and native with alternate ability hook interception @spec:AC-043",
-      "method": "vitest-json"
-    },
-    "AC-044": {
-      "status": "pass",
-      "testName": "Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contracts AC-044: Applies O Show Tem Que Continuar & Solitude, distinguishes Normal vs Blessed dice, and survives longRest() @spec:AC-044 AC-044: Applies O Show Tem Que Continuar & Solitude, distinguishes Normal vs Blessed dice, and survives longRest() @spec:AC-044",
-      "method": "vitest-json"
-    },
-    "AC-045": {
-      "status": "pass",
-      "testName": "Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contracts AC-045: Supports instant preset spell toggles, party spell detection, and GM approval for creative spells @spec:AC-045 AC-045: Supports instant preset spell toggles, party spell detection, and GM approval for creative spells @spec:AC-045",
-      "method": "vitest-json"
-    },
-    "AC-046": {
-      "status": "pass",
-      "testName": "Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contracts AC-046 & AC-047: Handles Night Watch Ambush/False Alert modifiers (adv/dis cancellation) and End Camp summary @spec:AC-046 @spec:AC-047 AC-046 & AC-047: Handles Night Watch Ambush/False Alert modifiers (adv/dis cancellation) and End Camp summary @spec:AC-046 @spec:AC-047",
-      "method": "vitest-json"
-    },
     "AC-047": {
       "status": "pass",
-      "testName": "Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contracts AC-046 & AC-047: Handles Night Watch Ambush/False Alert modifiers (adv/dis cancellation) and End Camp summary @spec:AC-046 @spec:AC-047 AC-046 & AC-047: Handles Night Watch Ambush/False Alert modifiers (adv/dis cancellation) and End Camp summary @spec:AC-046 @spec:AC-047",
+      "testName": "Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contracts AC-047: Registers campaigns explicitly, pauses prior active camp on switch, and flags missclicks @spec:AC-047 AC-047: Registers campaigns explicitly, pauses prior active camp on switch, and flags missclicks @spec:AC-047",
       "method": "vitest-json"
     },
     "AC-048": {
       "status": "pass",
-      "testName": "Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contracts AC-048 & AC-049: Supports Undo/Overrides/Participant Edits and F5/Crash Partial-Roll Resumption @spec:AC-048 @spec:AC-049 AC-048 & AC-049: Supports Undo/Overrides/Participant Edits and F5/Crash Partial-Roll Resumption @spec:AC-048 @spec:AC-049",
+      "testName": "Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contracts AC-048: Isolates campaign visibility for repeated players and injects #players button below Request Trade @spec:AC-048 AC-048: Isolates campaign visibility for repeated players and injects #players button below Request Trade @spec:AC-048",
       "method": "vitest-json"
     },
     "AC-049": {
       "status": "pass",
-      "testName": "Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contracts AC-048 & AC-049: Supports Undo/Overrides/Participant Edits and F5/Crash Partial-Roll Resumption @spec:AC-048 @spec:AC-049 AC-048 & AC-049: Supports Undo/Overrides/Participant Edits and F5/Crash Partial-Roll Resumption @spec:AC-048 @spec:AC-049",
+      "testName": "Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contracts AC-049: Computes Making Camp skip mode (DC 5), failures->DC (5/10/15), Create Bonfire, and gear disadvantage @spec:AC-049 AC-049: Computes Making Camp skip mode (DC 5), failures->DC (5/10/15), Create Bonfire, and gear disadvantage @spec:AC-049",
       "method": "vitest-json"
     },
     "AC-050": {
       "status": "pass",
-      "testName": "Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contracts AC-050: Complies with Celestial Chronicle Design System contracts (P-011) and PT-BR/EN text rules (P-012) @spec:AC-050 AC-050: Complies with Celestial Chronicle Design System contracts (P-011) and PT-BR/EN text rules (P-012) @spec:AC-050",
+      "testName": "Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contracts AC-050: Handles Lookout lobby selection, INT (Survival), Alarm advantage, Tiny Hut auto-success, and failure flag @spec:AC-050 AC-050: Handles Lookout lobby selection, INT (Survival), Alarm advantage, Tiny Hut auto-success, and failure flag @spec:AC-050",
+      "method": "vitest-json"
+    },
+    "AC-051": {
+      "status": "pass",
+      "testName": "Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contracts AC-051: Resolves all Camp Activities, Cook/Brew 1d4+1 cards, Play a Game (multi & solo), and Improvised @spec:AC-051 AC-051: Resolves all Camp Activities, Cook/Brew 1d4+1 cards, Play a Game (multi & solo), and Improvised @spec:AC-051",
+      "method": "vitest-json"
+    },
+    "AC-052": {
+      "status": "pass",
+      "testName": "RollDispatcher — Unified Midi-QoL Roll Routing AC-052: Dispatches group/single checks across MTB, Epic Rolls, and native with alternate ability hook interception @spec:AC-052 AC-052: Dispatches group/single checks across MTB, Epic Rolls, and native with alternate ability hook interception @spec:AC-052",
+      "method": "vitest-json"
+    },
+    "AC-053": {
+      "status": "pass",
+      "testName": "Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contracts AC-053: Applies O Show Tem Que Continuar & Solitude, distinguishes Normal vs Blessed dice, and survives longRest() @spec:AC-053 AC-053: Applies O Show Tem Que Continuar & Solitude, distinguishes Normal vs Blessed dice, and survives longRest() @spec:AC-053",
+      "method": "vitest-json"
+    },
+    "AC-054": {
+      "status": "pass",
+      "testName": "Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contracts AC-054: Supports instant preset spell toggles, party spell detection, and GM approval for creative spells @spec:AC-054 AC-054: Supports instant preset spell toggles, party spell detection, and GM approval for creative spells @spec:AC-054",
+      "method": "vitest-json"
+    },
+    "AC-055": {
+      "status": "pass",
+      "testName": "Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contracts AC-055 & AC-056: Handles Night Watch Ambush/False Alert modifiers (adv/dis cancellation) and End Camp summary @spec:AC-055 @spec:AC-056 AC-055 & AC-056: Handles Night Watch Ambush/False Alert modifiers (adv/dis cancellation) and End Camp summary @spec:AC-055 @spec:AC-056",
+      "method": "vitest-json"
+    },
+    "AC-056": {
+      "status": "pass",
+      "testName": "Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contracts AC-055 & AC-056: Handles Night Watch Ambush/False Alert modifiers (adv/dis cancellation) and End Camp summary @spec:AC-055 @spec:AC-056 AC-055 & AC-056: Handles Night Watch Ambush/False Alert modifiers (adv/dis cancellation) and End Camp summary @spec:AC-055 @spec:AC-056",
+      "method": "vitest-json"
+    },
+    "AC-057": {
+      "status": "pass",
+      "testName": "Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contracts AC-057 & AC-058: Supports Undo/Overrides/Participant Edits and F5/Crash Partial-Roll Resumption @spec:AC-057 @spec:AC-058 AC-057 & AC-058: Supports Undo/Overrides/Participant Edits and F5/Crash Partial-Roll Resumption @spec:AC-057 @spec:AC-058",
+      "method": "vitest-json"
+    },
+    "AC-058": {
+      "status": "pass",
+      "testName": "Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contracts AC-057 & AC-058: Supports Undo/Overrides/Participant Edits and F5/Crash Partial-Roll Resumption @spec:AC-057 @spec:AC-058 AC-057 & AC-058: Supports Undo/Overrides/Participant Edits and F5/Crash Partial-Roll Resumption @spec:AC-057 @spec:AC-058",
+      "method": "vitest-json"
+    },
+    "AC-059": {
+      "status": "pass",
+      "testName": "Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contracts AC-059: Complies with Celestial Chronicle Design System contracts (P-011) and PT-BR/EN text rules (P-012) @spec:AC-059 AC-059: Complies with Celestial Chronicle Design System contracts (P-011) and PT-BR/EN text rules (P-012) @spec:AC-059",
       "method": "vitest-json"
     }
   },
@@ -97,6 +97,10 @@
     "P-013": {
       "status": "pass",
       "testName": "Endless Tower Constitution Principles @principle:P-013 restricts direct EpicRolls5e and MonksTokenBar calls to src/features/roll-dispatcher @principle:P-013 restricts direct EpicRolls5e and MonksTokenBar calls to src/features/roll-dispatcher"
+    },
+    "P-014": {
+      "status": "pass",
+      "testName": "Endless Tower Constitution Principles @principle:P-014 enforces canon alignment rule and blocks gm_truth spoiler leaks in player-facing content @principle:P-014 enforces canon alignment rule and blocks gm_truth spoiler leaks in player-facing content"
     }
   }
 }

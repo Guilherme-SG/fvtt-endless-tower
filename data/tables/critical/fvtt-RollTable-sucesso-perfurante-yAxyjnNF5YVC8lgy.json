@@ -16,17 +16,15 @@
       "img": "icons/svg/d20-black.svg",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.351",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
         "compendiumSource": null,
         "duplicateSource": null,
-        "exportSource": null
+        "exportSource": null,
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5",
+        "lastModifiedBy": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><p class=\"et-card-lore\">Uma punhalada exata atinge o olho do alvo, fazendo sangrar intensamente.</p><div class=\"et-card-mechanic\"><p>O alvo fica <strong>cego</strong> até o fim do seu próximo turno. Pode ser encerrado com <em>Lesser Restoration</em> ou cura de 5+ PV.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/st9QVBzFmIwAAAAd/hurt-cj-payne.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · PERFURANTE</span></div><p class=\"et-card-lore\">Uma punhalada exata atinge o olho do alvo, fazendo sangrar intensamente.</p><div class=\"et-card-mechanic\"><p>O alvo fica &amp;Reference[blinded] até o fim do próximo turno dele (pode ser encerrado antes ao receber <strong>5 ou mais pontos de vida de cura</strong> de uma única fonte).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/st9QVBzFmIwAAAAd/hurt-cj-payne.gif\" /></div></div>",
       "name": "No Olho!"
     },
     {
@@ -41,17 +39,15 @@
       "img": "icons/svg/d20-black.svg",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.351",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
         "compendiumSource": null,
         "duplicateSource": null,
-        "exportSource": null
+        "exportSource": null,
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5",
+        "lastModifiedBy": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><p class=\"et-card-lore\">Fragmentos da própria arma se alojam na carne do alvo, interferindo na regeneração natural.</p><div class=\"et-card-mechanic\"><p>O alvo não recupera PV por meios não-mágicos até o fim do combate. No final de cada turno do alvo, [[/save con dc=15]] para encerrar. Uma criatura pode usar uma <strong>ação</strong> para fazer um teste de <strong>Medicação DC 15</strong> e remover os fragmentos (pode ser o próprio alvo ou um aliado). Também pode ser encerrado com <em>Lesser Restoration</em> ou cura de 5+ PV.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/aYxWSN1Ufy8AAAAd/sword-flash.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · PERFURANTE</span></div><p class=\"et-card-lore\">Fragmentos da própria arma se alojam na carne do alvo, interferindo em sua recuperação.</p><div class=\"et-card-mechanic\"><p>Enquanto os fragmentos estiverem alojados, <strong>toda recuperação de pontos de vida recebida pelo alvo</strong> (mágica ou não, incluindo Regeneração) é <strong>reduzida pela metade</strong>. O efeito dura até o fim do combate ou até o alvo (ou uma criatura adjacente) gastar uma Ação e passar em um [[/check med]] (CD 13 + PB) para remover os fragmentos.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/aYxWSN1Ufy8AAAAd/sword-flash.gif\" /></div></div>",
       "name": "Fragmentos Alojados"
     },
     {
@@ -66,17 +62,15 @@
       "img": "icons/svg/d20-black.svg",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.351",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
         "compendiumSource": null,
         "duplicateSource": null,
-        "exportSource": null
+        "exportSource": null,
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5",
+        "lastModifiedBy": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><p class=\"et-card-lore\">A perfuração causa uma contração muscular involuntária no alvo.</p><div class=\"et-card-mechanic\"><p>O alvo não pode usar <strong>reações</strong> até o fim do seu próximo turno.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/Bekr8qcIS8sAAAAd/ouch-backfire.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · PERFURANTE</span></div><p class=\"et-card-lore\">A perfuração causa uma contração muscular involuntária no alvo.</p><div class=\"et-card-mechanic\"><p>O alvo não pode usar <strong>reações</strong> até o fim do seu próximo turno.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/Bekr8qcIS8sAAAAd/ouch-backfire.gif\" /></div></div>",
       "name": "Rigidez Muscular"
     },
     {
@@ -91,17 +85,15 @@
       "img": "icons/svg/d20-black.svg",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.351",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
         "compendiumSource": null,
         "duplicateSource": null,
-        "exportSource": null
+        "exportSource": null,
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5",
+        "lastModifiedBy": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><p class=\"et-card-lore\">A lâmina corta a coxa do alvo, dificultando seus movimentos.</p><div class=\"et-card-mechanic\"><p>O deslocamento do alvo é reduzido pela metade até o fim do combate. No final de cada turno do alvo, [[/save con dc=15]] para encerrar. Pode ser encerrado com <em>Lesser Restoration</em>.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/fwoJNI_CpjQAAAAC/skeleton-shocked.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · PERFURANTE</span></div><p class=\"et-card-lore\">A lâmina corta a coxa do alvo, dificultando seus movimentos.</p><div class=\"et-card-mechanic\"><p>O deslocamento do alvo é reduzido pela metade até o fim do combate ou até receber <strong>5 ou mais pontos de vida de cura</strong> de uma única fonte (ou <em>Lesser Restoration</em>).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/fwoJNI_CpjQAAAAC/skeleton-shocked.gif\" /></div></div>",
       "name": "Perna Perfurada"
     },
     {
@@ -116,18 +108,16 @@
       "img": "icons/svg/d20-black.svg",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.351",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
         "compendiumSource": null,
         "duplicateSource": null,
-        "exportSource": null
+        "exportSource": null,
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5",
+        "lastModifiedBy": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><p class=\"et-card-lore\">A perfuração atinge músculos profundos, enfraquecendo os movimentos do alvo.</p><div class=\"et-card-mechanic\"><p>O alvo sofre <strong>-1 em jogadas de ataque e testes de Destreza</strong> até o fim do combate. No final de cada turno do alvo, [[/save con dc=15]] para encerrar. Pode ser encerrado com <em>Lesser Restoration</em> ou cura de 5+ PV.</p></div><div class=\"et-card-media\"><img src=\"https://media.tenor.com/E8cSQd7OHcEAAAAC/flashbang-guy-screaming.gif\" /></div></div>",
-      "name": "Perfuração Profunda"
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · PERFURANTE</span></div><p class=\"et-card-lore\">A perfuração atinge um feixe nervoso profundo que dispara uma dor lancinante a cada esforço repetido.</p><div class=\"et-card-mechanic\"><p><strong>Escolha seu Veneno:</strong> Até o fim do próximo turno dele, o alvo pode realizar apenas <strong>1 ataque</strong> sem dor; cada ataque adicional que ele realizar nesse turno causa <strong>[[/r 1d8]]</strong> de dano perfurante nele mesmo.</p></div><div class=\"et-card-media\"><img src=\"https://media.tenor.com/E8cSQd7OHcEAAAAC/flashbang-guy-screaming.gif\" /></div></div>",
+      "name": "Nervo Fisgado"
     },
     {
       "type": "text",
@@ -141,17 +131,15 @@
       "img": "icons/svg/d20-black.svg",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.351",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
         "compendiumSource": null,
         "duplicateSource": null,
-        "exportSource": null
+        "exportSource": null,
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5",
+        "lastModifiedBy": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><p class=\"et-card-lore\">A exatidão do golpe demonstra domínio total, fazendo o alvo hesitar.</p><div class=\"et-card-mechanic\"><p>O alvo não pode fazer uma <strong>ação padrão</strong> no próximo turno. Você ganha <strong>vantagem</strong> na sua próxima jogada de ataque contra este alvo.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/Q5rw_1t5MYwAAAAd/fall-kirby.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · PERFURANTE</span></div><p class=\"et-card-lore\">A exatidão do golpe demonstra domínio total, fazendo o alvo hesitar.</p><div class=\"et-card-mechanic\"><p>Você ganha <strong>vantagem</strong> na sua próxima jogada de ataque contra este alvo e ele deve realizar uma [[/save wis]] (CD 13 + PB). Em uma <strong>falha</strong>, o alvo não pode realizar uma <strong>Ação Padrão</strong> no próximo turno; em um <strong>sucesso</strong>, fica <strong>Enjoado</strong> até o fim do próximo turno dele.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/Q5rw_1t5MYwAAAAd/fall-kirby.gif\" /></div></div>",
       "name": "Perfuração Intimidadora"
     },
     {
@@ -166,18 +154,16 @@
       "img": "icons/svg/d20-black.svg",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.351",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
         "compendiumSource": null,
         "duplicateSource": null,
-        "exportSource": null
+        "exportSource": null,
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5",
+        "lastModifiedBy": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><p class=\"et-card-lore\">A costela do alvo se parte com um estalo, causando dor intensa a cada movimento.</p><div class=\"et-card-mechanic\"><p>O alvo sofre <strong>-1 em testes de Força e Constituição</strong> até o fim do combate. No final de cada turno do alvo, [[/save con dc=15]] para encerrar. Pode ser encerrado com <em>Lesser Restoration</em> ou cura de 5+ PV.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/79wtgPm53XgAAAAC/crackedscreen-cracked.gif\" /></div></div>",
-      "name": "Costela Fraturada"
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · PERFURANTE</span></div><p class=\"et-card-lore\">A lâmina trinca a costela e rouba o ritmo da respiração do alvo.</p><div class=\"et-card-mechanic\"><p>Até o fim do próximo turno do alvo, ele <strong>não pode realizar Ação Bônus</strong> e faz testes de <strong>Concentração com desvantagem</strong>.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/79wtgPm53XgAAAAC/crackedscreen-cracked.gif\" /></div></div>",
+      "name": "Fôlego Perfurado"
     },
     {
       "type": "text",
@@ -191,17 +177,15 @@
       "img": "icons/svg/d20-black.svg",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.351",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
         "compendiumSource": null,
         "duplicateSource": null,
-        "exportSource": null
+        "exportSource": null,
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5",
+        "lastModifiedBy": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><p class=\"et-card-lore\">A lâmina abre um corte profundo que não para de sangrar.</p><div class=\"et-card-mechanic\"><p>O alvo fica <strong>sangrando</strong>.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/2S-jKDY-2UoAAAAC/oh-no.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · PERFURANTE</span></div><p class=\"et-card-lore\">A lâmina abre um corte profundo que não para de sangrar.</p><div class=\"et-card-mechanic\"><p>O alvo sofre <strong>1 acúmulo de Sangramento</strong>.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/2S-jKDY-2UoAAAAC/oh-no.gif\" /></div></div>",
       "name": "Perfuração Cruel"
     },
     {
@@ -216,17 +200,15 @@
       "img": "icons/svg/d20-black.svg",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.351",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
         "compendiumSource": null,
         "duplicateSource": null,
-        "exportSource": null
+        "exportSource": null,
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5",
+        "lastModifiedBy": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><p class=\"et-card-lore\">A perfuração deixa uma ferida aberta que torna o alvo mais suscetível a novos ataques perfurantes.</p><div class=\"et-card-mechanic\"><p>O alvo fica <strong>vulnerável</strong> a dano perfurante e sofre <strong>1 de dano perfurante</strong> adicional sempre que for atingido por dano perfurante. Dura até o fim do combate. No final de cada turno do alvo, [[/save con dc=15]] para encerrar. Pode ser encerrado com <em>Lesser Restoration</em>.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/GJR3WzxdXuUAAAAC/piccolo-special-beam-cannon.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · PERFURANTE</span></div><p class=\"et-card-lore\">A perfuração deixa uma ferida aberta que torna o alvo mais suscetível a novos ataques perfurantes.</p><div class=\"et-card-mechanic\"><p>O alvo deve realizar uma [[/save con]] (CD 13 + PB). Em uma <strong>falha</strong>, fica <strong>vulnerável a dano perfurante</strong> até o fim do próximo turno dele (ou até receber <strong>5 ou mais pontos de vida de cura</strong> de uma única fonte); em um <strong>sucesso</strong>, sofre <strong>1 acúmulo de Sangramento</strong>.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/GJR3WzxdXuUAAAAC/piccolo-special-beam-cannon.gif\" /></div></div>",
       "name": "Ferida Aberta"
     },
     {
@@ -241,17 +223,15 @@
       "img": "icons/svg/d20-black.svg",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.351",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
         "compendiumSource": null,
         "duplicateSource": null,
-        "exportSource": null
+        "exportSource": null,
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5",
+        "lastModifiedBy": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><p class=\"et-card-lore\">A perfuração expõe uma vulnerabilidade que você pode explorar.</p><div class=\"et-card-mechanic\"><p>O seu próximo ataque contra este alvo tem <strong>margem de ameaça expandida em 2</strong> (crita em 18+).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/3GnJRI85jS8AAAAC/bugs-bunny-anvil.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · PERFURANTE</span></div><p class=\"et-card-lore\">A perfuração expõe uma vulnerabilidade que você pode explorar.</p><div class=\"et-card-mechanic\"><p>O seu próximo ataque contra este alvo tem <strong>margem de ameaça expandida em 2</strong> (crita em 18+).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/3GnJRI85jS8AAAAC/bugs-bunny-anvil.gif\" /></div></div>",
       "name": "Fura e Prepara"
     },
     {
@@ -266,18 +246,16 @@
       "img": "icons/svg/d20-black.svg",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.351",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
         "compendiumSource": null,
         "duplicateSource": null,
-        "exportSource": null
+        "exportSource": null,
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5",
+        "lastModifiedBy": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><p class=\"et-card-lore\">Um golpe preciso no tendão de Aquiles compromete a mobilidade do alvo.</p><div class=\"et-card-mechanic\"><p>O deslocamento do alvo é reduzido em <strong>3m</strong> (mínimo 1,5m) até o fim do combate. No final de cada turno do alvo, [[/save con dc=15]] para encerrar. Pode ser encerrado com <em>Lesser Restoration</em>.</p></div><div class=\"et-card-media\"><img src=\"https://media.tenor.com/eMGUQ4Z1eCgAAAAi/tired-damn.gif\" /></div></div>",
-      "name": "Calcanhar de Aquiles"
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · PERFURANTE</span></div><p class=\"et-card-lore\">Um golpe cirúrgico no tendão deixa a perna do alvo prestes a rasgar ao menor passo.</p><div class=\"et-card-mechanic\"><p>Até o fim do próximo turno do alvo, se ele se mover voluntariamente mais de <strong>5 ft</strong>, os tendões rasgam e ele sofre <strong>[[/r 2d6]]</strong> de dano perfurante.</p></div><div class=\"et-card-media\"><img src=\"https://media.tenor.com/eMGUQ4Z1eCgAAAAi/tired-damn.gif\" /></div></div>",
+      "name": "Tendão Fisgado"
     },
     {
       "type": "text",
@@ -291,17 +269,15 @@
       "img": "icons/svg/d20-black.svg",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.351",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
         "compendiumSource": null,
         "duplicateSource": null,
-        "exportSource": null
+        "exportSource": null,
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5",
+        "lastModifiedBy": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><p class=\"et-card-lore\">A lâmina perfura a mão do alvo, fazendo-o soltar o que estiver segurando.</p><div class=\"et-card-mechanic\"><p>O alvo <strong>solta o item</strong> que estiver segurando (escolha do conjurador se houver mais de um).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/PXk0bpnz7kkAAAAC/wait-a-minute-baymax.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · PERFURANTE</span></div><p class=\"et-card-lore\">A lâmina perfura a mão do alvo, fazendo-o soltar o que estiver segurando.</p><div class=\"et-card-mechanic\"><p>O alvo deve realizar uma [[/save str]] (CD 13 + PB). Em uma <strong>falha</strong>, ele <strong>solta o item</strong> que estiver segurando (escolha do atacante se houver mais de um); em um <strong>sucesso</strong>, mantém o item, mas sofre desvantagem no próximo ataque com ele.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/PXk0bpnz7kkAAAAC/wait-a-minute-baymax.gif\" /></div></div>",
       "name": "Mão Perfurada"
     },
     {
@@ -316,18 +292,16 @@
       "img": "icons/svg/d20-black.svg",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.351",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
         "compendiumSource": null,
         "duplicateSource": null,
-        "exportSource": null
+        "exportSource": null,
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5",
+        "lastModifiedBy": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><p class=\"et-card-lore\">A perfuração no pulmão rouba o fôlego do alvo.</p><div class=\"et-card-mechanic\"><p>O alvo não pode usar <strong>disparada</strong> ou <strong>investidas</strong> até o fim do combate. No final de cada turno do alvo, [[/save con dc=15]] para encerrar. Pode ser encerrado com <em>Lesser Restoration</em> ou cura de 5+ PV.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/p16UWvoiHHUAAAAd/teleportation-number-five.gif\" /></div></div>",
-      "name": "Pulmão Perfurado"
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · PERFURANTE</span></div><p class=\"et-card-lore\">A perfuração no tórax esvazia o ar do alvo e embrulha seu estômago com o choque.</p><div class=\"et-card-mechanic\"><p>O alvo fica <strong>Enjoado</strong> até o fim do próximo turno dele.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/p16UWvoiHHUAAAAd/teleportation-number-five.gif\" /></div></div>",
+      "name": "Ar Roubado"
     },
     {
       "type": "text",
@@ -341,18 +315,16 @@
       "img": "icons/svg/d20-black.svg",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.351",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
         "compendiumSource": null,
         "duplicateSource": null,
-        "exportSource": null
+        "exportSource": null,
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5",
+        "lastModifiedBy": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><p class=\"et-card-lore\">A perfuração no ombro debilita a defesa do alvo, abrindo oportunidades.</p><div class=\"et-card-mechanic\"><p>O alvo sofre <strong>-1 na CA</strong> até o fim do seu próximo turno.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/dXZniYoGoQoAAAAC/nervous-nervous-anime.gif\" /></div></div>",
-      "name": "Ombro Perfurado"
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · PERFURANTE</span></div><p class=\"et-card-lore\">A estocada no ombro desalinha a postura do alvo, expondo um ponto fraco óbvio.</p><div class=\"et-card-mechanic\"><p>O <strong>próximo ataque</strong> contra este alvo antes do início do seu próximo turno tem <strong>vantagem</strong>.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/dXZniYoGoQoAAAAC/nervous-nervous-anime.gif\" /></div></div>",
+      "name": "Abertura Cirúrgica"
     },
     {
       "type": "text",
@@ -366,17 +338,15 @@
       "img": "icons/svg/d20-black.svg",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.351",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
         "compendiumSource": null,
         "duplicateSource": null,
-        "exportSource": null
+        "exportSource": null,
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5",
+        "lastModifiedBy": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><p class=\"et-card-lore\">A energia do golpe contamina o sangue do alvo, causando alucinações.</p><div class=\"et-card-mechanic\"><p>O alvo fica <strong>confuso</strong> até o fim do combate. No final de cada turno do alvo, [[/save wis dc=15]] para encerrar. Pode ser encerrado com <em>Remove Curse</em> ou <em>Greater Restoration</em>.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/oEfsxiF4RGcAAAAC/monster-book.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · PERFURANTE</span></div><p class=\"et-card-lore\">A estocada atinge um ponto nevrálgico profundo, disparando uma onda de vertigem e alucinações no alvo.</p><div class=\"et-card-mechanic\"><p>O alvo deve realizar uma [[/save wis]] (CD 13 + PB). Em um <strong>sucesso</strong>, perde sua <strong>Reação</strong> e se move <strong>5 ft</strong> em uma direção aleatória. Em uma <strong>falha</strong>, fica confuso até o fim do próximo turno dele (ou até ser removido por <em>Remove Curse</em> ou <em>Greater Restoration</em>), rolando 1d10 no início do turno na tabela abaixo:</p><table><thead><tr><th>1d10</th><th>Comportamento</th></tr></thead><tbody><tr><td>1</td><td>A criatura usa todo o seu movimento para se mover em uma direção aleatória (1d8). A criatura não realiza uma ação neste turno.</td></tr><tr><td>2-6</td><td>A criatura não se move nem realiza ações neste turno.</td></tr><tr><td>7-8</td><td>A criatura usa sua ação para realizar um ataque corpo a corpo contra uma criatura aleatória ao seu alcance. Se não houver nenhuma, não faz nada neste turno.</td></tr><tr><td>9-10</td><td>A criatura pode agir e se mover normalmente.</td></tr></tbody></table></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/oEfsxiF4RGcAAAAC/monster-book.gif\" /></div></div>",
       "name": "Febre Alucinante"
     },
     {
@@ -391,17 +361,15 @@
       "img": "icons/svg/d20-black.svg",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.351",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
         "compendiumSource": null,
         "duplicateSource": null,
-        "exportSource": null
+        "exportSource": null,
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5",
+        "lastModifiedBy": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><p class=\"et-card-lore\">A perfuração encontra um ponto vital nas costas do alvo.</p><div class=\"et-card-mechanic\"><p>O alvo sofre <strong>dano extra igual ao modificador de ataque</strong> (Força ou Destreza, conforme a arma usada, mínimo 1).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/WQfjVtMqIcQAAAAC/evil-grin-evil.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · PERFURANTE</span></div><p class=\"et-card-lore\">A perfuração encontra um ponto vital nas costas do alvo.</p><div class=\"et-card-mechanic\"><p>O alvo sofre <strong>dano extra igual ao modificador de ataque</strong> (Força ou Destreza, conforme a arma usada, mínimo 1).</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/WQfjVtMqIcQAAAAC/evil-grin-evil.gif\" /></div></div>",
       "name": "Estocada nas Costas"
     },
     {
@@ -416,17 +384,15 @@
       "img": "icons/svg/d20-black.svg",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.351",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
         "compendiumSource": null,
         "duplicateSource": null,
-        "exportSource": null
+        "exportSource": null,
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5",
+        "lastModifiedBy": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><p class=\"et-card-lore\">Um fragmento da arma fica alojado no alvo, deixando um rastro de sangue por onde passa.</p><div class=\"et-card-mechanic\"><p>Você sempre sabe a <strong>posição do alvo</strong>. O alvo pode usar uma <strong>ação</strong> e um teste de <strong>Percepção DC 15</strong> para localizar o fragmento e resolver o problema.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/yRnmcp3217kAAAAC/feagonia-feagoni.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · PERFURANTE</span></div><p class=\"et-card-lore\">Um fragmento da arma fica alojado no alvo, deixando um rastro de sangue por onde passa.</p><div class=\"et-card-mechanic\"><p>Até o fim do combate, você sempre sabe a <strong>posição exata do alvo</strong>. O alvo pode gastar uma <strong>Ação</strong> e passar em um [[/check prc]] (CD 13 + PB) para localizar e remover o fragmento.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/yRnmcp3217kAAAAC/feagonia-feagoni.gif\" /></div></div>",
       "name": "Marca de Sangue"
     },
     {
@@ -441,17 +407,15 @@
       "img": "icons/svg/d20-black.svg",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.351",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
         "compendiumSource": null,
         "duplicateSource": null,
-        "exportSource": null
+        "exportSource": null,
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5",
+        "lastModifiedBy": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><p class=\"et-card-lore\">A ferida faz um som estranho quando o alvo se move, como um assobio irritante.</p><div class=\"et-card-mechanic\"><p>Sempre que o alvo se mover, um som de assobio é produzido. O alvo sofre <strong>desvantagem</strong> em testes de <strong>Furtividade</strong> até o fim do combate. O alvo pode usar uma <strong>ação</strong> para fazer um teste de <strong>Medicação DC 15</strong> e estancar o assobio.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/SNK7q18oN-MAAAAd/ao-t-attack-on-titan.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · PERFURANTE</span></div><p class=\"et-card-lore\">A ferida faz um som estranho quando o alvo se move, como um assobio irritante.</p><div class=\"et-card-mechanic\"><p>Sempre que o alvo se mover, um som de assobio é produzido. O alvo sofre <strong>desvantagem</strong> em testes de <strong>Furtividade</strong> até o fim do combate. O alvo pode usar uma <strong>Ação</strong> para fazer um [[/check med]] (CD 13 + PB) e estancar o assobio.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/SNK7q18oN-MAAAAd/ao-t-attack-on-titan.gif\" /></div></div>",
       "name": "Perfuração Musical"
     },
     {
@@ -466,17 +430,15 @@
       "img": "icons/svg/d20-black.svg",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.351",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
         "compendiumSource": null,
         "duplicateSource": null,
-        "exportSource": null
+        "exportSource": null,
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5",
+        "lastModifiedBy": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><p class=\"et-card-lore\">A dor é tão intensa que o alvo congela por um instante, criando uma abertura.</p><div class=\"et-card-mechanic\"><p>Você pode fazer <strong>um ataque adicional</strong> contra este alvo como parte desta ação.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/LIIwq-bqfFkAAAAd/hajime-no-ippo-anime.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · PERFURANTE</span></div><p class=\"et-card-lore\">A dor é tão intensa que o alvo congela por um instante, criando uma abertura.</p><div class=\"et-card-mechanic\"><p>Você pode fazer <strong>um ataque adicional</strong> contra este alvo como parte desta ação.</p></div><div class=\"et-card-media\"><img src=\"https://media1.tenor.com/m/LIIwq-bqfFkAAAAd/hajime-no-ippo-anime.gif\" /></div></div>",
       "name": "Dor Insuportável"
     },
     {
@@ -491,17 +453,15 @@
       "img": "icons/svg/d20-black.svg",
       "flags": {},
       "_stats": {
-        "coreVersion": "13.351",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
         "compendiumSource": null,
         "duplicateSource": null,
-        "exportSource": null
+        "exportSource": null,
+        "coreVersion": "13.351",
+        "systemId": "dnd5e",
+        "systemVersion": "5.2.5",
+        "lastModifiedBy": null
       },
-      "description": "<div class=\"et-critical-table-card is-hit\"><p class=\"et-card-lore\">A exatidão do golpe inspira uma fúria coletiva nos aliados.</p><div class=\"et-card-mechanic\"><p>Você e aliados em <strong>9m</strong> ganham <strong>2d4+2 pontos de vida temporários</strong>.</p></div><div class=\"et-card-media\"><img src=\"https://j.gifs.com/XQMp7l.gif\" /></div></div>",
+      "description": "<div class=\"et-critical-table-card is-hit\"><div class=\"et-card-badge-row\"><span class=\"et-card-badge\">✦ ACERTO CRÍTICO · PERFURANTE</span></div><p class=\"et-card-lore\">A exatidão do golpe inspira uma fúria coletiva nos aliados.</p><div class=\"et-card-mechanic\"><p>Você e aliados em até <strong>30 ft</strong> ganham <strong>2d4+2 pontos de vida temporários</strong>.</p></div><div class=\"et-card-media\"><img src=\"https://j.gifs.com/XQMp7l.gif\" /></div></div>",
       "name": "Frenzy"
     }
   ],
@@ -514,8 +474,8 @@
     "systemVersion": "2.3.1",
     "coreVersion": "13.351",
     "createdTime": 1681434818871,
-    "modifiedTime": 1795045860425,
-    "lastModifiedBy": "Xlx5XgXv68kjaoEi",
+    "modifiedTime": 1797129761880,
+    "lastModifiedBy": "eXCLpvUrEqp7RAwl",
     "compendiumSource": null,
     "duplicateSource": null,
     "exportSource": {

@@ -86,10 +86,10 @@
       "codigo": "REVISAO_IMPACTO_PENDENTE",
       "feature": "endless-tower-design-system",
       "ref": ".spec\\features\\endless-tower-design-system\\governance.json",
-      "ocorrencias": 12,
+      "ocorrencias": 13,
       "primeiraVez": "2026-11-12T01:07:32.773Z",
-      "ultimaVez": "2026-12-03T23:35:51.383Z",
-      "gitRev": "b83c46f"
+      "ultimaVez": "2026-12-21T18:48:02.579Z",
+      "gitRev": "f9b81f8"
     },
     "ARQUIVO_INEXISTENTE::endless-tower-design-system::T-001": {
       "codigo": "ARQUIVO_INEXISTENTE",
@@ -527,10 +527,10 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "endless-tower-design-system",
       "ref": "—",
-      "ocorrencias": 5,
+      "ocorrencias": 4,
       "primeiraVez": "2026-11-17T01:15:29.428Z",
-      "ultimaVez": "2026-12-04T03:05:01.497Z",
-      "gitRev": "57bd3b4"
+      "ultimaVez": "2026-12-14T20:40:42.934Z",
+      "gitRev": "2a064ce"
     },
     "ARQUIVO_ORFAO::—::src/features/design-system/celestial-sheets.ts": {
       "codigo": "ARQUIVO_ORFAO",
@@ -545,10 +545,10 @@
       "codigo": "REVISAO_IMPACTO_PENDENTE",
       "feature": "combat-maneuvers",
       "ref": ".spec\\features\\combat-maneuvers\\governance.json",
-      "ocorrencias": 8,
+      "ocorrencias": 9,
       "primeiraVez": "2026-11-18T18:09:30.675Z",
-      "ultimaVez": "2026-12-03T23:35:51.381Z",
-      "gitRev": "b83c46f"
+      "ultimaVez": "2026-12-21T18:48:02.579Z",
+      "gitRev": "f9b81f8"
     },
     "ID_DUPLICADO::endless-tower-design-system::US-001": {
       "codigo": "ID_DUPLICADO",
@@ -734,28 +734,28 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "combat-maneuvers",
       "ref": "—",
-      "ocorrencias": 5,
+      "ocorrencias": 4,
       "primeiraVez": "2026-11-18T18:18:53.773Z",
-      "ultimaVez": "2026-12-04T03:05:01.496Z",
-      "gitRev": "57bd3b4"
+      "ultimaVez": "2026-12-14T20:40:42.934Z",
+      "gitRev": "2a064ce"
     },
     "REVISAO_IMPACTO_PENDENTE::midi-roll-system-unification::.spec\\features\\midi-roll-system-unification\\governance.json": {
       "codigo": "REVISAO_IMPACTO_PENDENTE",
       "feature": "midi-roll-system-unification",
       "ref": ".spec\\features\\midi-roll-system-unification\\governance.json",
-      "ocorrencias": 2,
+      "ocorrencias": 3,
       "primeiraVez": "2026-12-03T17:55:20.464Z",
-      "ultimaVez": "2026-12-03T23:35:51.383Z",
-      "gitRev": "b83c46f"
+      "ultimaVez": "2026-12-21T18:48:02.579Z",
+      "gitRev": "f9b81f8"
     },
     "DECISAO_CLIENTE_PENDENTE::midi-roll-system-unification::.spec\\features\\midi-roll-system-unification\\governance.json": {
       "codigo": "DECISAO_CLIENTE_PENDENTE",
       "feature": "midi-roll-system-unification",
       "ref": ".spec\\features\\midi-roll-system-unification\\governance.json",
-      "ocorrencias": 2,
+      "ocorrencias": 4,
       "primeiraVez": "2026-12-03T17:55:20.464Z",
-      "ultimaVez": "2026-12-03T23:35:51.383Z",
-      "gitRev": "b83c46f"
+      "ultimaVez": "2026-12-21T18:48:02.579Z",
+      "gitRev": "f9b81f8"
     },
     "DECISAO_CLIENTE_PENDENTE::midi-roll-system-unification::AC-026": {
       "codigo": "DECISAO_CLIENTE_PENDENTE",
@@ -763,8 +763,8 @@
       "ref": "AC-026",
       "ocorrencias": 2,
       "primeiraVez": "2026-12-03T17:55:20.464Z",
-      "ultimaVez": "2026-12-03T23:35:51.383Z",
-      "gitRev": "b83c46f"
+      "ultimaVez": "2026-12-14T20:40:42.934Z",
+      "gitRev": "2a064ce"
     },
     "ID_DUPLICADO::midi-roll-system-unification::ASM-001": {
       "codigo": "ID_DUPLICADO",
@@ -824,19 +824,73 @@
       "codigo": "DECISAO_CLIENTE_PENDENTE",
       "feature": "combat-maneuvers",
       "ref": ".spec\\features\\combat-maneuvers\\governance.json",
+      "ocorrencias": 3,
+      "primeiraVez": "2026-12-14T20:40:42.934Z",
+      "ultimaVez": "2026-12-21T18:48:02.579Z",
+      "gitRev": "f9b81f8"
+    },
+    "STATUS_INVALIDO::knowledge-revolt::.spec\\features\\knowledge-revolt\\spec.md": {
+      "codigo": "STATUS_INVALIDO",
+      "feature": "knowledge-revolt",
+      "ref": ".spec\\features\\knowledge-revolt\\spec.md",
       "ocorrencias": 1,
-      "primeiraVez": "2026-12-03T23:35:51.383Z",
-      "ultimaVez": "2026-12-03T23:35:51.383Z",
-      "gitRev": "b83c46f"
+      "primeiraVez": "2026-12-14T20:40:42.934Z",
+      "ultimaVez": "2026-12-14T20:40:42.934Z",
+      "gitRev": "2a064ce"
     },
     "VERIFY_OBSOLETO::midi-roll-system-unification::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "midi-roll-system-unification",
       "ref": "—",
-      "ocorrencias": 2,
-      "primeiraVez": "2026-12-03T23:35:51.383Z",
-      "ultimaVez": "2026-12-04T03:05:01.497Z",
-      "gitRev": "57bd3b4"
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-14T20:40:42.934Z",
+      "ultimaVez": "2026-12-14T20:40:42.934Z",
+      "gitRev": "2a064ce"
+    },
+    "REVISAO_IMPACTO_PENDENTE::camping-system::.spec\\features\\camping-system\\governance.json": {
+      "codigo": "REVISAO_IMPACTO_PENDENTE",
+      "feature": "camping-system",
+      "ref": ".spec\\features\\camping-system\\governance.json",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T18:48:02.578Z",
+      "ultimaVez": "2026-12-21T18:48:02.579Z",
+      "gitRev": "f9b81f8"
+    },
+    "DECISAO_CLIENTE_PENDENTE::camping-system::.spec\\features\\camping-system\\governance.json": {
+      "codigo": "DECISAO_CLIENTE_PENDENTE",
+      "feature": "camping-system",
+      "ref": ".spec\\features\\camping-system\\governance.json",
+      "ocorrencias": 3,
+      "primeiraVez": "2026-12-21T18:48:02.579Z",
+      "ultimaVez": "2026-12-21T18:48:02.579Z",
+      "gitRev": "f9b81f8"
+    },
+    "DECISAO_CLIENTE_PENDENTE::endless-tower-design-system::.spec\\features\\endless-tower-design-system\\governance.json": {
+      "codigo": "DECISAO_CLIENTE_PENDENTE",
+      "feature": "endless-tower-design-system",
+      "ref": ".spec\\features\\endless-tower-design-system\\governance.json",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T18:48:02.579Z",
+      "ultimaVez": "2026-12-21T18:48:02.579Z",
+      "gitRev": "f9b81f8"
+    },
+    "REVISAO_IMPACTO_PENDENTE::knowledge-revolt::.spec\\features\\knowledge-revolt\\governance.json": {
+      "codigo": "REVISAO_IMPACTO_PENDENTE",
+      "feature": "knowledge-revolt",
+      "ref": ".spec\\features\\knowledge-revolt\\governance.json",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-21T18:48:02.579Z",
+      "ultimaVez": "2026-12-21T18:48:02.579Z",
+      "gitRev": "f9b81f8"
+    },
+    "DECISAO_CLIENTE_PENDENTE::knowledge-revolt::.spec\\features\\knowledge-revolt\\governance.json": {
+      "codigo": "DECISAO_CLIENTE_PENDENTE",
+      "feature": "knowledge-revolt",
+      "ref": ".spec\\features\\knowledge-revolt\\governance.json",
+      "ocorrencias": 3,
+      "primeiraVez": "2026-12-21T18:48:02.579Z",
+      "ultimaVez": "2026-12-21T18:48:02.579Z",
+      "gitRev": "f9b81f8"
     }
   }
 }

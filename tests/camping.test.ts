@@ -151,7 +151,7 @@ describe("Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contr
     vi.restoreAllMocks();
   });
 
-  it("AC-038: Registers campaigns explicitly, pauses prior active camp on switch, and flags missclicks @spec:AC-038", async () => {
+  it("AC-047: Registers campaigns explicitly, pauses prior active camp on switch, and flags missclicks @spec:AC-047", async () => {
     let campaigns: Record<string, CampCampaign> = {};
     let sessions: Record<string, CampSession> = {};
 
@@ -266,7 +266,7 @@ describe("Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contr
     expect(renderedManagerHtml).toContain(`data-camp-action="request-delete-campaign"`);
   });
 
-  it("AC-039: Isolates campaign visibility for repeated players and injects #players button below Request Trade @spec:AC-039", () => {
+  it("AC-048: Isolates campaign visibility for repeated players and injects #players button below Request Trade @spec:AC-048", () => {
     const pRepeated = createCampParticipant({
       actorId: "a1",
       actorUuid: "Actor.a1",
@@ -436,7 +436,7 @@ describe("Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contr
     expect(buttons[1].textContent).toContain(UI_TEXT.playersButtonActive);
   });
 
-  it("AC-040: Computes Making Camp skip mode (DC 5), failures->DC (5/10/15), Create Bonfire, and gear disadvantage @spec:AC-040", () => {
+  it("AC-049: Computes Making Camp skip mode (DC 5), failures->DC (5/10/15), Create Bonfire, and gear disadvantage @spec:AC-049", () => {
     expect(hasCampingGear(["Backpack", "Bedroll", "Rope"])).toBe(true);
     expect(hasCampingGear(["Leather Armor", "Dagger"])).toBe(false);
 
@@ -505,7 +505,7 @@ describe("Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contr
     expect(session.activityDc).toBe(10);
   });
 
-  it("AC-041: Handles Lookout lobby selection, INT (Survival), Alarm advantage, Tiny Hut auto-success, and failure flag @spec:AC-041", () => {
+  it("AC-050: Handles Lookout lobby selection, INT (Survival), Alarm advantage, Tiny Hut auto-success, and failure flag @spec:AC-050", () => {
     const p1 = createCampParticipant({
       actorId: "a1",
       actorUuid: "Actor.a1",
@@ -573,7 +573,7 @@ describe("Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contr
     expect(hutSession.participants[0].lookoutFailed).toBe(false);
   });
 
-  it("AC-042: Resolves all Camp Activities, Cook/Brew 1d4+1 cards, Play a Game (multi & solo), and Improvised @spec:AC-042", () => {
+  it("AC-051: Resolves all Camp Activities, Cook/Brew 1d4+1 cards, Play a Game (multi & solo), and Improvised @spec:AC-051", () => {
     const p1 = createCampParticipant({
       actorId: "a1",
       actorUuid: "Actor.a1",
@@ -717,7 +717,7 @@ describe("Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contr
     expect(soloGame.awards).toEqual([]);
   });
 
-  it("AC-044: Applies O Show Tem Que Continuar & Solitude, distinguishes Normal vs Blessed dice, and survives longRest() @spec:AC-044", async () => {
+  it("AC-053: Applies O Show Tem Que Continuar & Solitude, distinguishes Normal vs Blessed dice, and survives longRest() @spec:AC-053", async () => {
     const normalTemplate = {
       name: INSPIRATION_DIE_NAME,
       type: "feat",
@@ -870,7 +870,7 @@ describe("Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contr
     expect(monk.effects.some((e) => e.name === BLESSED_INSPIRATION_DIE_NAME)).toBe(true);
   });
 
-  it("AC-045: Supports instant preset spell toggles, party spell detection, and GM approval for creative spells @spec:AC-045", () => {
+  it("AC-054: Supports instant preset spell toggles, party spell detection, and GM approval for creative spells @spec:AC-054", () => {
     expect(detectPartyPresetSpells(["Create Bonfire", "Goodberry", "Fireball"])).toEqual([
       "create-bonfire",
       "goodberry",
@@ -916,7 +916,7 @@ describe("Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contr
     expect(session.spells[0].approved).toBe(true);
   });
 
-  it("AC-046 & AC-047: Handles Night Watch Ambush/False Alert modifiers (adv/dis cancellation) and End Camp summary @spec:AC-046 @spec:AC-047", async () => {
+  it("AC-055 & AC-056: Handles Night Watch Ambush/False Alert modifiers (adv/dis cancellation) and End Camp summary @spec:AC-055 @spec:AC-056", async () => {
     const p1 = createCampParticipant({
       actorId: "a1",
       actorUuid: "Actor.a1",
@@ -1024,7 +1024,7 @@ describe("Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contr
     }
   });
 
-  it("AC-048 & AC-049: Supports Undo/Overrides/Participant Edits and F5/Crash Partial-Roll Resumption @spec:AC-048 @spec:AC-049", async () => {
+  it("AC-057 & AC-058: Supports Undo/Overrides/Participant Edits and F5/Crash Partial-Roll Resumption @spec:AC-057 @spec:AC-058", async () => {
     const p1 = createCampParticipant({
       actorId: "a1",
       actorUuid: "Actor.a1",
@@ -1137,7 +1137,7 @@ describe("Camping System — Multi-Campaign, Rules, Blessings, Spells & UI Contr
     expect(actor.effects).toHaveLength(0);
   });
 
-  it("AC-050: Complies with Celestial Chronicle Design System contracts (P-011) and PT-BR/EN text rules (P-012) @spec:AC-050", () => {
+  it("AC-059: Complies with Celestial Chronicle Design System contracts (P-011) and PT-BR/EN text rules (P-012) @spec:AC-059", () => {
     const contract = COMPONENT_CONTRACTS["chat-feature-card"];
     expect(contract.selectors).toContain(".et-camping-chat-card");
 

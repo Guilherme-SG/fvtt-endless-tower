@@ -27,23 +27,23 @@
 
 - **Loop jogável fluido**: Reduzir fricção em escolhas de habilidade/atributo alternativo (1 clique no lobby) e evitar colisões de tela de rolagem (*Epic Rolls 5e*) por meio de lobbies visíveis com disparo coordenado pelo GM.
 - **Zero perda de estado multi-campanha**: 100% dos estados de acampamento (incluindo resultados parciais de rolagens em andamento) persistidos em World Settings por `campaignId`, permitindo pausar automaticamente uma campanha interrompida ao iniciar/retomar outra mesmo com jogadores repetidos.
-- **Conformidade técnica**: 100% dos critérios `AC-038`..`AC-050` aprovados no Vitest e `onp-spec audit --ci` com exit code `0`.
+- **Conformidade técnica**: 100% dos critérios `AC-047`..`AC-059` aprovados no Vitest e `onp-spec audit --ci` com exit code `0`.
 - **Lacuna de telemetria**: Não há telemetria prévia de tempo de mesa antes da entrega; métricas de duração em sessão real devem ser observadas após implantação.
 
 ## Requisitos e prioridades
 
 | Requisito | Palavras do cliente / origem | Prioridade | Critérios na spec |
 |---|---|---|---|
-| Multi-campanha persistente e guarda contra missclick | Pedido explícito (`2026-12-03`) sobre quedas de luz/internet e jogadores repetidos | P0 | `AC-038`, `AC-039`, `AC-049` |
-| Setup do GM + botão no `#players` | Print da UI do GM + decisão Q2 (abaixo de *Request Trade*) | P0 | `AC-038`, `AC-050` |
-| Montagem do acampamento (CD 10/15/20 ou Pular -> CD 5) | Regras GiffyGlyph p. 78 + Q1 + Q3 | P0 | `AC-040` |
-| Vigília em lobby (`INT Survival`, desvantagem em falha) | Regras GiffyGlyph p. 78 + Q1 | P0 | `AC-041` |
-| Atividades + Improvisada + atributos alternativos 1 clique | Regras GiffyGlyph p. 79 + Q5, Q8, Q9 | P0 | `AC-042`, `AC-043` |
-| Dado de Inspiração do Descanso, Abençoado e Bênçãos | Compêndio `world.endless-tower-items` + Q6, Q7 | P0 | `AC-044` |
-| Magias úteis e Uso Criativo | Regras GiffyGlyph p. 82 + Q10 | P1 | `AC-045` |
-| Painel da Noite (Emboscadas & Alarmes Falsos) e Encerramento | Regras GiffyGlyph p. 81 + Q4, Q11 | P0 | `AC-046`, `AC-047` |
-| Desfazer, overrides do GM, reconexão F5 e retomada parcial | Pedido original + Q10 | P0 | `AC-048`, `AC-049` |
-| Despacho unificado (`roll-dispatcher`), Design System e PT-BR/EN | Constituição `P-003`, `P-011`, `P-012`, `P-013` + Q12 | P0 | `AC-043`, `AC-050` |
+| Multi-campanha persistente e guarda contra missclick | Pedido explícito (`2026-12-03`) sobre quedas de luz/internet e jogadores repetidos | P0 | `AC-047`, `AC-048`, `AC-058` |
+| Setup do GM + botão no `#players` | Print da UI do GM + decisão Q2 (abaixo de *Request Trade*) | P0 | `AC-047`, `AC-059` |
+| Montagem do acampamento (CD 10/15/20 ou Pular -> CD 5) | Regras GiffyGlyph p. 78 + Q1 + Q3 | P0 | `AC-049` |
+| Vigília em lobby (`INT Survival`, desvantagem em falha) | Regras GiffyGlyph p. 78 + Q1 | P0 | `AC-050` |
+| Atividades + Improvisada + atributos alternativos 1 clique | Regras GiffyGlyph p. 79 + Q5, Q8, Q9 | P0 | `AC-051`, `AC-052` |
+| Dado de Inspiração do Descanso, Abençoado e Bênçãos | Compêndio `world.endless-tower-items` + Q6, Q7 | P0 | `AC-053` |
+| Magias úteis e Uso Criativo | Regras GiffyGlyph p. 82 + Q10 | P1 | `AC-054` |
+| Painel da Noite (Emboscadas & Alarmes Falsos) e Encerramento | Regras GiffyGlyph p. 81 + Q4, Q11 | P0 | `AC-055`, `AC-056` |
+| Desfazer, overrides do GM, reconexão F5 e retomada parcial | Pedido original + Q10 | P0 | `AC-057`, `AC-058` |
+| Despacho unificado (`roll-dispatcher`), Design System e PT-BR/EN | Constituição `P-003`, `P-011`, `P-012`, `P-013` + Q12 | P0 | `AC-052`, `AC-059` |
 
 ## Escopo e exclusões
 

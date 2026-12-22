@@ -11,8 +11,8 @@
   ],
   "clientRequest": "Let make the design system for this project. The foundry vtt world Endless Tower will have a unified UX/UI under the same system. With this system, all other chats and features will have visual coherence. The desired look is the one we created and called it as celestial chronical. The UI: menu, chat, card, popup, banner, forms, button, fonts, free text, visual/sound effect, everything.",
   "review": {
-    "summary": "Sincronizacao semantica apos adicao de camping-system. Contratos do Celestial Chronicle Design System preservados; apenas .et-camping-chat-card foi registrado aditivamente no contrato chat-feature-card.",
-    "reviewer": "antigravity-execution-session-fa951ff7",
+    "summary": "Sincronizacao de governanca pos-merge master (16257c3) + camping_system_feature: agentic-tokens.ts e styles/design-system/chat.css mantem tanto .et-knowledge-revolt-card quanto .et-camping-chat-card cumprindo P-011.",
+    "reviewer": "antigravity-merge-fa951ff7",
     "conflicts": [
       {
         "id": "impacto:camping-system",
@@ -25,11 +25,23 @@
         ],
         "domains": [],
         "rule": ".spec/features/camping-system/prd.md"
+      },
+      {
+        "id": "impacto:knowledge-revolt",
+        "automatic": true,
+        "feature": "knowledge-revolt",
+        "summary": "A mudança interfere no domínio da feature knowledge-revolt.",
+        "files": [
+          "src/features/design-system/agentic-tokens.ts",
+          "styles/design-system/chat.css"
+        ],
+        "domains": [],
+        "rule": ".spec/features/knowledge-revolt/prd.md"
       }
     ],
-    "fingerprint": "0ea71a573c6a1278724651106962abe327ba2eece2111989bf8122310e6579c0",
-    "ownFingerprint": "20a0fd3e97940ab376c011062298d2e8988b9af71344afab594bc4e1a42be195",
-    "reviewedAt": "2026-12-03T23:37:28.305Z",
+    "fingerprint": "69be183246a4983e682a9c8faab0492942b83d719b3383bd1e07d18d9fd77d28",
+    "ownFingerprint": "f29427eec4b25686f5efbec9c75393566d35c7d4b024717a16244e6c0e52cb73",
+    "reviewedAt": "2026-12-21T18:51:08.710Z",
     "documents": [
       ".spec/features/camping-system/prd.md",
       ".spec/features/camping-system/adr.md",
@@ -49,6 +61,12 @@
       ".spec/features/endless-tower-design-system/spec.md",
       ".spec/features/endless-tower-design-system/tasks.md",
       ".spec/features/endless-tower-design-system/research.md",
+      ".spec/features/knowledge-revolt/prd.md",
+      ".spec/features/knowledge-revolt/adr.md",
+      ".spec/features/knowledge-revolt/design.md",
+      ".spec/features/knowledge-revolt/spec.md",
+      ".spec/features/knowledge-revolt/tasks.md",
+      ".spec/features/knowledge-revolt/research.md",
       ".spec/features/midi-roll-system-unification/prd.md",
       ".spec/features/midi-roll-system-unification/adr.md",
       ".spec/features/midi-roll-system-unification/design.md",
@@ -61,14 +79,44 @@
   },
   "decisions": [
     {
+      "conflictId": "impacto:knowledge-revolt",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Prosseguir com todas as extensões aditivas preservando 100% os contratos e documentos anteriores (roll-dispatcher, design-system e main.ts).",
+      "source": "ask_question em 2026-12-14",
+      "fingerprint": "e4f64d682e4b9f87e42128d6e5085bd2c94f6c25a2fd38d4bbb8aeba981b286c",
+      "ownFingerprint": "cf1a11a838c05076f9f6d7ba33ce508c2a600f38371f4410b805716d2c27f847",
+      "conflictFingerprint": "1bebdc76de2c8ca134a3090b73c6ad4b46bc5ea216a306c2e01210412b7662f5",
+      "answeredAt": "2026-12-14T20:41:28.323Z"
+    },
+    {
+      "conflictId": "impacto:knowledge-revolt",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Prosseguir com todas as extensões aditivas preservando 100% os contratos e documentos anteriores (roll-dispatcher, design-system e main.ts).",
+      "source": "ask_question em 2026-12-14",
+      "fingerprint": "396321ae45edc5314a8ba501efbe142125c2fe7f7c7168d40a4a3c1b6ee03c62",
+      "ownFingerprint": "cf1a11a838c05076f9f6d7ba33ce508c2a600f38371f4410b805716d2c27f847",
+      "conflictFingerprint": "1bebdc76de2c8ca134a3090b73c6ad4b46bc5ea216a306c2e01210412b7662f5",
+      "answeredAt": "2026-12-15T18:25:16.940Z"
+    },
+    {
       "conflictId": "impacto:camping-system",
       "choice": "prosseguir",
-      "answer": "Aprovado pelo cliente em 2026-12-03 via ask_question (estender roll-dispatcher e design-system e integrar camping-system em src/main.ts preservando contratos anteriores).",
-      "source": "ask_question em 2026-12-03",
-      "fingerprint": "0ea71a573c6a1278724651106962abe327ba2eece2111989bf8122310e6579c0",
-      "ownFingerprint": "20a0fd3e97940ab376c011062298d2e8988b9af71344afab594bc4e1a42be195",
+      "answer": "Merge autorizado pelo usuario em 2026-12-21: prioridade para o que ja esta na master (knowledge-revolt e docs historicos intactos), mantendo camping-system consistente com IDs renumerados (US-041..US-049 / AC-047..AC-059) e extensoes aditivas em roll-dispatcher, agentic-tokens.ts, chat.css e main.ts.",
+      "source": "instrucao explicita do usuario em 2026-12-21",
+      "fingerprint": "69be183246a4983e682a9c8faab0492942b83d719b3383bd1e07d18d9fd77d28",
+      "ownFingerprint": "f29427eec4b25686f5efbec9c75393566d35c7d4b024717a16244e6c0e52cb73",
       "conflictFingerprint": "04fb28c829d15dd7116295dc6e08aad7c0c47e2fbbc699781969d02b0d24166c",
-      "answeredAt": "2026-12-03T23:37:28.611Z"
+      "answeredAt": "2026-12-21T18:51:09.088Z"
+    },
+    {
+      "conflictId": "impacto:knowledge-revolt",
+      "choice": "prosseguir",
+      "answer": "Merge autorizado pelo usuario em 2026-12-21: prioridade para o que ja esta na master (knowledge-revolt e docs historicos intactos), mantendo camping-system consistente com IDs renumerados (US-041..US-049 / AC-047..AC-059) e extensoes aditivas em roll-dispatcher, agentic-tokens.ts, chat.css e main.ts.",
+      "source": "instrucao explicita do usuario em 2026-12-21",
+      "fingerprint": "69be183246a4983e682a9c8faab0492942b83d719b3383bd1e07d18d9fd77d28",
+      "ownFingerprint": "f29427eec4b25686f5efbec9c75393566d35c7d4b024717a16244e6c0e52cb73",
+      "conflictFingerprint": "1bebdc76de2c8ca134a3090b73c6ad4b46bc5ea216a306c2e01210412b7662f5",
+      "answeredAt": "2026-12-21T18:51:09.452Z"
     }
   ]
 }

@@ -4,8 +4,10 @@
   "description": "Personal module with homebrew blessings, combat sounds, critical tables, and custom mechanics for D&D 5e.",
   "type": "module",
   "scripts": {
-    "build": "vite build",
-    "dev": "vite build --watch",
+    "build": "npm run canon:sync && vite build",
+    "canon:sync": "git submodule update --remote vendor/canon",
+    "dev": "npm run canon:sync && vite build --watch",
+    "format:tables": "node scripts/format-critical-tables.mjs",
     "test": "vitest run"
   },
   "devDependencies": {

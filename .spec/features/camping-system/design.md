@@ -24,7 +24,7 @@ Múltiplas campanhas compartilham o mesmo World (e até os mesmos jogadores). Se
 
 ## 4. Escopo e não objetivos
 
-### Entregas (`AC-038`..`AC-050`)
+### Entregas (`AC-047`..`AC-059`)
 - Extensão de `src/features/roll-dispatcher/` para testes individuais/em grupo (`requestGroupCheckRoll`, `requestSingleCheckRoll`, `registerAbilityOverride`) com interceptação de atributo alternativo (`P-013`).
 - Vertical Slice `src/features/camping/{config.ts,rules.ts,adapter.ts,index.ts}` com máquina de fases completa, persistência multi-campanha e integração com `#players`.
 - Estilos dedicados em `styles/design-system/camping.css` e registro do contrato `.et-camping-chat-card` em `src/features/design-system/agentic-tokens.ts` e `styles/design-system/chat.css` (`P-011`).
@@ -91,7 +91,7 @@ Limites de paralelismo: `T-002` e `T-003` são independentes; `T-004` é indepen
 
 ## 9. Estratégia de testes
 
-- **Unitários e de estado (`tests/camping.test.ts`)**: `AC-038`..`AC-050` cobrindo registro multi-campanha, guarda contra missclick, retomada pós-queda, Montagem, Vigília, 9 Atividades + atributos alternativos, bênçãos *O Show Tem Que Continuar* e *Solitude*, entrega/recarga/preservação pós-`longRest()` do Dado de Inspiração, magias/aprovação GM, Painel da Noite, undo/overrides e política PT-BR/EN.
+- **Unitários e de estado (`tests/camping.test.ts`)**: `AC-047`..`AC-059` cobrindo registro multi-campanha, guarda contra missclick, retomada pós-queda, Montagem, Vigília, 9 Atividades + atributos alternativos, bênçãos *O Show Tem Que Continuar* e *Solitude*, entrega/recarga/preservação pós-`longRest()` do Dado de Inspiração, magias/aprovação GM, Painel da Noite, undo/overrides e política PT-BR/EN.
 - **Despachante (`tests/roll-dispatcher.test.ts`)**: testes de `requestGroupCheckRoll` (`mtb`, `rer`, `native`) e `dnd5e.preRollSkill`/`preRollTool` com `abilityOverride`.
 - **Guardrails constitucionais (`tests/principles.test.ts`)**: `@principle:P-003`, `@principle:P-011`, `@principle:P-012`, `@principle:P-013`.
 
@@ -107,7 +107,7 @@ Limites de paralelismo: `T-002` e `T-003` são independentes; `T-004` é indepen
 
 ## 12. Métricas de sucesso
 
-- **100%** dos critérios `AC-038`..`AC-050` cobertos por testes executáveis passando no Vitest (`0` skips).
+- **100%** dos critérios `AC-047`..`AC-059` cobertos por testes executáveis passando no Vitest (`0` skips).
 - **0** violações em `auditAgenticTokens()` (`P-011`), `P-003`, `P-013` e `onp-spec audit --ci`.
 
 ## 13. Glossário e domínios
@@ -152,14 +152,14 @@ Resumo das decisões registradas em [ADR-003](adr.md): chave explícita por camp
 
 ## 20. Revisão e rastreabilidade
 
-- `US-036` (`AC-038`, `AC-039`) -> `ADR-003` -> Seções 5 e 8 -> `T-004`, `T-005`, `T-006`
-- `US-037` (`AC-040`) -> `ADR-003` -> Seção 5 -> `T-004`, `T-005`, `T-006`
-- `US-038` (`AC-041`) -> `ADR-003` -> Seção 5 -> `T-004`, `T-005`, `T-006`
-- `US-039` (`AC-042`, `AC-043`) -> `ADR-003` / `P-013` -> Seção 5 -> `T-002`, `T-004`, `T-005`, `T-006`
-- `US-040` (`AC-044`) -> `ADR-003` -> Seção 6 -> `T-004`, `T-005`, `T-006`
-- `US-041` (`AC-045`) -> `ADR-003` -> Seção 5 -> `T-004`, `T-005`, `T-006`
-- `US-042` (`AC-046`, `AC-047`) -> `ADR-003` -> Seções 5 e 6 -> `T-004`, `T-005`, `T-006`
-- `US-043` (`AC-048`, `AC-049`) -> `ADR-003` -> Seções 5 e 11 -> `T-004`, `T-005`, `T-006`
-- `US-044` (`AC-050`) -> `P-011` / `P-012` / `P-013` -> Seção 4 -> `T-003`, `T-004`, `T-005`, `T-006`
+- `US-041` (`AC-047`, `AC-048`) -> `ADR-003` -> Seções 5 e 8 -> `T-004`, `T-005`, `T-006`
+- `US-042` (`AC-049`) -> `ADR-003` -> Seção 5 -> `T-004`, `T-005`, `T-006`
+- `US-043` (`AC-050`) -> `ADR-003` -> Seção 5 -> `T-004`, `T-005`, `T-006`
+- `US-044` (`AC-051`, `AC-052`) -> `ADR-003` / `P-013` -> Seção 5 -> `T-002`, `T-004`, `T-005`, `T-006`
+- `US-045` (`AC-053`) -> `ADR-003` -> Seção 6 -> `T-004`, `T-005`, `T-006`
+- `US-046` (`AC-054`) -> `ADR-003` -> Seção 5 -> `T-004`, `T-005`, `T-006`
+- `US-047` (`AC-055`, `AC-056`) -> `ADR-003` -> Seções 5 e 6 -> `T-004`, `T-005`, `T-006`
+- `US-048` (`AC-057`, `AC-058`) -> `ADR-003` -> Seções 5 e 11 -> `T-004`, `T-005`, `T-006`
+- `US-049` (`AC-059`) -> `P-011` / `P-012` / `P-013` -> Seção 4 -> `T-003`, `T-004`, `T-005`, `T-006`
 
 Estrutura baseada no [Technical Design Doc Creator, Tech Leads Club](https://github.com/tech-leads-club/agent-skills/blob/main/packages/skills-catalog/skills/%28creation%29/create-technical-design-doc/SKILL.md); texto e requisitos de rastreabilidade adaptados para este projeto.

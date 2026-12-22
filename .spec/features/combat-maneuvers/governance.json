@@ -5,8 +5,8 @@
   "domains": [],
   "clientRequest": "Lets implement a generic feature to do disarm/shove/grapple automation. The 3 actions are manovers that all creatures can do and are based on Athletics vs Athletics or Acrobatics. The workflow must be: - Attacker select a target - Attacker uses the feature - Owner of attacker and attacked get prompt to roll check (The attacked chooses what they'll roll, Allows all kind of visibility, Can use other modules already provided)",
   "review": {
-    "summary": "Sincronizacao semantica apos adicao de camping-system. Documentos historicos de combat-maneuvers permanecem preservados (preservacao.md); src/main.ts recebe apenas registro aditivo de camping-system, sem alterar o fluxo de manobras de combate.",
-    "reviewer": "antigravity-execution-session-fa951ff7",
+    "summary": "Sincronizacao de governanca pos-merge master (16257c3) + camping_system_feature: sobreposicao estritamente aditiva em src/main.ts sem alteracoes em src/features/combat-maneuvers/ nem nos documentos historicos.",
+    "reviewer": "antigravity-merge-fa951ff7",
     "conflicts": [
       {
         "id": "impacto:camping-system",
@@ -18,6 +18,17 @@
         ],
         "domains": [],
         "rule": ".spec/features/camping-system/prd.md"
+      },
+      {
+        "id": "impacto:knowledge-revolt",
+        "automatic": true,
+        "feature": "knowledge-revolt",
+        "summary": "A mudança interfere no domínio da feature knowledge-revolt.",
+        "files": [
+          "src/main.ts"
+        ],
+        "domains": [],
+        "rule": ".spec/features/knowledge-revolt/prd.md"
       },
       {
         "id": "impacto:midi-roll-system-unification",
@@ -35,9 +46,9 @@
         "rule": ".spec/features/midi-roll-system-unification/prd.md"
       }
     ],
-    "fingerprint": "fabed77fb1c921f81b7ef7bd1124b5f3f3b404c9b52ceb93cb741c8780caf730",
-    "ownFingerprint": "09dc4c00bf670df45f8a6bb597ecb9ead079bb669f76ce51c4a85313c5244044",
-    "reviewedAt": "2026-12-03T23:37:27.605Z",
+    "fingerprint": "0ecabdb0f573d83bf4743b2a6c047d26f8a62c170ae8d5de0742fbc8ae59950c",
+    "ownFingerprint": "3d360d072b09bfd06610996dc5161079708c2584898d75bcf42af1821eba2db9",
+    "reviewedAt": "2026-12-21T18:51:07.341Z",
     "documents": [
       ".spec/features/camping-system/prd.md",
       ".spec/features/camping-system/adr.md",
@@ -57,6 +68,12 @@
       ".spec/features/endless-tower-design-system/spec.md",
       ".spec/features/endless-tower-design-system/tasks.md",
       ".spec/features/endless-tower-design-system/research.md",
+      ".spec/features/knowledge-revolt/prd.md",
+      ".spec/features/knowledge-revolt/adr.md",
+      ".spec/features/knowledge-revolt/design.md",
+      ".spec/features/knowledge-revolt/spec.md",
+      ".spec/features/knowledge-revolt/tasks.md",
+      ".spec/features/knowledge-revolt/research.md",
       ".spec/features/midi-roll-system-unification/prd.md",
       ".spec/features/midi-roll-system-unification/adr.md",
       ".spec/features/midi-roll-system-unification/design.md",
@@ -99,24 +116,74 @@
       "answeredAt": "2026-12-03T21:16:55.668Z"
     },
     {
-      "conflictId": "impacto:camping-system",
+      "conflictId": "impacto:knowledge-revolt",
       "choice": "prosseguir",
-      "answer": "Aprovado pelo cliente em 2026-12-03 via ask_question (estender roll-dispatcher e design-system e integrar camping-system em src/main.ts preservando contratos anteriores).",
-      "source": "ask_question em 2026-12-03",
-      "fingerprint": "fabed77fb1c921f81b7ef7bd1124b5f3f3b404c9b52ceb93cb741c8780caf730",
-      "ownFingerprint": "09dc4c00bf670df45f8a6bb597ecb9ead079bb669f76ce51c4a85313c5244044",
-      "conflictFingerprint": "beae9df795d0a3337a8a512a58ec6fb72d56c915c07da4bfa963d03d4756c828",
-      "answeredAt": "2026-12-03T23:37:27.848Z"
+      "answer": "(Recommended) Prosseguir com todas as extensões aditivas preservando 100% os contratos e documentos anteriores (roll-dispatcher, design-system e main.ts).",
+      "source": "ask_question em 2026-12-14",
+      "fingerprint": "78abe4116ee57b2445f9180c3f7e455e84d63204676e7930b2544cbdd18cb486",
+      "ownFingerprint": "e816a971eb7bb5fe8c7a40349015b0ef58bd6e4b713e069cedd635e58ed166c7",
+      "conflictFingerprint": "3e297470e8b8202ecb16acd1c490d23ed7d1a4696f7981de85c10f91019d91b0",
+      "answeredAt": "2026-12-14T20:41:27.602Z"
     },
     {
       "conflictId": "impacto:midi-roll-system-unification",
       "choice": "prosseguir",
-      "answer": "Sim — aprovo o blueprint multi-campanha e a extensao de roll-dispatcher e design-system; pode iniciar a especificacao (onp-spec --grande) e o plano de implementacao / Sim — criar a especificacao completa e ja implementar, testar e validar tudo ate passar no audit --ci.",
-      "source": "ask_question em 2026-12-03",
-      "fingerprint": "fabed77fb1c921f81b7ef7bd1124b5f3f3b404c9b52ceb93cb741c8780caf730",
-      "ownFingerprint": "09dc4c00bf670df45f8a6bb597ecb9ead079bb669f76ce51c4a85313c5244044",
+      "answer": "(Recommended) Preservar docs antigos, criar nova spec (--grande) + Princípio P-013 na Constituição; (Recommended) Manter diálogo de escolha do defensor (Atletismo vs Acrobacia) e enviar card contestado pronto no chat (silent: true)",
+      "source": "ask_question Q1 & Q2 em 2026-12-03",
+      "fingerprint": "78abe4116ee57b2445f9180c3f7e455e84d63204676e7930b2544cbdd18cb486",
+      "ownFingerprint": "e816a971eb7bb5fe8c7a40349015b0ef58bd6e4b713e069cedd635e58ed166c7",
       "conflictFingerprint": "9c33174abc17f69c0e95f4edd1b480f5b4e88002017a833fb2aea21aa27fffb4",
-      "answeredAt": "2026-12-03T23:37:28.073Z"
+      "answeredAt": "2026-12-14T20:41:27.813Z"
+    },
+    {
+      "conflictId": "impacto:knowledge-revolt",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Prosseguir com todas as extensões aditivas preservando 100% os contratos e documentos anteriores (roll-dispatcher, design-system e main.ts).",
+      "source": "ask_question em 2026-12-14",
+      "fingerprint": "7508e004aba5e9cdd902730991a82b269a3d3c6562e60affbf606ebd64bb23fc",
+      "ownFingerprint": "e816a971eb7bb5fe8c7a40349015b0ef58bd6e4b713e069cedd635e58ed166c7",
+      "conflictFingerprint": "3e297470e8b8202ecb16acd1c490d23ed7d1a4696f7981de85c10f91019d91b0",
+      "answeredAt": "2026-12-15T18:25:16.226Z"
+    },
+    {
+      "conflictId": "impacto:midi-roll-system-unification",
+      "choice": "prosseguir",
+      "answer": "(Recommended) Preservar docs antigos, criar nova spec (--grande) + Princípio P-013 na Constituição; (Recommended) Manter diálogo de escolha do defensor (Atletismo vs Acrobacia) e enviar card contestado pronto no chat (silent: true)",
+      "source": "ask_question Q1 & Q2 em 2026-12-03",
+      "fingerprint": "7508e004aba5e9cdd902730991a82b269a3d3c6562e60affbf606ebd64bb23fc",
+      "ownFingerprint": "e816a971eb7bb5fe8c7a40349015b0ef58bd6e4b713e069cedd635e58ed166c7",
+      "conflictFingerprint": "9c33174abc17f69c0e95f4edd1b480f5b4e88002017a833fb2aea21aa27fffb4",
+      "answeredAt": "2026-12-15T18:25:16.447Z"
+    },
+    {
+      "conflictId": "impacto:camping-system",
+      "choice": "prosseguir",
+      "answer": "Merge autorizado pelo usuario em 2026-12-21: prioridade para o que ja esta na master (knowledge-revolt e docs historicos intactos), mantendo camping-system consistente com IDs renumerados (US-041..US-049 / AC-047..AC-059) e extensoes aditivas em roll-dispatcher, agentic-tokens.ts, chat.css e main.ts.",
+      "source": "instrucao explicita do usuario em 2026-12-21",
+      "fingerprint": "0ecabdb0f573d83bf4743b2a6c047d26f8a62c170ae8d5de0742fbc8ae59950c",
+      "ownFingerprint": "3d360d072b09bfd06610996dc5161079708c2584898d75bcf42af1821eba2db9",
+      "conflictFingerprint": "beae9df795d0a3337a8a512a58ec6fb72d56c915c07da4bfa963d03d4756c828",
+      "answeredAt": "2026-12-21T18:51:07.676Z"
+    },
+    {
+      "conflictId": "impacto:knowledge-revolt",
+      "choice": "prosseguir",
+      "answer": "Merge autorizado pelo usuario em 2026-12-21: prioridade para o que ja esta na master (knowledge-revolt e docs historicos intactos), mantendo camping-system consistente com IDs renumerados (US-041..US-049 / AC-047..AC-059) e extensoes aditivas em roll-dispatcher, agentic-tokens.ts, chat.css e main.ts.",
+      "source": "instrucao explicita do usuario em 2026-12-21",
+      "fingerprint": "0ecabdb0f573d83bf4743b2a6c047d26f8a62c170ae8d5de0742fbc8ae59950c",
+      "ownFingerprint": "3d360d072b09bfd06610996dc5161079708c2584898d75bcf42af1821eba2db9",
+      "conflictFingerprint": "3e297470e8b8202ecb16acd1c490d23ed7d1a4696f7981de85c10f91019d91b0",
+      "answeredAt": "2026-12-21T18:51:07.939Z"
+    },
+    {
+      "conflictId": "impacto:midi-roll-system-unification",
+      "choice": "prosseguir",
+      "answer": "Merge autorizado pelo usuario em 2026-12-21: prioridade para o que ja esta na master (knowledge-revolt e docs historicos intactos), mantendo camping-system consistente com IDs renumerados (US-041..US-049 / AC-047..AC-059) e extensoes aditivas em roll-dispatcher, agentic-tokens.ts, chat.css e main.ts.",
+      "source": "instrucao explicita do usuario em 2026-12-21",
+      "fingerprint": "0ecabdb0f573d83bf4743b2a6c047d26f8a62c170ae8d5de0742fbc8ae59950c",
+      "ownFingerprint": "3d360d072b09bfd06610996dc5161079708c2584898d75bcf42af1821eba2db9",
+      "conflictFingerprint": "9c33174abc17f69c0e95f4edd1b480f5b4e88002017a833fb2aea21aa27fffb4",
+      "answeredAt": "2026-12-21T18:51:08.218Z"
     }
   ]
 }

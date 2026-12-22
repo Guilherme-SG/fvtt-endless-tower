@@ -10,18 +10,24 @@ import {
   SOCKET_ACTION_MTB_CONTESTED_RESULT,
   SOCKET_ACTION_MTB_GROUP_REQUEST,
   SOCKET_ACTION_MTB_GROUP_RESULT,
+  SOCKET_ACTION_MTB_SINGLE_REQUEST,
+  SOCKET_ACTION_MTB_SINGLE_RESULT,
   UI_TEXT,
 } from "./config";
 import {
   buildEpicRollsContestedPayload,
   buildEpicRollsGroupPayload,
+  buildEpicRollsSingleCheckPayload,
   buildMonksContestedPayload,
   buildMonksGroupPayload,
+  buildMonksSingleCheckPayload,
   evaluateRollAgainstDc,
   extractEpicRollsContestedTotals,
   extractEpicRollsGroupResults,
+  extractEpicRollsSingleTotal,
   extractMonksContestedTotals,
   extractMonksGroupResults,
+  extractMonksSingleTotal,
   extractSkillRollTotal,
   groupParticipantsByCheck,
   resolveConfiguredRollEngine,
@@ -34,6 +40,8 @@ import {
   type ResolvedRollEngine,
   type SingleCheckParticipant,
   type SingleCheckResult,
+  type SingleCheckOutcome,
+  type SingleCheckRequest,
 } from "./rules";
 
 export interface ContestedRollActors {
@@ -45,11 +53,13 @@ interface RollDispatcherSocketPayload {
   action: string;
   requestId: string;
   request?: ContestedSkillRequest;
+  singleRequest?: SingleCheckRequest;
   outcome?: ContestedRollOutcome;
   groupBatch?: SingleCheckParticipant[];
   groupRequest?: GroupCheckRollRequest;
   groupResults?: SingleCheckResult[];
   overrides?: Array<{ actorUuid: string; ability?: Dnd5eAbilityKey }>;
+  singleOutcome?: SingleCheckOutcome;
   error?: boolean;
 }
 
@@ -64,6 +74,10 @@ const pendingMtbGroupResolvers = new Map<
 const pendingAbilityOverrides = new Map<
   string,
   { ability: Dnd5eAbilityKey; expiresAt: number }
+>();
+const pendingMtbSingleResolvers = new Map<
+  string,
+  (outcome: SingleCheckOutcome | null) => void
 >();
 let socketListenerAttached = false;
 let rollHooksAttached = false;
@@ -98,8 +112,7 @@ export function getActiveRollEngine(): ResolvedRollEngine {
   }
 
   const mtbAvailable = Boolean(
-    (game as any)?.MonksTokenBar?.requestContestedRoll ||
-      (game as any)?.MonksTokenBar?.requestRoll
+    (game as any)?.MonksTokenBar?.requestContestedRoll || (game as any)?.MonksTokenBar?.requestRoll
   );
   const rerAvailable = Boolean((globalThis as any)?.ui?.EpicRolls5e?.requestRoll);
 
@@ -538,6 +551,121 @@ export async function executeNativeGroupCheckRoll(
   };
 }
 
+/**
+ * Executes a single ability or skill check directly via native D&D 5e actor methods.
+ */
+export async function executeNativeSingleCheck(
+  req: SingleCheckRequest,
+  actor: any
+): Promise<SingleCheckOutcome> {
+  if (!actor) {
+    return { total: 0, engine: "native", cancelled: true };
+  }
+
+  let rawResult: any;
+  if (req.kind === "ability") {
+    if (typeof actor.rollAbilityCheck === "function") {
+      rawResult = await actor.rollAbilityCheck(
+        {
+          ability: req.key,
+          advantage: req.advantage,
+          disadvantage: req.disadvantage,
+        },
+        { configure: false },
+        { rollMode: req.rollMode }
+      );
+    } else if (typeof actor.rollAbilityTest === "function") {
+      rawResult = await actor.rollAbilityTest(req.key, {
+        advantage: req.advantage,
+        disadvantage: req.disadvantage,
+        rollMode: req.rollMode,
+        fastForward: true,
+      });
+    }
+  } else if (typeof actor.rollSkill === "function") {
+    rawResult = await actor.rollSkill(
+      {
+        skill: req.key,
+        advantage: req.advantage,
+        disadvantage: req.disadvantage,
+      },
+      { configure: false },
+      { rollMode: req.rollMode }
+    );
+  }
+
+  return {
+    total: extractSkillRollTotal(rawResult),
+    engine: "native",
+  };
+}
+
+async function runMonksSingleCheckOnGm(
+  req: SingleCheckRequest
+): Promise<SingleCheckOutcome | null> {
+  const mtbApi = (game as any)?.MonksTokenBar;
+  if (!mtbApi?.requestRoll) return null;
+
+  const payload = buildMonksSingleCheckPayload(req);
+
+  return new Promise<SingleCheckOutcome | null>((resolve) => {
+    let settled = false;
+    const finish = (outcome: SingleCheckOutcome | null): void => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timeoutId);
+      resolve(outcome);
+    };
+
+    const timeoutId = setTimeout(() => {
+      console.warn(
+        `${MODULE_TITLE} | [RollDispatcher] Timed out waiting for Monk's Token Bar single check.`
+      );
+      finish(null);
+    }, CONTESTED_ROLL_TIMEOUT_MS);
+
+    try {
+      const requestPromise = mtbApi.requestRoll(payload.tokens, {
+        ...payload.options,
+        callback: (result: any) => {
+          const total = extractMonksSingleTotal(result?.tokenresults, req.tokenId);
+          if (total === null) {
+            finish(null);
+            return;
+          }
+          finish({
+            total,
+            engine: "mtb",
+          });
+        },
+      });
+
+      if (requestPromise && typeof requestPromise.then === "function") {
+        requestPromise.then((msg: any) => {
+          if (!msg && !settled) {
+            finish(null);
+          }
+        });
+        if (typeof requestPromise.catch === "function") {
+          requestPromise.catch((err: unknown) => {
+            console.warn(
+              `${MODULE_TITLE} | [RollDispatcher] Monk's Token Bar requestRoll rejected:`,
+              err
+            );
+            finish(null);
+          });
+        }
+      }
+    } catch (err) {
+      console.warn(
+        `${MODULE_TITLE} | [RollDispatcher] Error launching Monk's Token Bar single check:`,
+        err
+      );
+      finish(null);
+    }
+  });
+}
+
 async function runMonksGroupBatchOnGm(
   batch: SingleCheckParticipant[],
   req: GroupCheckRollRequest
@@ -752,6 +880,123 @@ export async function requestGroupCheckRoll(
   }
 }
 
+async function executeMonksSingleCheck(
+  req: SingleCheckRequest,
+  actor: any
+): Promise<SingleCheckOutcome> {
+  if ((game.user as any)?.isGM) {
+    const gmOutcome = await runMonksSingleCheckOnGm(req);
+    if (gmOutcome) return gmOutcome;
+
+    (ui as any)?.notifications?.warn(UI_TEXT.mtbTimeoutFallback);
+    return executeNativeSingleCheck(req, actor);
+  }
+
+  const activeGm = getPrimaryActiveGm();
+  if (!activeGm) {
+    console.warn(
+      `${MODULE_TITLE} | [RollDispatcher] No active GM found for Monk's Token Bar single check relay; falling back to native roll.`
+    );
+    (ui as any)?.notifications?.warn(UI_TEXT.mtbNoActiveGmFallback);
+    return executeNativeSingleCheck(req, actor);
+  }
+
+  const requestId =
+    (globalThis as any).foundry?.utils?.randomID?.() ??
+    Math.random().toString(36).slice(2, 18);
+
+  const remoteOutcome = await new Promise<SingleCheckOutcome | null>((resolve) => {
+    const timeoutId = setTimeout(() => {
+      pendingMtbSingleResolvers.delete(requestId);
+      resolve(null);
+    }, CONTESTED_ROLL_TIMEOUT_MS);
+
+    pendingMtbSingleResolvers.set(requestId, (outcome) => {
+      clearTimeout(timeoutId);
+      resolve(outcome);
+    });
+
+    const socketPayload: RollDispatcherSocketPayload = {
+      action: SOCKET_ACTION_MTB_SINGLE_REQUEST,
+      requestId,
+      singleRequest: req,
+    };
+    (game.socket as any)?.emit(`module.${MODULE_ID}`, socketPayload);
+  });
+
+  if (remoteOutcome) return remoteOutcome;
+
+  (ui as any)?.notifications?.warn(UI_TEXT.mtbTimeoutFallback);
+  return executeNativeSingleCheck(req, actor);
+}
+
+async function executeEpicRollsSingleCheck(
+  req: SingleCheckRequest,
+  actor: any
+): Promise<SingleCheckOutcome> {
+  const epicRollsApi = (globalThis as any)?.ui?.EpicRolls5e;
+  if (!epicRollsApi?.requestRoll) {
+    return executeNativeSingleCheck(req, actor);
+  }
+
+  try {
+    const payload = buildEpicRollsSingleCheckPayload(req);
+    const epicResult = await epicRollsApi.requestRoll(payload);
+
+    if (epicResult?.cancelled) {
+      return {
+        total: 0,
+        engine: "rer",
+        cancelled: true,
+      };
+    }
+
+    const total = extractEpicRollsSingleTotal(epicResult?.results, req.actorUuid);
+    if (total === null) {
+      return executeNativeSingleCheck(req, actor);
+    }
+
+    return {
+      total,
+      engine: "rer",
+    };
+  } catch (err) {
+    console.warn(
+      `${MODULE_TITLE} | [RollDispatcher] Epic Rolls single check failed, falling back to native dnd5e roll:`,
+      err
+    );
+    (ui as any)?.notifications?.warn(UI_TEXT.rerErrorFallback);
+    return executeNativeSingleCheck(req, actor);
+  }
+}
+
+/**
+ * Dispatches a single ability or skill check using the active roll engine configured in Midi-QoL.
+ */
+export async function requestSingleCheck(
+  req: SingleCheckRequest,
+  actor: any
+): Promise<SingleCheckOutcome> {
+  const resolved = getActiveRollEngine();
+  console.log(
+    `${MODULE_TITLE} | [RollDispatcher] Dispatching single ${req.kind} check (${req.key}) (configured=${resolved.configured}, active=${resolved.active}, fallback=${resolved.fallbackUsed})`
+  );
+
+  if (resolved.fallbackUsed && resolved.configured === "mtb") {
+    (ui as any)?.notifications?.warn(UI_TEXT.mtbUnavailableFallback);
+  }
+
+  switch (resolved.active) {
+    case "mtb":
+      return executeMonksSingleCheck(req, actor);
+    case "rer":
+      return executeEpicRollsSingleCheck(req, actor);
+    case "native":
+    default:
+      return executeNativeSingleCheck(req, actor);
+  }
+}
+
 /**
  * Convenience wrapper for dispatching a single participant d20 check through the unified roll dispatcher.
  */
@@ -845,6 +1090,26 @@ export function attachRollDispatcherSocketListener(forceReattach = false): void 
         pendingMtbGroupResolvers.delete(data.requestId);
         resolver(data.error || !data.groupResults ? null : data.groupResults);
       }
+    } else if (data.action === SOCKET_ACTION_MTB_SINGLE_REQUEST && data.singleRequest) {
+      const activeGm = getPrimaryActiveGm();
+      if (!(game.user as any)?.isGM || !activeGm || activeGm.id !== (game.user as any)?.id) {
+        return;
+      }
+
+      const singleOutcome = await runMonksSingleCheckOnGm(data.singleRequest);
+      const responsePayload: RollDispatcherSocketPayload = {
+        action: SOCKET_ACTION_MTB_SINGLE_RESULT,
+        requestId: data.requestId,
+        singleOutcome: singleOutcome ?? undefined,
+        error: !singleOutcome,
+      };
+      (game.socket as any)?.emit(`module.${MODULE_ID}`, responsePayload);
+    } else if (data.action === SOCKET_ACTION_MTB_SINGLE_RESULT) {
+      const resolver = pendingMtbSingleResolvers.get(data.requestId);
+      if (resolver) {
+        pendingMtbSingleResolvers.delete(data.requestId);
+        resolver(data.error || !data.singleOutcome ? null : data.singleOutcome);
+      }
     }
   });
 }
@@ -856,6 +1121,7 @@ export function resetRollDispatcherState(): void {
   pendingMtbContestedResolvers.clear();
   pendingMtbGroupResolvers.clear();
   pendingAbilityOverrides.clear();
+  pendingMtbSingleResolvers.clear();
   socketListenerAttached = false;
   rollHooksAttached = false;
 }
